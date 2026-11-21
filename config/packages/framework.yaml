@@ -8,6 +8,36 @@ framework:
     #esi: true
     #fragments: true
 
+    # Clients HTTP scopés vers les API Open Data (spécifications §4.4).
+    # Injection : HttpClientInterface $webstatClient / $inseeClient (alias autowirés
+    # générés à partir du nom du client), ou #[Target('webstat.client')].
+    http_client:
+        scoped_clients:
+            # Banque de France — Webstat (Opendatasoft v2.1), jeux MIR1 et FM.
+            # La clé passe dans l'en-tête Authorization, jamais dans l'URL (logs).
+            webstat.client:
+                base_uri: '%env(WEBSTAT_API_URI)%'
+                timeout: 15
+                # max_retries se déclare sous retry_failed (le YAML de la spec §4.4 est à corriger)
+                retry_failed:
+                    max_retries: 3
+                    delay: 1000
+                    multiplier: 2
+                headers:
+                    Accept: 'application/json'
+                    Authorization: 'Apikey %env(WEBSTAT_API_KEY)%'
+
+            # INSEE — API Melodi (inflation, indice des prix), accès public sans clé.
+            insee.client:
+                base_uri: '%env(INSEE_API_URI)%'
+                timeout: 15
+                retry_failed:
+                    max_retries: 3
+                    delay: 1000
+                    multiplier: 2
+                headers:
+                    Accept: 'application/json'
+
 when@test:
     framework:
         test: true

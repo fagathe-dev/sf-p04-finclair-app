@@ -4,7 +4,14 @@
       "Bash(composer --version)",
       "Bash(npm -v)",
       "Bash(symfony version *)",
-      "Bash(php bin/console about)"
+      "Bash(php bin/console about)",
+      "Bash(php bin/console config:dump-reference framework rate_limiter)",
+      "Bash(php bin/console lint:yaml config)",
+      "Bash(php bin/console debug:autowiring HttpClient)",
+      "Bash(php bin/console debug:autowiring RateLimiterFactory)",
+      "Bash(php bin/console debug:container --parameters)",
+      "Bash(php bin/console config:dump-reference framework http_client)",
+      "Bash(grep -n \"^export\\\\|^  [a-zA-Z]*,$\" features/clipboard.ts storage/index.ts)"
     ]
   }
 }

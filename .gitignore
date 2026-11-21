@@ -13,5 +13,21 @@
 /.phpunit.cache/
 ###< phpunit/phpunit ###
 
-/logs/
+/logs/*
+!/logs/.gitignore
 /public/uploads/
+###> assets (scripts/compile-*.js) ###
+/node_modules/
+/public/css/
+/public/js/
+###< assets ###
+
+###> app/rates ###
+/config/data/rates.tmp.json
+/config/data/rates.backup.json
+###< app/rates ###
+
+###> banque-de-france/webstat ###
+# Données statiques Webstat (WEBSTAT_API_STATIC_DATA) : jamais versionnées
+/config/data/webstat.json
+###< banque-de-france/webstat ###

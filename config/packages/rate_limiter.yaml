@@ -1,0 +1,15 @@
+# Limiteur anti-spam du formulaire /contact/ (RG-13) : 3 soumissions par heure et par IP.
+# Injecter avec #[Target('contact_form')] RateLimiterFactoryInterface $contactFormLimiter
+# et consommer avec la clé $request->getClientIp().
+framework:
+    rate_limiter:
+        contact_form:
+            policy: 'fixed_window'
+            limit: 3
+            interval: '1 hour'
+
+when@test:
+    framework:
+        rate_limiter:
+            contact_form:
+                policy: 'no_limit'

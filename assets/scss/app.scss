@@ -1,0 +1,15 @@
+// ==========================================================================
+// Finclair — point d'entrée des styles de l'application (→ public/css/app.css)
+// --------------------------------------------------------------------------
+// Chargé APRÈS le design system servi en CDN (ds-ui-kit.css, ds-icons.css) :
+// les System Tokens --ds-* et toutes les classes du DS sont déjà disponibles.
+// Ici : uniquement les styles propres à l'appli (simulateurs, graphiques,
+// bandeaux Open Data…), écrits avec les outils Sass du DS.
+//
+// abstracts/  copie de sf-p05-design-system/assets/scss/abstracts (aucune sortie
+//             CSS) : à resynchroniser quand le DS évolue, ne pas modifier ici.
+// Partiels à créer : _simulator.scss, _chart.scss, _info-banner.scss…
+// puis les charger ci-dessous avec @use.
+// ==========================================================================
+
+@use 'abstracts' as *;

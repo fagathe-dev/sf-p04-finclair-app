@@ -6,6 +6,7 @@
 
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+# Paramètres applicatifs : config/packages/app.yaml
 parameters:
 
 services:
@@ -21,3 +22,21 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    # core-php : CorePhpBundle (config/bundles.php) déclare ses propres services
+    # (logger, uploader, mailer, commandes) avec leurs paramètres core_php.*.
+    # Ne pas réimporter tout vendor/fagathe-dev/core-php/src/ ici : ce fichier étant
+    # chargé après le bundle, ses définitions écraseraient celles du bundle.
+    # On ne déclare que ce que le bundle n'expose pas.
+    Fagathe\CorePhp\File\JsonFileHandler: ~
+
+    # Extensions Twig : generate_log (admin des logs), generate_breadcrumb, ds_code,
+    # typeof, word_wrap, et la globale email_theme des templates d'e-mails
+    Fagathe\CorePhp\Twig\:
+        resource: '../vendor/fagathe-dev/core-php/src/Twig/'
+        tags: ['twig.extension']
+
+# Pas de contrôle DNS des destinataires en test (hors ligne, domaines fictifs)
+when@test:
+    parameters:
+        core_php.email.check_deliverability: false
