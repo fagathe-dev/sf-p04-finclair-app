@@ -1,0 +1,51 @@
+{% extends 'layouts/admin.html.twig' %}
+
+{% block title %}{{ path }} — Journaux{% endblock %}
+{% block admin_title %}Journal {{ path }}{% endblock %}
+
+{% set level_roles = {debug: 'secondary', info: 'info', notice: 'primary', warning: 'warning', error: 'danger', critical: 'danger', alert: 'danger', emergency: 'danger'} %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center gap-2 log-toolbar">
+  <a href="{{ url('admin_logs') }}" class="btn btn-ghost-secondary btn-sm"><i class="ri-arrow-left-line" aria-hidden="true"></i> Tous les journaux</a>
+  <span class="small text-muted">{{ entries|length }} entrée(s)</span>
+  <nav class="d-flex flex-wrap gap-1" aria-label="Filtrer par niveau">
+    <a href="{{ url('admin_log_show', {path: path}) }}" class="chip{{ level == '' ? ' is-selected' }}">Tous</a>
+    {% for name in ['info', 'warning', 'error', 'critical'] %}
+      <a href="{{ url('admin_log_show', {path: path, level: name}) }}" class="chip{{ level == name ? ' is-selected' }}">{{ name }}</a>
+    {% endfor %}
+  </nav>
+</div>
+
+{% if entries is empty %}
+  <p class="text-muted">Aucune entrée.</p>
+{% else %}
+  {# Rendu propre au design system (LoggerTemplate de core-php produit du balisage Bootstrap) #}
+  <div class="accordion log-entries">
+    {% for entry in entries %}
+      {% set entry_id = 'log-' ~ loop.index %}
+      {% set entry_level = entry.level ?? 'info' %}
+      <div class="accordion-item">
+        <button type="button" class="accordion-button" data-ds-toggle="accordion" data-ds-target="#{{ entry_id }}" aria-expanded="false" aria-controls="{{ entry_id }}">
+          <span class="badge badge-soft-{{ level_roles[entry_level] ?? 'secondary' }}">{{ entry_level }}</span>
+          <span class="log-time">{{ entry.timestamp is defined ? entry.timestamp|date('d/m/Y H:i:s', 'Europe/Paris') : '' }}</span>
+          <span class="log-message">{{ entry.content.message ?? entry.context.action ?? '—' }}</span>
+          <i class="ri-arrow-down-s-line accordion-icon" aria-hidden="true"></i>
+        </button>
+        <div id="{{ entry_id }}" class="accordion-collapse collapse">
+          <div class="accordion-body">
+            {% if entry.context is defined and entry.context is not empty %}
+              <dl class="log-context">
+                {% for key, value in entry.context %}
+                  <dt>{{ key }}</dt><dd><code class="code-inline">{{ value is iterable ? value|json_encode : value }}</code></dd>
+                {% endfor %}
+              </dl>
+            {% endif %}
+            <pre class="log-json">{{ entry.content|default({})|json_encode(constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES')) }}</pre>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

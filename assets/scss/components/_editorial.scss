@@ -1,0 +1,640 @@
+// ==========================================================================
+// Pages éditoriales : zones de lecture à haute opacité (contraste AA garanti
+// quels que soient les halos), mesure 68ch, interligne 1.65
+// ==========================================================================
+
+@use "../abstracts" as *;
+@use "../themes/mixins" as fc;
+
+// --------------------------------------------------------------------------
+// Fil d'Ariane
+// --------------------------------------------------------------------------
+.fc-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: 0;
+  padding: 0;
+  color: var(--fc-text-muted);
+  font-size: 0.8125rem;
+  list-style: none;
+
+  li + li::before {
+    padding-inline-end: var(--ds-space-2);
+    content: "/";
+  }
+
+  a {
+    color: var(--fc-text-secondary);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--fc-text-accent);
+      text-decoration: underline;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Zones de lecture : guides, mentions légales, glossaire, méthodologie
+// --------------------------------------------------------------------------
+.guide,
+.glossary-letter,
+.contact-card,
+.error-page {
+  @include fc.reading-surface;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+  min-inline-size: 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  overflow-wrap: break-word;
+}
+
+.guide-layout {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-8);
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+  min-inline-size: 0;
+  max-inline-size: var(--fc-measure);
+  overflow-wrap: break-word;
+  color: var(--fc-text-primary);
+  line-height: var(--fc-leading);
+
+  > * {
+    margin: 0;
+  }
+
+  h2 {
+    padding-block-start: var(--ds-space-4);
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    padding-block-start: var(--ds-space-2);
+    font-size: 1.15rem;
+  }
+
+  ul,
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-1_5);
+    padding-inline-start: var(--ds-space-6);
+  }
+
+  blockquote {
+    padding: var(--ds-space-3) var(--ds-space-5);
+    border-inline-start: 4px solid var(--fc-indigo);
+    border-radius: var(--fc-radius-sm);
+    background: var(--fc-surface-sub);
+    color: var(--fc-text-secondary);
+  }
+
+  .table-responsive {
+    max-inline-size: 100%;
+  }
+
+  // Tableaux Markdown : défilement horizontal interne au lieu d'élargir la page
+  > table {
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+}
+
+.guide-simulator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+.protection-notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+}
+
+// --------------------------------------------------------------------------
+// Cartes (guides, simulateurs, règles clés)
+// --------------------------------------------------------------------------
+.app-shell .card {
+  @include fc.glass(var(--fc-surface-reading), var(--fc-radius-xl));
+
+  color: var(--fc-text-primary);
+}
+
+.card-grid,
+.rules-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+
+  @include media-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card-grid {
+  @include media-up(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.guide-card,
+.simulator-card {
+  position: relative;
+  transition:
+    transform var(--fc-duration-base) var(--fc-ease-spring),
+    border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--fc-border-specular-hover);
+    transform: translateY(-2px);
+  }
+
+  .card-title a {
+    color: var(--fc-text-primary);
+    text-decoration: none;
+  }
+}
+
+.simulator-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--fc-radius-md);
+  background: color-mix(in srgb, var(--fc-indigo) 18%, transparent);
+  color: var(--fc-text-accent);
+  font-size: 1.25rem;
+}
+
+.rule-glass-card {
+  @include fc.reading-surface;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--ds-space-3_5);
+  padding: var(--ds-space-5);
+}
+
+.rule-card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+
+  a {
+    color: var(--fc-text-primary);
+  }
+}
+
+.rule-card-body {
+  margin: 0;
+  color: var(--fc-text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.rule-card-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1_5);
+  margin: 0;
+  padding-inline-start: var(--ds-space-5);
+  font-size: 0.88rem;
+}
+
+// --------------------------------------------------------------------------
+// Glossaire, observatoire, contact, erreurs
+// --------------------------------------------------------------------------
+.glossary-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+
+.glossary-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+  margin: 0;
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--fc-text-secondary);
+  }
+}
+
+.glossary-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.observatory-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-5);
+
+  @include media-up(xl) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.observatory-table {
+  color: var(--fc-text-primary);
+}
+
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+  max-inline-size: 50rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+
+  @include media-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > [hidden] {
+    display: none;
+  }
+}
+
+.contact-full {
+  grid-column: 1 / -1;
+}
+
+// Champ piège anti-spam (RG-13) : hors écran, inaccessible aux humains
+.contact-honeypot {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-4);
+  padding-block-start: var(--ds-space-4);
+}
+
+.error-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+}
+
+// --------------------------------------------------------------------------
+// Pied de page global
+// --------------------------------------------------------------------------
+.site-footer {
+  border-block-start: 1px solid var(--fc-border-specular);
+  background: var(--fc-surface-reading);
+  backdrop-filter: var(--fc-glass-blur);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+  max-inline-size: var(--fc-shell-width);
+  margin-inline: auto;
+  padding: var(--ds-space-7) var(--ds-space-5);
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-10);
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+}
+
+.footer-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1_5);
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+
+  a {
+    color: var(--fc-text-secondary);
+  }
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  color: var(--fc-text-muted);
+  font-size: 0.8125rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-4);
+
+  a {
+    color: var(--fc-text-secondary);
+  }
+}
+
+// --------------------------------------------------------------------------
+// Administration
+// --------------------------------------------------------------------------
+.admin-header-title {
+  flex: 1;
+  margin: 0;
+  font-weight: 700;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-4);
+
+  @include media-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.admin-stat-label {
+  margin: 0;
+  color: var(--ds-color-on-surface-variant);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.admin-stat-value {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.email-meta {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--ds-space-2) var(--ds-space-4);
+  margin: 0;
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.email-preview-frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 45rem;
+  border: 0;
+  background: #fff;
+}
+
+.email-text,
+.log-json {
+  max-block-size: 30rem;
+  margin: 0;
+  overflow: auto;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.log-toolbar {
+  padding-block-end: var(--ds-space-4);
+}
+
+.log-entries .accordion-button {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.log-time {
+  font-family: var(--ds-font-mono);
+  font-size: 0.8rem;
+}
+
+.log-message {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-context {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--ds-space-1) var(--ds-space-3);
+  margin: 0;
+
+  dd {
+    margin: 0;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Accueil : actions, parcours par silo, notions du glossaire
+// --------------------------------------------------------------------------
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+}
+
+.home-path {
+  justify-content: space-between;
+}
+
+.home-path-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+}
+
+.home-path-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+
+.home-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Sélecteur de mode auto | clair | sombre (segmented control du design system)
+.theme-switcher {
+  --segmented-bg: var(--fc-surface-pill);
+
+  border-radius: var(--fc-radius-pill);
+
+  .segmented-control-option {
+    border-radius: inherit;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Article pédagogique : niveau, essentiel, idée reçue, checklist
+// --------------------------------------------------------------------------
+.article-meta,
+.guide-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: 0;
+}
+
+.article-meta {
+  margin-top: var(--ds-space-3);
+}
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
+
+.level-intermediaire {
+  border-color: color-mix(in srgb, var(--fc-amber) 45%, transparent);
+  background: color-mix(in srgb, var(--fc-amber) 14%, transparent);
+}
+
+.takeaways {
+  margin-block: var(--ds-space-5);
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-2);
+    margin: 0;
+    padding-inline-start: var(--ds-space-5);
+  }
+}
+
+.misconception {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-3);
+  margin-block: var(--ds-space-5);
+
+  @include media-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.misconception-myth,
+.misconception-reality {
+  @include fc.glass(var(--fc-surface-reading), var(--fc-radius-md));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-4);
+  border-inline-start: 4px solid var(--fc-rose);
+}
+
+.misconception-reality {
+  border-inline-start-color: var(--fc-emerald);
+}
+
+.misconception-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  color: var(--fc-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.checklist {
+  margin-block: var(--ds-space-5);
+}
+
+.checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: var(--ds-space-2);
+    align-items: baseline;
+  }
+
+  i {
+    color: var(--fc-emerald);
+  }
+}
+
+.pillar-card {
+  position: relative;
+
+  .card-title a {
+    color: var(--fc-text-primary);
+    text-decoration: none;
+  }
+}

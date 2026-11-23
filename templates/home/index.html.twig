@@ -1,0 +1,143 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/_cards.html.twig' as cards %}
+
+{% block title %}Comprendre l'argent pour mieux décider : budget, épargne, crédit, investissement{% endblock %}
+{% block meta_description %}Une plateforme d'éducation financière indépendante : des articles clairs par niveau, des outils pédagogiques et les taux officiels de la Banque de France et de l'INSEE.{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'WebSite', name: APP_NAME, url: url('home')}|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}</script>
+{% endblock %}
+
+{% block content %}
+{# Introduction éditoriale #}
+<header class="page-header home-header">
+  <p class="page-eyebrow"><i class="ri-graduation-cap-line" aria-hidden="true"></i> Éducation financière indépendante</p>
+  <h1>Comprendre l'argent pour mieux décider</h1>
+  <p class="lead">
+    Budget, épargne, crédit, investissement : {{ APP_NAME }} explique les mécanismes financiers simplement, chiffres
+    officiels à l'appui, puis vous laisse expérimenter avec des outils gratuits. Sans inscription, sans produit à vendre.
+  </p>
+  <div class="home-actions">
+    <a href="{{ url('pillar_hub', {pillar: 'budget-economies'}) }}" class="pill-btn pill-btn-primary"><i class="ri-seedling-line" aria-hidden="true"></i> Commencer par les bases</a>
+    <a href="{{ url('tool_index') }}" class="pill-btn"><i class="ri-tools-line" aria-hidden="true"></i> La boîte à outils</a>
+  </div>
+</header>
+
+{# Les 4 piliers #}
+<section class="page-section" aria-labelledby="home-pillars-title">
+  <h2 class="section-heading" id="home-pillars-title">Quatre thèmes pour progresser</h2>
+  <div class="card-grid">
+    {% for item in pillars %}
+      {{ cards.pillar(item.pillar, item.hub, item.count) }}
+    {% endfor %}
+  </div>
+</section>
+
+{# Parcours par niveau #}
+<section class="page-section" aria-labelledby="home-levels-title">
+  <h2 class="section-heading" id="home-levels-title">Votre parcours, à votre rythme</h2>
+  <p class="section-subtitle">Commencez par les bases, puis approfondissez : chaque article indique son niveau et son temps de lecture.</p>
+  <div class="card-grid home-paths">
+    {% for path in levels %}
+      <article class="rule-glass-card home-path">
+        <div class="home-path-body">
+          <h3 class="rule-card-title"><i class="{{ path.level.icon }}" aria-hidden="true"></i> {{ path.level.label }}</h3>
+          <ol class="rule-card-links">
+            {% for article in path.articles %}
+              <li>
+                <a href="{{ url('article_show', {pillar: article.pillar.value, slug: article.slug}) }}">{{ article.title }}</a>
+                {% if article.readingTime > 0 %}<span class="text-muted small"> • {{ article.readingTime }} min</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{# Guides à la une #}
+{% if featured is not empty %}
+  <section class="page-section" aria-labelledby="home-featured-title">
+    <h2 class="section-heading" id="home-featured-title">À lire en priorité</h2>
+    <div class="card-grid">
+      {% for article in featured %}
+        {{ cards.article(article, true) }}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{# Repères de taux #}
+<section class="page-section" aria-labelledby="home-rates-title">
+  <div class="section-header">
+    <h2 class="section-heading" id="home-rates-title">Les repères de taux du moment</h2>
+    <a href="{{ url('observatory') }}" class="pill-btn">Tous les taux <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+  </div>
+  <div class="rate-tiles">
+    {% for key in rate_landmarks %}
+      {% set value = rate(key) %}
+      <div class="kpi-tile">
+        <span class="kpi-label">{{ key.label }}</span>
+        <span class="kpi-value tabular">{% if value is not null %}{{ value|number_format(2, ',', ' ') }}&nbsp;%{% else %}—{% endif %}</span>
+        {% if key.value == 'pel' and value is not null %}
+          <span class="kpi-sub">brut, soit {{ (value * 0.7)|number_format(2, ',', ' ') }}&nbsp;% net après PFU</span>
+        {% elseif key.value in ['livret_a', 'lep'] %}
+          <span class="kpi-sub">net d'impôt</span>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  {% include 'components/_info_banner.html.twig' with {ref: url('home')} only %}
+</section>
+
+{# Boîte à outils #}
+<section class="page-section" aria-labelledby="home-tools-title">
+  <div class="section-header">
+    <h2 class="section-heading" id="home-tools-title">Comprendre par l'exemple</h2>
+    <a href="{{ url('tool_index') }}" class="pill-btn">Toute la boîte à outils <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+  </div>
+  <div class="card-grid">
+    {% for simulator in tools %}
+      {{ cards.tool(simulator) }}
+    {% endfor %}
+  </div>
+</section>
+
+{# Promesse éditoriale #}
+<section class="page-section" aria-labelledby="home-why-title">
+  <h2 class="section-heading" id="home-why-title">Une information indépendante et vérifiable</h2>
+  <div class="card-grid home-why">
+    <article class="rule-glass-card">
+      <h3 class="rule-card-title"><i class="ri-database-2-line" aria-hidden="true"></i> Des données officielles</h3>
+      <p class="rule-card-body">Taux des livrets, taux moyen des crédits, seuils de l'usure et inflation sont récupérés chaque nuit auprès de la Banque de France et de l'INSEE.</p>
+      <a href="{{ url('legal_methodology') }}" class="inline-link-btn">Nos sources et nos formules</a>
+    </article>
+    <article class="rule-glass-card">
+      <h3 class="rule-card-title"><i class="ri-lock-2-line" aria-hidden="true"></i> Aucune donnée collectée</h3>
+      <p class="rule-card-body">Pas de compte, pas de demande de prêt : les calculs s'exécutent dans votre navigateur. Nous ne vendons aucun produit financier.</p>
+      <a href="{{ url('legal_privacy') }}" class="inline-link-btn">Politique de confidentialité</a>
+    </article>
+    <article class="rule-glass-card">
+      <h3 class="rule-card-title"><i class="ri-book-2-line" aria-hidden="true"></i> Un vocabulaire expliqué</h3>
+      <p class="rule-card-body">Chaque terme technique ouvre sa définition en un clic, avec un exemple chiffré.</p>
+      <a href="{{ url('glossary_index') }}" class="inline-link-btn">Parcourir le glossaire</a>
+    </article>
+  </div>
+</section>
+
+{# Notions clés du glossaire #}
+{% if key_terms is not empty %}
+  <section class="page-section" aria-labelledby="home-terms-title">
+    <div class="section-header">
+      <h2 class="section-heading" id="home-terms-title">Les notions à connaître</h2>
+      <a href="{{ url('glossary_index') }}" class="pill-btn">Tout le glossaire <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+    </div>
+    <ul class="home-terms">
+      {% for term in key_terms %}
+        <li><button type="button" class="fc-glossary-trigger" data-glossary="{{ term.slug }}" data-glossary-url="{{ url('glossary_term', {slug: term.slug}) }}">{{ term.title }}</button></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+{% endblock %}

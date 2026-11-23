@@ -11,12 +11,14 @@ framework:
     # Clients HTTP scopés vers les API Open Data (spécifications §4.4).
     # Injection : HttpClientInterface $webstatClient / $inseeClient (alias autowirés
     # générés à partir du nom du client), ou #[Target('webstat.client')].
+    # base_uri : processeur trailing_slash: (App\DependencyInjection\TrailingSlashEnvVarProcessor),
+    # la variable d'environnement peut être écrite avec ou sans « / » final.
     http_client:
         scoped_clients:
             # Banque de France — Webstat (Opendatasoft v2.1), jeux MIR1 et FM.
             # La clé passe dans l'en-tête Authorization, jamais dans l'URL (logs).
             webstat.client:
-                base_uri: '%env(WEBSTAT_API_URI)%'
+                base_uri: '%env(trailing_slash:resolve:WEBSTAT_API_URI)%'
                 timeout: 15
                 # max_retries se déclare sous retry_failed (le YAML de la spec §4.4 est à corriger)
                 retry_failed:
@@ -29,7 +31,7 @@ framework:
 
             # INSEE — API Melodi (inflation, indice des prix), accès public sans clé.
             insee.client:
-                base_uri: '%env(INSEE_API_URI)%'
+                base_uri: '%env(trailing_slash:resolve:INSEE_API_URI)%'
                 timeout: 15
                 retry_failed:
                     max_retries: 3
@@ -43,3 +45,12 @@ when@test:
         test: true
         session:
             storage_factory_id: session.storage.factory.mock_file
+        # Aucun appel réseau réel en test (clients scopés compris) : voir App\Tests\Http\OfflineResponseFactory
+        http_client:
+            mock_response_factory: App\Tests\Http\OfflineResponseFactory
+            # Pas de retries temporisés (1 s, 2 s, 4 s) sur les échecs simulés
+            scoped_clients:
+                webstat.client:
+                    retry_failed: false
+                insee.client:
+                    retry_failed: false

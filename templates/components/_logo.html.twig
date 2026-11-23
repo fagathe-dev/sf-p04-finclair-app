@@ -1,0 +1,37 @@
+{# Logo FinClair : monogramme « FC » en origami, deux bandes de papier pliées.
+   F pétrole (#134e4a) et C ambre (#d97706). Les facettes de pli sont des voiles
+   noir / blanc semi-transparents, valables sur les deux couleurs. Mot-symbole :
+   F et C en ambre, « in » et « lair » en pétrole. SVG à fond transparent ; les
+   teintes s'éclaircissent en thème sombre (.fc-logo-*, assets/scss/components/_brand.scss).
+   Variables : variant ('icon' | 'full', défaut 'full'), size (px, défaut 32) #}
+{% set variant = variant|default('full') %}
+{% set size = size|default(32) %}
+<span class="fc-logo fc-logo-{{ variant }}">
+  <svg class="fc-logo-mark" width="{{ size }}" height="{{ size }}" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+    <g class="fc-logo-f">
+      <path d="M7 8.5 13 6v36l-6-2.5Z"/>
+      <path d="M13 6h11l-3 6h-8Z"/>
+      <path d="M13 21h8l-3 5.5h-5Z"/>
+    </g>
+    <g class="fc-logo-fold-shade">
+      <path d="M7 8.5 13 6v4.5L7 12Z"/>
+      <path d="M13 12h3.5L13 15Z"/>
+      <path d="M13 26.5h3L13 29Z"/>
+    </g>
+    <g class="fc-logo-c">
+      <path d="M27 13.5 34 8l9 4-5 5h-7Z"/>
+      <path d="M27 13.5 31 17v14l-4 4Z"/>
+      <path d="M27 35l4-4h7l5 5-9 4Z"/>
+    </g>
+    <g class="fc-logo-fold-shade">
+      <path d="M27 13.5 31 17v14l-4 4Z"/>
+    </g>
+    <g class="fc-logo-fold-light">
+      <path d="M34 8l9 4-5 5Z"/>
+      <path d="M13 6h11l-3 6Z"/>
+    </g>
+  </svg>
+  {% if variant == 'full' %}
+    <span class="fc-logo-text"><span class="fc-logo-accent">F</span>in<span class="fc-logo-accent">C</span>lair</span>
+  {% endif %}
+</span>

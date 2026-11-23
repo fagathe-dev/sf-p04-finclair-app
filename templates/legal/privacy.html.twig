@@ -1,0 +1,58 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}Politique de confidentialité et cookies{% endblock %}
+{% block meta_description %}Aucune donnée financière saisie dans les simulateurs n'est transmise ni stockée : calculs exécutés dans votre navigateur. Données du formulaire de contact, cookies techniques et vos droits RGPD.{% endblock %}
+
+{% block content %}
+<article class="guide">
+  <header class="page-header">
+    <h1>Politique de confidentialité</h1>
+    <p class="lead">En bref : vos simulations ne quittent jamais votre navigateur et aucun cookie publicitaire ou de mesure d'audience n'est déposé.</p>
+  </header>
+
+  <div class="prose">
+    <h2>Responsable du traitement</h2>
+    <p>{{ publisher.name }} — {{ publisher.address }} — <a href="mailto:{{ publisher.email }}">{{ publisher.email }}</a>.</p>
+
+    <h2>Simulateurs : aucune donnée collectée</h2>
+    <p>
+      Les montants, revenus et durées saisis dans les simulateurs sont <strong>traités uniquement dans votre navigateur</strong>.
+      Ils ne sont ni transmis au serveur, ni stockés en base de données. Seuls les taux officiels sont téléchargés depuis
+      notre serveur. Lorsque vous partagez un scénario, ses paramètres figurent dans l'adresse (URL) que vous choisissez de
+      transmettre.
+    </p>
+    <p>
+      Pour votre confort, le brouillon du formulaire de contact peut être conservé dans le stockage local de votre
+      navigateur (<code>localStorage</code>) : il reste sur votre appareil et est effacé après l'envoi.
+    </p>
+
+    <h2>Formulaire de contact</h2>
+    <ul>
+      <li><strong>Données</strong> : nom, adresse e-mail, message et, selon le motif, société, site, organisation ou page concernée.</li>
+      <li><strong>Finalité</strong> : répondre à votre demande (base légale : votre consentement, recueilli par la case à cocher).</li>
+      <li><strong>Destinataire</strong> : l'éditeur uniquement, par e-mail. Les messages ne sont pas enregistrés en base de données.</li>
+      <li><strong>Conservation</strong> : {{ contact_retention_months }} mois au plus après le dernier échange.</li>
+    </ul>
+
+    <h2>Journaux techniques</h2>
+    <p>
+      Pour la sécurité du service (anti-spam, diagnostic), des journaux techniques sont conservés {{ logs_retention_days }} jours,
+      puis supprimés automatiquement. Le nombre d'envois du formulaire est limité par adresse IP, sans enregistrement durable de celle-ci.
+    </p>
+
+    <h2>Cookies</h2>
+    <p>
+      Le site n'utilise <strong>que des cookies techniques</strong> strictement nécessaires (session et protection CSRF du
+      formulaire de contact), exemptés de consentement. Aucun cookie de mesure d'audience, publicitaire ou de réseau social n'est déposé.
+      Votre préférence de thème (clair / sombre) est mémorisée dans le stockage local de votre navigateur.
+    </p>
+
+    <h2>Vos droits</h2>
+    <p>
+      Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de retrait de votre
+      consentement. Pour les exercer, utilisez le <a href="{{ url('contact', {subject: 'legal'}) }}">formulaire de contact (motif « Demande légale / RGPD »)</a>.
+      Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr" rel="noopener" target="_blank">CNIL</a>.
+    </p>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,24 @@
+{# RF-03.1 — Fenêtre native <dialog> du glossaire contextuel, pilotée par assets/ts/ui/GlossaryModal.ts :
+   tout élément [data-glossary="<slug>"] (liens des guides, boutons « ? » des simulateurs) l'ouvre.
+   Sans JavaScript, les liens mènent à la fiche /glossaire/<slug>/. #}
+<dialog id="glossary-dialog" class="glass-dialog" aria-labelledby="glossary-dialog-title" aria-describedby="glossary-dialog-definition"
+        data-glossary-dialog data-api-url="{{ url('api_glossary_term', {slug: 'slug-placeholder'}) }}">
+  <div class="dialog-inner">
+    <div class="dialog-header">
+      <div>
+        <span class="dialog-badge">Glossaire financier</span>
+        <h2 class="dialog-title" id="glossary-dialog-title" data-glossary-title>Glossaire</h2>
+      </div>
+      <button type="button" class="dialog-close-x" data-glossary-close aria-label="Fermer la fenêtre"><i class="ri-close-line" aria-hidden="true"></i></button>
+    </div>
+    <p class="dialog-definition" id="glossary-dialog-definition" data-glossary-definition></p>
+    <div class="dialog-example-box" data-glossary-example-box hidden>
+      <span class="dialog-example-label">Exemple chiffré</span>
+      <span data-glossary-example></span>
+    </div>
+    <div class="dialog-footer">
+      <a href="{{ url('glossary_index') }}" class="dialog-ref" data-glossary-link>Lire la fiche complète</a>
+      <button type="button" class="pill-btn pill-btn-primary" data-glossary-close>Compris</button>
+    </div>
+  </div>
+</dialog>

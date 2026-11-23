@@ -1,0 +1,140 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/_cards.html.twig' as cards %}
+
+{% block title %}{{ document.title }}{% endblock %}
+{% block meta_description %}{{ document.metaDescription }}{% endblock %}
+{% block og_type %}article{% endblock %}
+
+{% block structured_data %}
+  {% set json_flags = constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG') %}
+  <script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: document.title,
+    description: document.metaDescription,
+    dateModified: document.updatedAt ? document.updatedAt|date('c') : null,
+    inLanguage: 'fr-FR',
+    educationalLevel: document.level ? document.level.label : null,
+    timeRequired: document.readingTime > 0 ? 'PT' ~ document.readingTime ~ 'M' : null,
+    publisher: {'@type': 'Organization', name: APP_NAME},
+  }|json_encode(json_flags)|raw }}</script>
+  {% if document.faq is not empty %}
+    {% set questions = [] %}
+    {% for item in document.faq %}
+      {% set questions = questions|merge([{'@type': 'Question', name: item.question, acceptedAnswer: {'@type': 'Answer', text: item.answer}}]) %}
+    {% endfor %}
+    <script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions}|json_encode(json_flags)|raw }}</script>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="guide-layout">
+  <article class="guide">
+    <header class="page-header">
+      <p class="page-eyebrow">
+        <a href="{{ url('pillar_hub', {pillar: pillar.value}) }}"><i class="{{ pillar.icon }}" aria-hidden="true"></i> {{ pillar.label }}</a>
+      </p>
+      <h1>{{ document.title }}</h1>
+      <p class="lead">{{ document.metaDescription }}</p>
+      <p class="article-meta">
+        {% if document.level %}
+          <span class="badge badge-soft-primary level-badge level-{{ document.level.value }}"><i class="{{ document.level.icon }}" aria-hidden="true"></i> {{ document.level.label }}</span>
+        {% endif %}
+        {% if document.readingTime > 0 %}
+          <span class="text-muted small"><i class="ri-time-line" aria-hidden="true"></i> {{ document.readingTime }} min de lecture</span>
+        {% endif %}
+        {% if document.updatedAt %}
+          <span class="text-muted small">Mis à jour le <time datetime="{{ document.updatedAt|date('Y-m-d') }}">{{ document.updatedAt|date('d/m/Y') }}</time></span>
+        {% endif %}
+      </p>
+    </header>
+
+    {% if document.takeaways is not empty %}
+      <aside class="box box-info takeaways" aria-labelledby="takeaways-title">
+        <p class="box-title" id="takeaways-title"><i class="ri-flashlight-line" aria-hidden="true"></i> L'essentiel en 30 secondes</p>
+        <ul>
+          {% for item in document.takeaways %}
+            <li>{{ item|with_rates }}</li>
+          {% endfor %}
+        </ul>
+      </aside>
+    {% endif %}
+
+    {% if document.misconception %}
+      <aside class="misconception" aria-label="Idée reçue">
+        <div class="misconception-myth">
+          <p class="misconception-label"><i class="ri-close-circle-line" aria-hidden="true"></i> Idée reçue</p>
+          <p>{{ document.misconception.myth|with_rates }}</p>
+        </div>
+        <div class="misconception-reality">
+          <p class="misconception-label"><i class="ri-checkbox-circle-line" aria-hidden="true"></i> Réalité</p>
+          <p>{{ document.misconception.reality|with_rates }}</p>
+        </div>
+      </aside>
+    {% endif %}
+
+    <div class="prose">
+      {{ document.html|raw|with_rates }}
+    </div>
+
+    {% if simulator %}
+      <section class="guide-simulator" aria-label="Démonstrateur">
+        <p class="sub-block-title"><i class="ri-flask-line" aria-hidden="true"></i> Testez par vous-même</p>
+        {% include 'components/_simulator_embed.html.twig' with {view: simulator} %}
+      </section>
+    {% endif %}
+
+    {% if document.checklist is not empty %}
+      <section class="box checklist" aria-labelledby="checklist-title">
+        <p class="box-title" id="checklist-title"><i class="ri-list-check-3" aria-hidden="true"></i> Passer à l'action</p>
+        <ul class="checklist-items">
+          {% for item in document.checklist %}
+            <li><i class="ri-checkbox-blank-circle-line" aria-hidden="true"></i> {{ item|with_rates }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if document.quiz and document.quiz.questions is not empty %}
+      {% include 'components/_article_quiz_trigger.html.twig' with {article: document} only %}
+      {% include 'components/_article_quiz_modal.html.twig' with {article: document} only %}
+    {% endif %}
+
+    {% set notice = pillar.protectionNotice %}
+    <aside class="box box-warning protection-notice" aria-label="{{ notice.title }}">
+      <p class="box-title"><i class="{{ notice.icon }}" aria-hidden="true"></i> {{ notice.title }}</p>
+      <p>{{ notice.text }}</p>
+    </aside>
+
+    {% if document.faq is not empty %}
+      <section class="page-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions fréquentes</h2>
+        <div class="accordion">
+          {% for item in document.faq %}
+            {% set faq_id = 'faq-' ~ loop.index %}
+            <div class="accordion-item">
+              <button type="button" class="accordion-button" data-ds-toggle="accordion" data-ds-target="#{{ faq_id }}" aria-expanded="{{ loop.first ? 'true' : 'false' }}" aria-controls="{{ faq_id }}">
+                {{ item.question }} <i class="ri-arrow-down-s-line accordion-icon" aria-hidden="true"></i>
+              </button>
+              <div id="{{ faq_id }}" class="accordion-collapse collapse{{ loop.first ? ' show' }}">
+                <div class="accordion-body">{{ item.answer|with_rates }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </article>
+
+  {% if related is not empty %}
+    <section class="page-section related-guides" aria-labelledby="related-title">
+      <h2 id="related-title">Pour aller plus loin</h2>
+      <div class="card-grid">
+        {% for article in related %}
+          {{ cards.article(article, article.pillar != pillar) }}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

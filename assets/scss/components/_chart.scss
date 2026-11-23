@@ -1,0 +1,142 @@
+// ==========================================================================
+// Graphiques SVG (assets/ts/ui/ChartRenderer.ts) : couleurs portées par le CSS
+// ==========================================================================
+
+.chart-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  margin: 0;
+  padding: var(--ds-space-4);
+  border: 1px solid var(--fc-border-specular);
+  border-radius: var(--fc-radius-md);
+  background: var(--fc-surface-sub);
+}
+
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+}
+
+.chart-title {
+  color: var(--fc-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3_5);
+  color: var(--fc-text-muted);
+  font-size: 0.75rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  inline-size: 0.56rem;
+  block-size: 0.56rem;
+  border-radius: 50%;
+  background: var(--chart-color);
+  vertical-align: middle;
+
+  &.is-dashed {
+    border: 2px dashed var(--chart-color);
+    background: transparent;
+  }
+}
+
+.svg-chart-wrap {
+  inline-size: 100%;
+  overflow: hidden;
+  color: var(--fc-text-primary);
+}
+
+.fc-chart {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+// Teintes des séries (identiques en légende et dans le SVG)
+.chart-tone-primary {
+  --chart-color: var(--fc-indigo);
+}
+
+.chart-tone-info {
+  --chart-color: var(--fc-cyan);
+}
+
+.chart-tone-warning {
+  --chart-color: var(--fc-amber);
+}
+
+.chart-tone-success {
+  --chart-color: var(--fc-emerald);
+}
+
+.chart-tone-secondary {
+  --chart-color: var(--fc-teal);
+}
+
+.chart-tone-tertiary {
+  --chart-color: var(--fc-violet);
+}
+
+.chart-tone-muted {
+  --chart-color: var(--fc-text-muted);
+}
+
+.chart-track {
+  fill: color-mix(in srgb, var(--fc-text-muted) 16%, transparent);
+}
+
+.chart-fill,
+.chart-dot {
+  fill: var(--chart-color);
+}
+
+.chart-dot {
+  stroke: var(--fc-surface-solid);
+  stroke-width: 1.5;
+}
+
+.chart-area {
+  fill: var(--chart-color);
+  fill-opacity: 18%;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--chart-color);
+  stroke-width: 2.5;
+
+  &.is-dashed {
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+  }
+}
+
+.chart-grid {
+  stroke: color-mix(in srgb, var(--fc-text-muted) 16%, transparent);
+  stroke-dasharray: 4 4;
+}
+
+.chart-axis {
+  stroke: color-mix(in srgb, var(--fc-text-muted) 28%, transparent);
+}
+
+.chart-value {
+  fill: currentcolor;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chart-label {
+  fill: var(--fc-text-muted);
+  font-size: 11px;
+}

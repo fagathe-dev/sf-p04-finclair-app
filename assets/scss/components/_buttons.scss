@@ -1,0 +1,154 @@
+// ==========================================================================
+// Boutons pilules expressifs (micro-morphing au clic) et liens-boutons
+// ==========================================================================
+
+@use "../themes/mixins" as fc;
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2_5) var(--ds-space-4);
+  border: 1px solid var(--fc-border-specular);
+  border-radius: var(--fc-radius-pill);
+  background: var(--fc-surface-pill);
+  color: var(--fc-text-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--fc-duration-fast) var(--fc-ease-spring),
+    border-radius var(--fc-duration-fast) var(--fc-ease-spring),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  @include fc.pill-states;
+
+  &:focus-visible {
+    @include fc.focus-visible-ring;
+  }
+}
+
+.pill-btn-primary,
+.btn-primary,
+.btn-solid-primary {
+  border-color: rgb(255 255 255 / 25%);
+  background: var(--fc-gradient-primary);
+  color: #fff;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--fc-indigo) 35%, transparent);
+
+  &:hover {
+    border-color: rgb(255 255 255 / 40%);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--fc-indigo-deep), #000 8%) 0%,
+      color-mix(in srgb, var(--fc-violet), #000 8%) 100%
+    );
+    color: #fff;
+  }
+}
+
+// Terme technique ouvrant la fenêtre <dialog> du glossaire : badge aux angles quasi droits,
+// couleur primary-subtle du design system (conteneur primaire + texte « on-container »)
+.fc-glossary-trigger {
+  display: inline;
+  margin: 0;
+  padding: 0.05em 0.35em;
+  border: 1px solid transparent;
+  border-radius: 0.09rem;
+  background-color: fc.role-color("info", "container");
+  color: fc.role-color("info", "on-container");
+  font: inherit;
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: inherit;
+  text-align: start;
+  vertical-align: baseline;
+  cursor: help;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  transition:
+    border-color 0.2s ease,
+    filter 0.2s ease;
+
+  &:hover {
+    border-color: transparent;
+    filter: brightness(0.97);
+  }
+
+  &:focus-visible {
+    @include fc.focus-visible-ring;
+  }
+
+  &.glossary-term-icon {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+  }
+}
+
+.glossary-term-btn,
+.glossary-term {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding: 0.08rem var(--ds-space-2);
+  border: 1px dashed var(--fc-border-accent);
+  border-radius: var(--fc-radius-pill);
+  background: color-mix(in srgb, var(--fc-indigo) 14%, transparent);
+  color: var(--fc-text-accent);
+  font: inherit;
+  font-size: 0.84em;
+  line-height: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  vertical-align: baseline;
+  cursor: help;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--fc-indigo) 26%, transparent);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    @include fc.focus-visible-ring;
+  }
+}
+
+.glossary-term-icon {
+  justify-content: center;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  padding: 0;
+}
+
+.inline-link-btn {
+  color: var(--fc-text-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--fc-text-primary);
+  }
+}
+
+.share-feedback {
+  color: var(--fc-emerald);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  opacity: 0%;
+  transition: opacity 0.25s ease;
+
+  &.visible {
+    opacity: 100%;
+  }
+}

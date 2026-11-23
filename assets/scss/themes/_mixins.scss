@@ -1,0 +1,46 @@
+// ==========================================================================
+// Outils Sass propres à FinClair (aucune sortie CSS)
+// --------------------------------------------------------------------------
+// Séparé de abstracts/ (copie intacte du design system).
+// Charger avec : @use '../themes/mixins' as fc;
+// Réexporte role-color() du design system : fc.role-color('primary', 'container')
+// ==========================================================================
+
+@forward '../abstracts/functions' show role-color;
+
+// Verre trempé : flou + bordure spéculaire + ombre
+@mixin glass($surface: var(--fc-surface-glass), $radius: var(--fc-radius-xl)) {
+  border: 1px solid var(--fc-border-specular);
+  border-radius: $radius;
+  background: $surface;
+  box-shadow: var(--fc-shadow-glass);
+  backdrop-filter: var(--fc-glass-blur);
+}
+
+// Zone de lecture : haute opacité, contraste AA garanti sur les halos
+@mixin reading-surface {
+  border: 1px solid var(--fc-border-specular);
+  border-radius: var(--fc-radius-xl);
+  background: var(--fc-surface-reading);
+  box-shadow: var(--fc-shadow-sub);
+  backdrop-filter: var(--fc-glass-blur);
+}
+
+// Calque d'état d'une pilule (survol / pression) via color-mix
+@mixin pill-states($base: var(--fc-surface-pill), $content: var(--fc-text-primary)) {
+  &:hover {
+    border-color: var(--fc-border-specular-hover);
+    background: color-mix(in srgb, $base, $content 8%);
+  }
+
+  &:active {
+    border-radius: var(--fc-radius-md);
+    background: color-mix(in srgb, $base, $content 12%);
+    transform: scale(0.96);
+  }
+}
+
+@mixin focus-visible-ring {
+  outline: 2px solid var(--ds-focus-ring-color);
+  outline-offset: 2px;
+}

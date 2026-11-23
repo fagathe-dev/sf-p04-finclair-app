@@ -1,0 +1,49 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/_cards.html.twig' as cards %}
+
+{% block title %}{{ term.title }} : définition{% endblock %}
+{% block meta_description %}{{ term.metaString('definition', term.metaDescription) }}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">{{ {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: term.title,
+  description: term.metaString('definition', term.metaDescription),
+  inDefinedTermSet: url('glossary_index'),
+}|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}</script>
+{% endblock %}
+
+{% block content %}
+<article class="guide glossary-term-page">
+  <header class="page-header">
+    <p class="page-eyebrow"><i class="ri-book-2-line" aria-hidden="true"></i> Glossaire</p>
+    <h1>{{ term.title }}</h1>
+    <p class="lead">{{ term.metaString('definition', term.metaDescription) }}</p>
+  </header>
+
+  {% if term.metaString('example') %}
+    <div class="box box-info">
+      <p class="box-title"><i class="ri-calculator-line" aria-hidden="true"></i> Exemple chiffré</p>
+      <p>{{ term.metaString('example') }}</p>
+    </div>
+  {% endif %}
+
+  <div class="prose">
+    {{ term.html|raw }}
+  </div>
+
+  <p><a href="{{ url('glossary_index') }}" class="btn btn-ghost-secondary"><i class="ri-arrow-left-line" aria-hidden="true"></i> Tout le glossaire</a></p>
+</article>
+
+{% if related is not empty %}
+  <section class="page-section" aria-labelledby="related-title">
+    <h2 id="related-title">Articles associés</h2>
+    <div class="card-grid">
+      {% for article in related %}
+        {{ cards.article(article, true) }}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

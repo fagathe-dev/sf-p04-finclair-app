@@ -1,0 +1,47 @@
+{# Barre de navigation fixe en verre dépoli : 4 piliers, boîte à outils, observatoire, badge de
+   synchronisation Webstat et sélecteur de mode auto | clair | sombre (assets/ts/theme_switcher.ts) #}
+{% set route = app.request.attributes.get('_route') %}
+{% set current_pillar = app.request.attributes.get('pillar') %}
+{% set current_pillar = current_pillar.value is defined ? current_pillar.value : current_pillar %}
+{% set links = [] %}
+{% for pillar in enum('App\\Enum\\Pillar').cases %}
+  {% set links = links|merge([{label: pillar.shortLabel, url: url('pillar_hub', {pillar: pillar.value}), active: current_pillar == pillar.value}]) %}
+{% endfor %}
+{% set status = rates_status() %}
+{% set status_labels = {fresh: 'Taux BdF à jour', stale: 'Taux BdF en cours de mise à jour', unavailable: 'Taux BdF indisponibles'} %}
+
+<header class="top-navbar">
+  <div class="navbar-inner">
+    <a href="{{ url('home') }}" class="brand-logo" aria-label="{{ APP_NAME }} — accueil">
+      {% include 'components/_logo.html.twig' with {variant: 'full', size: 30} only %}
+    </a>
+
+    <a href="{{ url('observatory') }}" class="status-badge status-badge-{{ status }}" title="Données synchronisées depuis l'API Webstat de la Banque de France">
+      <span class="status-pulse" aria-hidden="true"></span>
+      {{ status_labels[status] }}
+    </a>
+
+    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+      <i class="ri-menu-line" aria-hidden="true"></i>
+    </button>
+
+    {# Mobile / tablette : menu déroulant (liens + mode d'affichage) ; desktop : éléments à plat dans la barre #}
+    <div class="nav-menu" id="main-nav">
+      <nav class="nav-links" aria-label="Navigation principale">
+        {% for link in links %}
+          <a href="{{ link.url }}" class="nav-link"{% if link.active %} aria-current="page"{% endif %}>{{ link.label }}</a>
+        {% endfor %}
+      </nav>
+
+      <div class="nav-theme">
+        <span class="nav-theme-label" id="nav-theme-label">Mode d'affichage</span>
+        {# Segmented control du design system, piloté par theme_switcher.ts #}
+        <div class="segmented-control segmented-control-sm theme-switcher" role="radiogroup" aria-labelledby="nav-theme-label" data-theme-switcher>
+          <button type="button" class="segmented-control-option" role="radio" aria-checked="false" data-value="auto" aria-label="Automatique (selon l'appareil)" title="Automatique"><i class="ri-computer-line" aria-hidden="true"></i></button>
+          <button type="button" class="segmented-control-option" role="radio" aria-checked="false" data-value="light" aria-label="Clair" title="Clair"><i class="ri-sun-line" aria-hidden="true"></i></button>
+          <button type="button" class="segmented-control-option" role="radio" aria-checked="true" data-value="dark" aria-label="Sombre" title="Sombre"><i class="ri-moon-line" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

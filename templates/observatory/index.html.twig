@@ -1,0 +1,64 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/_cards.html.twig' as cards %}
+
+{% block title %}Observatoire des taux officiels : usure, livrets, crédit immobilier{% endblock %}
+{% block meta_description %}Taux du Livret A, du LEP, du PEL, taux moyen des crédits immobiliers, seuils de l'usure et inflation : les derniers chiffres publiés par la Banque de France et l'INSEE.{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <p class="page-eyebrow"><i class="ri-line-chart-line" aria-hidden="true"></i> Tableau de bord</p>
+  <h1>Observatoire des taux</h1>
+  <p class="lead">Les dernières valeurs publiées par la Banque de France (Webstat) et l'INSEE, synchronisées chaque nuit.</p>
+</header>
+
+{# RF-04.1 : bandeau en tête de l'observatoire #}
+{% include 'components/_info_banner.html.twig' with {ref: url('observatory')} only %}
+
+{% if not available %}
+  <div class="alert alert-soft-warning" role="status">
+    <i class="ri-alert-line alert-icon" aria-hidden="true"></i>
+    <div class="alert-content">Les taux officiels sont momentanément indisponibles. Merci de revenir un peu plus tard.</div>
+  </div>
+{% endif %}
+
+<div class="observatory-groups">
+  {% for title, rows in groups %}
+    <section class="card observatory-group" aria-labelledby="observatory-group-{{ loop.index }}">
+      <div class="card-header"><h2 class="card-title" id="observatory-group-{{ loop.index }}">{{ title }}</h2></div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle observatory-table">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Indicateur</th>
+              <th scope="col" class="text-end">Valeur</th>
+              <th scope="col">Période</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <th scope="row">{{ row.key.label }}</th>
+                <td class="text-end rate-value">{{ cards.rate_value(row.rate) }}</td>
+                <td>{{ row.rate.period ?? '—' }}</td>
+                <td>
+                  {% if row.rate %}
+                    <span class="badge badge-soft-{{ row.key.source.value == 'insee' ? 'tertiary' : 'primary' }}" title="{{ row.rate.series }}">{{ row.key.source.label }}</span>
+                  {% else %}—{% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endfor %}
+</div>
+
+<p class="small text-muted">
+  Les seuils de l'usure sont les taux maximaux légaux (TAEG) qu'un prêteur peut pratiquer pour une catégorie de crédit.
+  Comment les utiliser ? Consultez notre <a href="{{ url('article_show', {pillar: 'projets-credit', slug: 'taeg-taux-usure'}) }}">article sur le TAEG et le taux d'usure</a>
+  ou la <a href="{{ url('legal_methodology') }}">méthodologie</a>.
+</p>
+{% include 'components/_credit_notice.html.twig' %}
+{% endblock %}

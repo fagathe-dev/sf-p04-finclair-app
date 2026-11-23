@@ -1,32 +1,46 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-ui-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}{{ APP_NAME }}{% endblock %}</title>
-  {% block meta %}{% endblock %}
+  <title>{% block title %}{{ APP_NAME }}{% endblock %} | {{ APP_NAME }}</title>
+  <meta name="description" content="{% block meta_description %}Guides pédagogiques et simulateurs financiers gratuits, alimentés par les taux officiels de la Banque de France et de l'INSEE : crédit immobilier, crédit à la consommation, épargne.{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}{{ app.request.schemeAndHttpHost ~ app.request.pathInfo }}{% endblock %}">
+  {% block robots %}{% endblock %}
+  <meta name="theme-color" content="#0f172b">
 
-  {# Thème appliqué avant le premier rendu (pas de flash clair → sombre).
-     Même clé et mêmes valeurs que services/theme.ts du design system #}
-  <script>
-    (function () {
-      var mode = 'auto';
-      try { mode = localStorage.getItem('ds-theme') || 'auto'; } catch (e) {}
-      var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.setAttribute('data-ui-theme', dark ? 'dark' : 'light');
-    })();
-  </script>
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:site_name" content="{{ APP_NAME }}">
+  <meta property="og:title" content="{{ block('title')|trim }}">
+  <meta property="og:description" content="{{ block('meta_description')|trim }}">
+  <meta property="og:url" content="{{ block('canonical')|trim }}">
+  <meta property="og:locale" content="fr_FR">
 
-  <link rel="icon" href="{{ asset(APP_FAVICON) }}" type="image/x-icon">
+  {# Thème appliqué avant le premier rendu (sombre par défaut) et bascule sombre / clair :
+     assets/ts/theme_switcher.ts, script classique bloquant (pas de type="module") #}
+  <script src="{{ asset('js/theme_switcher.js') }}"></script>
 
-  {# Design System (mode CDN via DESIGN_SYSTEM_URL) #}
+  <link rel="icon" href="{{ asset('images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="alternate icon" href="{{ asset(APP_FAVICON) }}">
+
+  {# Design System (mode CDN via DESIGN_SYSTEM_URL) puis couche d'identité FinClair (assets/scss/app.scss) #}
   <link rel="stylesheet" href="{{ DESIGN_SYSTEM_URL }}/assets/ds-icons.css">
   <link rel="stylesheet" href="{{ DESIGN_SYSTEM_URL }}/css/ds-ui-kit.css">
-  {# Styles de l'application (assets/scss/app.scss) #}
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
   {% block stylesheets %}{% endblock %}
+
+  {% block structured_data %}{% endblock %}
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Aller au contenu</a>
+
+  {# Lueurs radiales d'arrière-plan (réfraction du verre) : décoratives, masquées à l'impression #}
+  <div class="fc-ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-tech"></div>
+    <div class="ambient-orb ambient-orb-indigo"></div>
+    <div class="ambient-orb ambient-orb-teal"></div>
+  </div>
+
   {% block body %}{% endblock %}
 
   <script type="module" src="{{ DESIGN_SYSTEM_URL }}/js/main.js"></script>

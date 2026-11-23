@@ -36,6 +36,8 @@ php bin/console security:hash-password
 | `npm run build` | Compilation de production (minifiée, code de sortie 1 en cas d'erreur) |
 | `npm run typecheck` | Vérification TypeScript stricte (`tsc --noEmit`) |
 | `npm test` | Tests Vitest (`assets/ts/**/*.test.ts`) |
+| `npm run lint` / `npm run lint:fix` | Typecheck, ESLint, Stylelint, lint Symfony (container, Twig, YAML) et PHPStan / corrections automatiques |
+| `php bin/console app:sync-rates` | Synchronisation manuelle des taux officiels (Webstat + INSEE) |
 | `php bin/phpunit` | Tests PHP (`WebTestCase` / `KernelTestCase`) |
 | `php bin/console lint:container` / `lint:yaml config` / `lint:twig templates` | Validation avant exécution |
 | `php bin/console core-php:log-file-rotation` | Purge des logs JSON de plus de 30 jours (`logs/`) |
@@ -46,7 +48,7 @@ php bin/console security:hash-password
 ## Tâches planifiées (production)
 
 ```cron
-# RF-01.1 : synchronisation nocturne des taux (commande à développer : SyncRatesCommand)
+# RF-01.1 : synchronisation nocturne des taux
 0 2 * * * cd /chemin/app && php bin/console app:sync-rates --no-interaction
 # Rotation des logs core-php
 0 3 * * * cd /chemin/app && php bin/console core-php:log-file-rotation --no-interaction
@@ -61,5 +63,5 @@ php bin/console cache:clear --env=prod
 ```
 
 - Variables réelles : `.env.local` sur le serveur ou `bin/console secrets:set` (Symfony Secrets).
-- Dossiers accessibles en écriture par PHP : `var/`, `logs/`, `config/data/` (`API_SAVE_PATH`).
+- Dossiers accessibles en écriture par PHP : `var/`, `logs/`, `config/data/` (fichier des taux `WEBSTAT_API_STATIC_DATA`).
 - Aucun `asset-map:compile` : les fichiers compilés sont servis tels quels depuis `public/`.

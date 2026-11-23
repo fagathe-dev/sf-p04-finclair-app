@@ -1,0 +1,115 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}Méthodologie, formules et sources Open Data{% endblock %}
+{% block meta_description %}Formules financières utilisées par nos simulateurs, séries Open Data de la Banque de France et de l'INSEE interrogées chaque nuit, et règles de transparence.{% endblock %}
+
+{% block content %}
+<article class="guide">
+  <header class="page-header">
+    <p class="page-eyebrow"><i class="ri-book-open-line" aria-hidden="true"></i> Transparence</p>
+    <h1>Méthodologie et sources</h1>
+    <p class="lead">Comment nos simulateurs calculent, d'où viennent les taux et comment nous les mettons à jour.</p>
+  </header>
+
+  <div class="prose">
+    <h2 id="sources">Sources Open Data</h2>
+    <p>
+      Chaque nuit à 2 h, les dernières valeurs publiées sont récupérées sur l'API <strong>Webstat</strong> de la Banque de France
+      et sur l'API <strong>Melodi</strong> de l'INSEE. Si une seule série manque ou est invalide, la mise à jour est abandonnée
+      et les valeurs précédentes sont conservées : vous ne voyez jamais un jeu de taux incomplet. La date de dernière mise à
+      jour est affichée sous chaque simulateur.
+    </p>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr><th scope="col">Indicateur</th><th scope="col">Source</th><th scope="col">Série</th></tr>
+        </thead>
+        <tbody>
+          {% for key in rate_keys %}
+            <tr>
+              <th scope="row">{{ key.label }}</th>
+              <td>{{ key.source.label }}</td>
+              <td><code class="code-inline">{{ key.webstatSeriesKey ?? (key.value == 'inflation' ? 'DS_IPC_PRINC — glissement annuel (YOY)' : 'DS_IPC_PRINC — indice (IX)') }}</code></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="formules">Formules des simulateurs</h2>
+
+    <h3>Mensualité d'un prêt amortissable (annuités constantes)</h3>
+    <p>
+      <code class="code-inline">M = C × t / (1 − (1 + t)<sup>−n</sup>)</code> avec <em>C</em> le capital emprunté,
+      <em>t</em> le taux nominal annuel divisé par 12 et <em>n</em> le nombre de mensualités. Pour un taux nul,
+      <code class="code-inline">M = C / n</code>. Chaque mensualité se décompose en intérêts (capital restant dû × <em>t</em>)
+      et en capital amorti (le reste). L'assurance emprunteur est calculée sur le capital initial (taux annuel / 12).
+    </p>
+
+    <h3>Capacité d'emprunt (règle HCSF)</h3>
+    <p>
+      Le taux d'endettement, assurance comprise, est plafonné à <strong>35 %</strong> des revenus nets. Les loyers perçus sont
+      retenus à <strong>70 %</strong>. La mensualité maximale (35 % des revenus, moins les crédits en cours) est convertie en
+      capital empruntable pour 15, 20 et 25 ans (27 ans en VEFA ou dans l'ancien avec au moins 10 % de travaux). Le budget
+      net vendeur ajoute l'apport puis retranche les frais de notaire estimés.
+    </p>
+
+    <h3>TAEG</h3>
+    <p>
+      Le taux annuel effectif global est le taux actuariel qui égalise le montant réellement mis à disposition (capital
+      moins frais de dossier et de garantie) et la valeur actualisée de toutes les échéances (intérêts, capital et
+      assurance). Il est obtenu par résolution numérique (méthode de Newton-Raphson, avec repli par dichotomie) puis
+      comparé au <strong>seuil de l'usure</strong> de la catégorie de prêt et de la tranche de durée correspondantes.
+    </p>
+
+    <h3>Rachat et renégociation</h3>
+    <p>
+      Indemnités de remboursement anticipé : <code class="code-inline">IRA = min(6 mois d'intérêts au taux actuel, 3 % du capital restant dû)</code>.
+      Le gain net compare le coût des intérêts restants avec le nouveau taux, puis déduit les IRA et les nouveaux frais ;
+      le point mort est le nombre de mois d'économies nécessaires pour amortir ces coûts.
+    </p>
+
+    <h3>Prêt relais</h3>
+    <p>
+      Avance égale à 60 % à 80 % de la valeur estimée du bien, diminuée du capital restant dû éventuel. Les intérêts
+      intercalaires sont estimés sur la durée du relais (12 à 24 mois), remboursement du capital à la vente.
+    </p>
+
+    <h3>Frais de notaire</h3>
+    <p>
+      Estimation forfaitaire des droits de mutation et émoluments : 7,5 % à 8 % du prix dans l'ancien, 2,5 % à 3 % dans
+      le neuf. Le montant exact dépend du département et du détail de l'acte.
+    </p>
+
+    <h3>Crédit à la consommation et arbitrage cash / crédit</h3>
+    <p>
+      Mensualité selon la même formule d'annuités constantes, contrôle du TAEG face au seuil de l'usure de la tranche de
+      montant (jusqu'à 3 000 €, de 3 000 € à 6 000 €, plus de 6 000 €). L'arbitrage compare le coût total des intérêts du
+      crédit avec les intérêts composés que l'épargne aurait rapportés si elle avait été conservée et utilisée pour
+      rembourser les mensualités.
+    </p>
+
+    <h3>Livrets réglementés (règle des quinzaines)</h3>
+    <p>
+      Les intérêts sont calculés par quinzaine (du 1er au 15 et du 16 à la fin du mois) : un versement porte intérêt à
+      partir de la quinzaine suivante. Les intérêts sont capitalisés au 31 décembre. Les versements au-delà des plafonds
+      légaux (22 950 € Livret A, 12 000 € LDDS, 10 000 € LEP, 61 200 € PEL, 15 300 € CEL) sont bloqués. Les intérêts du PEL
+      et du CEL sont soumis au prélèvement forfaitaire unique de 30 % ; ceux du Livret A, du LDDS et du LEP sont exonérés.
+    </p>
+
+    <h3>Intérêts composés et euros constants</h3>
+    <p>
+      Capitalisation mensuelle au taux équivalent du rendement annuel du profil (prudent 2,5 %, équilibré 4 %, dynamique
+      6 % : hypothèses de rendement net de frais, avant fiscalité, non garanties). En euros constants, chaque année est
+      déflatée de l'inflation sur un an publiée par l'INSEE.
+    </p>
+
+    <h2 id="liens-partenaires">Liens partenaires et indépendance</h2>
+    <p>
+      {{ APP_NAME }} ne perçoit aucune commission sur les simulations. Si un lien commercial (affiliation) ou un article
+      sponsorisé est un jour publié, il sera signalé explicitement par la mention « Lien partenaire » ou « Article
+      sponsorisé », placée avant le contenu concerné. Les simulateurs et les taux affichés ne sont jamais influencés par un partenaire.
+    </p>
+  </div>
+</article>
+{% endblock %}

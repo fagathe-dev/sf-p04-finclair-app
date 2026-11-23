@@ -1,0 +1,60 @@
+{# Paramètre d'un simulateur (App\Simulator\SimulatorField). Variables : field, value, prefix, hidden
+   - nombre : champ numérique + curseur synchronisés par SimulatorMount.ts
+   - choix  : pilules segmentées (aria-pressed) + input caché porteur de la valeur
+   - case   : interrupteur #}
+{% set id = prefix ~ '-' ~ field.name %}
+
+{% if hidden %}
+  {# Mode Compact : paramètre avancé conservé pour le calcul et transmis au simulateur détaillé #}
+  <input type="hidden" name="{{ field.name }}" value="{{ value is same as(true) ? 1 : (value is same as(false) ? 0 : value) }}" data-simulator-input>
+
+{% elseif field.type == 'checkbox' %}
+  <div class="control-item">
+    <div class="form-check form-switch">
+      <input class="form-check-input" type="checkbox" role="switch" id="{{ id }}" name="{{ field.name }}" value="1"{{ value ? ' checked' }} data-simulator-input>
+      <label class="form-check-label" for="{{ id }}">{{ field.label }}</label>
+      {% if field.glossary %}{{ _self.glossary(field) }}{% endif %}
+    </div>
+  </div>
+
+{% elseif field.type == 'choice' %}
+  <div class="control-item">
+    <span class="control-label" id="{{ id }}-label">
+      {{ field.label }}
+      {% if field.glossary %}{{ _self.glossary(field) }}{% endif %}
+    </span>
+    <div class="segmented-pills" role="group" aria-labelledby="{{ id }}-label" data-choice-group="{{ field.name }}">
+      {% for option_value, option_label in field.options %}
+        <button type="button" class="seg-pill" data-choice-value="{{ option_value }}" aria-pressed="{{ option_value == value ? 'true' : 'false' }}">{{ option_label }}</button>
+      {% endfor %}
+    </div>
+    <input type="hidden" name="{{ field.name }}" value="{{ value }}" data-simulator-input>
+  </div>
+
+{% else %}
+  <div class="control-item">
+    <div class="control-header">
+      <span class="control-label">
+        <label for="{{ id }}">{{ field.label }}</label>
+        {% if field.glossary %}{{ _self.glossary(field) }}{% endif %}
+      </span>
+      <span class="number-input-wrap">
+        <input type="number" class="number-input tabular" id="{{ id }}" name="{{ field.name }}" value="{{ value }}"
+               {%- if field.min is not null %} min="{{ field.min }}"{% endif %}
+               {%- if field.max is not null %} max="{{ field.max }}"{% endif %}
+               {%- if field.step is not null %} step="{{ field.step }}"{% endif %}
+               inputmode="decimal"{% if field.help %} aria-describedby="{{ id }}-help"{% endif %} data-simulator-input>
+        {% if field.unit %}<span class="number-unit" aria-hidden="true">{{ field.unit }}</span>{% endif %}
+      </span>
+    </div>
+    {% if field.hasSlider %}
+      <input type="range" class="fc-slider" min="{{ field.min }}" max="{{ field.sliderUpperBound }}" step="{{ field.step }}" value="{{ min(value, field.sliderUpperBound) }}"
+             aria-label="Curseur : {{ field.label }}" data-slider-for="{{ field.name }}">
+    {% endif %}
+    {% if field.help %}<p class="control-hint" id="{{ id }}-help">{{ field.help }}</p>{% endif %}
+  </div>
+{% endif %}
+
+{% macro glossary(field) %}
+  <a href="{{ url('glossary_term', {slug: field.glossary}) }}" class="glossary-term-btn glossary-term-icon" data-glossary="{{ field.glossary }}" aria-label="Définition : {{ field.label }}">?</a>
+{% endmacro %}

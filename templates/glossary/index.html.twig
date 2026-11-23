@@ -1,0 +1,34 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}Glossaire des termes financiers{% endblock %}
+{% block meta_description %}TAEG, taux d'usure, quotité, IRA, quinzaines, amortissement… Les définitions claires des termes du crédit et de l'épargne, avec des exemples chiffrés.{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <p class="page-eyebrow"><i class="ri-book-2-line" aria-hidden="true"></i> Glossaire</p>
+  <h1>Glossaire des termes financiers</h1>
+  <p class="lead">Les définitions essentielles du crédit et de l'épargne, illustrées par un exemple chiffré.</p>
+</header>
+
+<nav class="glossary-letters" aria-label="Lettres du glossaire">
+  {% for letter in letters|keys %}
+    <a href="#lettre-{{ letter|lower }}" class="chip">{{ letter }}</a>
+  {% endfor %}
+</nav>
+
+{% for letter, terms in letters %}
+  <section class="glossary-letter" id="lettre-{{ letter|lower }}" aria-labelledby="lettre-{{ letter|lower }}-title">
+    <h2 id="lettre-{{ letter|lower }}-title">{{ letter }}</h2>
+    <dl class="glossary-list">
+      {% for term in terms %}
+        <div class="glossary-entry">
+          <dt><a href="{{ url('glossary_term', {slug: term.slug}) }}">{{ term.title }}</a></dt>
+          <dd class="text-muted">{{ term.metaString('definition', term.metaDescription) }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </section>
+{% else %}
+  <p class="text-muted">Le glossaire est en cours de rédaction.</p>
+{% endfor %}
+{% endblock %}

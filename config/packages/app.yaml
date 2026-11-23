@@ -1,18 +1,31 @@
 # Paramètres applicatifs (spécifications §4.4) : aucune URL, aucun secret ni chemin
 # n'est codé en dur dans les services, tout est lu depuis l'environnement.
 parameters:
-    # Dossier d'écriture des données statiques (rates.json, rates.tmp.json, rates.backup.json).
-    # API_SAVE_PATH est relatif à la racine du projet (config/data/) : hors de public/,
-    # aucun fichier JSON n'est servi directement, le front lit les taux via le proxy /api/...
-    app.rates.save_path: '%kernel.project_dir%/%env(API_SAVE_PATH)%'
-    app.rates.file_name: 'rates.json'
-    # Au-delà de cette durée, rates.json est considéré comme périmé (RF-01.3 : fallback API)
-    app.rates.max_age: '%env(int:RATES_MAX_AGE)%'
+    # Variables d'environnement lues avec le processeur resolve: (les %paramètres% de la valeur sont résolus).
+    # Fichier unique des taux normalisés (Webstat + INSEE), chemin absolu, ex. %kernel.project_dir%/config/data/webstat.json.
+    # Écriture atomique : <nom>.tmp.json puis renommage, ancienne version en <nom>.backup.json.
+    # Hors de public/ : le front lit les taux via GET /api/rates.
+    app.rates.file: '%env(resolve:WEBSTAT_API_STATIC_DATA)%'
+    # Au-delà de cette durée (secondes), le fichier est périmé (RF-01.3 : rafraîchissement à la demande)
+    app.rates.max_age: '%env(int:resolve:RATES_MAX_AGE)%'
+    # Après un échec de synchronisation, pas de nouvel appel à la demande pendant ce délai (secondes)
+    app.rates.retry_delay: 900
 
     # Contenus éditoriaux versionnés (Markdown + Frontmatter YAML)
     app.content.dir: '%kernel.project_dir%/content'
-    app.content.guides_dir: '%app.content.dir%/guides'
+    app.content.articles_dir: '%app.content.dir%/articles'
     app.content.glossary_dir: '%app.content.dir%/glossaire'
 
     # Destinataire des messages du formulaire /contact/ (RG-14)
-    app.contact.recipient: '%env(CONTACT_RECIPIENT_EMAIL)%'
+    app.contact.recipient: '%env(resolve:CONTACT_RECIPIENT_EMAIL)%'
+
+    # Mentions légales et politique de confidentialité (RF-04.3)
+    app.legal.publisher:
+        name: '%env(resolve:LEGAL_PUBLISHER_NAME)%'
+        status: '%env(resolve:LEGAL_PUBLISHER_STATUS)%'
+        address: '%env(resolve:LEGAL_PUBLISHER_ADDRESS)%'
+        siret: '%env(resolve:LEGAL_PUBLISHER_SIRET)%'
+        email: '%env(resolve:LEGAL_PUBLISHER_EMAIL)%'
+        director: '%env(resolve:LEGAL_PUBLICATION_DIRECTOR)%'
+    # Durée de conservation des messages de contact (boîte e-mail de l'éditeur), en mois
+    app.legal.contact_retention_months: 12

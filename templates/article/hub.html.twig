@@ -1,0 +1,51 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/_cards.html.twig' as cards %}
+
+{% block title %}{{ document.title }}{% endblock %}
+{% block meta_description %}{{ document.metaDescription }}{% endblock %}
+
+{% block content %}
+<article class="guide guide-pillar">
+  <header class="page-header">
+    <p class="page-eyebrow"><i class="{{ pillar.icon }}" aria-hidden="true"></i> Pilier d'apprentissage</p>
+    <h1>{{ document.title }}</h1>
+    <p class="lead">{{ document.metaDescription }}</p>
+  </header>
+
+  <div class="prose">
+    {{ document.html|raw|with_rates }}
+  </div>
+</article>
+
+{% for level in enum('App\\Enum\\ArticleLevel').cases %}
+  {% set level_articles = articles|filter(a => a.level == level) %}
+  {% if level_articles is not empty %}
+    <section class="page-section" aria-labelledby="hub-level-{{ level.value }}">
+      <h2 id="hub-level-{{ level.value }}"><i class="{{ level.icon }}" aria-hidden="true"></i> {{ level.label }}</h2>
+      <div class="card-grid">
+        {% for article in level_articles %}
+          {{ cards.article(article) }}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endfor %}
+
+{% set unleveled = articles|filter(a => a.level is null) %}
+{% if unleveled is not empty %}
+  <section class="page-section" aria-labelledby="hub-other">
+    <h2 id="hub-other">Autres articles</h2>
+    <div class="card-grid">
+      {% for article in unleveled %}
+        {{ cards.article(article) }}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% set notice = pillar.protectionNotice %}
+<aside class="box box-warning protection-notice" aria-label="{{ notice.title }}">
+  <p class="box-title"><i class="{{ notice.icon }}" aria-hidden="true"></i> {{ notice.title }}</p>
+  <p>{{ notice.text }}</p>
+</aside>
+{% endblock %}

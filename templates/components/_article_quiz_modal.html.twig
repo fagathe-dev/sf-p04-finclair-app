@@ -1,0 +1,84 @@
+{# Modale native <dialog> du quiz de validation des acquis, pilotée par assets/ts/quiz/QuizModalController.ts.
+   Variables : article (App\DTO\ContentDocument) #}
+{% set quiz = article.quiz|quiz_with_rates %}
+{% set pillar_slug = article.pillar ? article.pillar.value : '' %}
+{% set quiz_id = pillar_slug ? pillar_slug ~ '/' ~ article.slug : article.slug %}
+{% set question_count = quiz.questions|length %}
+
+<dialog class="fc-quiz-dialog"
+        id="quiz-modal-{{ article.slug }}"
+        aria-labelledby="quiz-modal-title-{{ article.slug }}"
+        data-quiz-modal
+        data-quiz-id="{{ quiz_id }}"
+        data-quiz-payload="{{ quiz|json_encode|e('html_attr') }}">
+  <div class="fc-quiz-dialog__surface">
+    <header class="fc-quiz-dialog__header">
+      <div class="fc-quiz-dialog__headings">
+        <span class="fc-quiz-dialog__eyebrow">Validation des acquis</span>
+        <h2 class="fc-quiz-dialog__title" id="quiz-modal-title-{{ article.slug }}">
+          {{ quiz.title }}
+        </h2>
+      </div>
+      <div class="fc-quiz-dialog__header-tools">
+        <span class="fc-quiz-dialog__step tabular" data-quiz-step-label>
+          Question 1 / {{ question_count }}
+        </span>
+        <button type="button"
+                class="fc-quiz-dialog__close"
+                data-quiz-close
+                aria-label="Fermer le quiz">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="fc-quiz-dialog__progress"
+         role="progressbar"
+         aria-label="Progression du quiz"
+         aria-valuemin="0"
+         aria-valuemax="{{ question_count }}"
+         aria-valuenow="1"
+         data-quiz-progress>
+      <div class="fc-quiz-dialog__progress-fill" data-quiz-progress-fill></div>
+    </div>
+
+    <div class="fc-quiz-dialog__body">
+      <div class="fc-quiz-dialog__stage" data-quiz-stage></div>
+
+      <div class="fc-quiz-dialog__feedback"
+           data-quiz-feedback
+           aria-live="polite"
+           hidden></div>
+    </div>
+
+    <footer class="fc-quiz-dialog__footer">
+      <div class="fc-quiz-dialog__footer-start">
+        <button type="button"
+                class="ds-btn pill-btn"
+                data-quiz-close>
+          Fermer
+        </button>
+      </div>
+      <div class="fc-quiz-dialog__footer-end">
+        <button type="button"
+                class="ds-btn pill-btn"
+                data-quiz-restart
+                hidden>
+          <i class="ri-refresh-line" aria-hidden="true"></i> Refaire le quiz
+        </button>
+        <button type="button"
+                class="ds-btn pill-btn pill-btn-primary"
+                data-quiz-submit
+                disabled>
+          Valider ma réponse
+        </button>
+        <button type="button"
+                class="ds-btn pill-btn pill-btn-primary"
+                data-quiz-next
+                hidden>
+          Question suivante <i class="ri-arrow-right-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </footer>
+  </div>
+</dialog>

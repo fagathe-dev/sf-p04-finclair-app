@@ -1,0 +1,31 @@
+{% extends 'layouts/admin.html.twig' %}
+
+{% block title %}{{ label }} — Administration{% endblock %}
+{% block admin_title %}{{ label }}{% endblock %}
+
+{% block content %}
+<p><a href="{{ url('admin_emails') }}" class="btn btn-ghost-secondary btn-sm"><i class="ri-arrow-left-line" aria-hidden="true"></i> Tous les templates</a></p>
+
+<section class="card">
+  <div class="card-body">
+    <dl class="email-meta">
+      <dt>Objet</dt><dd>{{ email.subject }}</dd>
+      <dt>De</dt><dd>{{ email.from ?: '—' }}</dd>
+      <dt>À</dt><dd>{{ email.to }}</dd>
+      <dt>Répondre à</dt><dd>{{ email.reply_to ?: '—' }}</dd>
+      <dt>Template</dt><dd><code class="code-inline">{{ email.template }}</code></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="card email-preview" aria-labelledby="email-html-title">
+  <div class="card-header"><h2 class="card-title" id="email-html-title">Version HTML</h2></div>
+  {# srcdoc + sandbox : le HTML de l'e-mail est isolé de la page d'administration #}
+  <iframe class="email-preview-frame" title="Aperçu HTML de l'e-mail" sandbox srcdoc="{{ email.html|e('html_attr') }}"></iframe>
+</section>
+
+<section class="card" aria-labelledby="email-text-title">
+  <div class="card-header"><h2 class="card-title" id="email-text-title">Version texte</h2></div>
+  <div class="card-body"><pre class="email-text">{{ email.text }}</pre></div>
+</section>
+{% endblock %}

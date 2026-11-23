@@ -1,0 +1,45 @@
+---
+title: 'Rachat et regroupement de crédits : baisse de mensualité ou surcoût ?'
+meta_description: 'Regrouper ses crédits réduit la mensualité mais allonge la durée : comprendre le mécanisme et mesurer le surcoût total avant de se décider.'
+level: intermediaire
+reading_time: 2
+order: 5
+takeaways:
+  - 'Regrouper ses crédits baisse la mensualité en allongeant la durée.'
+  - 'Le coût total augmente presque toujours.'
+  - "L'intermédiaire doit être immatriculé à l'ORIAS."
+demo_widget:
+  key: consumer-credit
+checklist:
+  - 'Comparez le coût total avant et après regroupement.'
+  - "Vérifiez l'immatriculation ORIAS de l'intermédiaire."
+related_articles:
+  - budget-economies/credit-renouvelable-pieges
+  - projets-credit/renegociation-rachat
+faq:
+  -
+    question: 'Le regroupement de crédits fait-il baisser le coût total ?'
+    answer: "Rarement. La mensualité baisse surtout parce que la durée s'allonge, ce qui augmente presque toujours le total des intérêts payés."
+  -
+    question: 'Qui peut proposer un rachat de crédits ?'
+    answer: "Une banque, un organisme de crédit ou un intermédiaire en opérations de banque (IOBSP) immatriculé à l'ORIAS. Vérifiez toujours cette immatriculation."
+---
+
+Le rachat de crédits consiste à **remplacer plusieurs prêts par un seul**, avec une mensualité unique, généralement plus faible.
+
+## D'où vient la baisse de mensualité ?
+
+Essentiellement de l'**allongement de la durée**. Un nouveau taux plus bas peut y contribuer, mais il faut ajouter des frais : frais de dossier, éventuelles indemnités de remboursement anticipé des anciens prêts, frais d'intermédiaire.
+
+## Mesurer le surcoût
+
+Comparez deux chiffres :
+
+1. ce qu'il vous reste à payer sur vos crédits actuels (mensualités restantes × nombre d'échéances) ;
+2. le coût total du nouveau prêt, frais compris.
+
+L'écart est le prix de la baisse de mensualité. Utilisez le simulateur pour calculer le coût total du prêt de regroupement à partir de son montant, de sa durée et de son [TAEG](glossaire:taeg).
+
+## Quand est-ce pertinent ?
+
+Le regroupement peut éviter une situation de surendettement quand les mensualités deviennent insoutenables. Ce n'est pas une source d'économie : c'est un outil de rééquilibrage budgétaire, à utiliser en connaissance de cause.

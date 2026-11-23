@@ -1,0 +1,11 @@
+{% extends 'layouts/admin.html.twig' %}
+
+{% block title %}Journaux — Administration{% endblock %}
+{% block admin_title %}Journaux{% endblock %}
+
+{% block content %}
+<p class="text-muted">Journaux JSON de l'application (dossier <code class="code-inline">logs/</code>), conservés 30 jours.</p>
+<section class="card">
+  {% include 'admin/logs/_files_table.html.twig' with {files: files} only %}
+</section>
+{% endblock %}

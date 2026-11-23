@@ -1,0 +1,31 @@
+{% extends '@CorePhp/layout.html.twig' %}
+
+{% block preheader %}{{ dto.subject.label }} — {{ dto.fullName }}{% endblock %}
+
+{% block content %}
+  {% include '@CorePhp/components/_text.html.twig' with {
+    level: 'h1',
+    content: 'Nouveau message : ' ~ (dto.subject.label|e),
+  } only %}
+
+  {% include '@CorePhp/components/_text.html.twig' with {
+    level: 'small',
+    content: 'Reçu le ' ~ submitted_at|date('d/m/Y à H:i', 'Europe/Paris') ~ '. Répondez directement à cet e-mail pour écrire à l\'expéditeur.',
+  } only %}
+
+  {% set rows = [
+    {label: 'Motif', value: dto.subject.label},
+    {label: 'Nom', value: dto.fullName},
+    {label: 'E-mail', value: dto.email, mono: true},
+  ] %}
+  {% if dto.company %}{% set rows = rows|merge([{label: 'Société / marque', value: dto.company}]) %}{% endif %}
+  {% if dto.website %}{% set rows = rows|merge([{label: 'Site', value: dto.website, mono: true}]) %}{% endif %}
+  {% if dto.partnershipType %}{% set rows = rows|merge([{label: 'Type de partenariat', value: dto.partnershipType.label}]) %}{% endif %}
+  {% if dto.pageUrl %}{% set rows = rows|merge([{label: 'Page concernée', value: dto.pageUrl, mono: true}]) %}{% endif %}
+  {% if dto.organization %}{% set rows = rows|merge([{label: 'Organisation', value: dto.organization}]) %}{% endif %}
+
+  {% include '@CorePhp/components/_details.html.twig' with {rows: rows} only %}
+
+  {% include '@CorePhp/components/_text.html.twig' with {level: 'h3', content: 'Message'} only %}
+  {% include '@CorePhp/components/_box.html.twig' with {content: dto.message|e|nl2br} only %}
+{% endblock %}

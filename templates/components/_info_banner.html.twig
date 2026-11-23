@@ -1,0 +1,30 @@
+{# RF-04.1 — Bandeau « Sources Open Data & Valeur indicative » : sous chaque simulateur et en tête de l'observatoire.
+   Date de mise à jour : updated_at du fichier des taux (rates_updated_at()).
+   Paramètre : ref (URL de la page, pour le signalement d'anomalie) #}
+{% set updated_at = rates_updated_at() %}
+{% set sources = rates_sources() %}
+<aside class="opendata-banner" aria-label="Sources Open Data et avertissement indicatif">
+  <div class="opendata-content">
+    <i class="ri-information-line opendata-icon" aria-hidden="true"></i>
+    <p class="opendata-text">
+      <strong>Simulation indicative non contractuelle</strong>, fournie à titre purement pédagogique : les résultats ne
+      constituent ni une offre de prêt, ni un conseil en investissement.<br>
+      <strong>Sources Open Data :</strong>
+      {% for source in sources %}
+        <a href="{{ source.url }}" rel="noopener" target="_blank">{{ source.label }}</a>{{ not loop.last ? ' & ' }}
+      {%- else -%}
+        Banque de France — Webstat & INSEE
+      {%- endfor %}
+      —
+      {% if updated_at %}
+        dernière synchronisation : <strong class="tabular"><time datetime="{{ updated_at|date('c') }}">{{ updated_at|date('d/m/Y à H\\hi', 'Europe/Paris') }}</time></strong>.
+      {% else %}
+        taux officiels momentanément indisponibles, valeurs par défaut utilisées.
+      {% endif %}
+    </p>
+  </div>
+  <div class="opendata-links">
+    <a class="inline-link-btn" href="{{ url('legal_methodology') }}">Méthodologie &amp; formules</a>
+    <a class="inline-link-btn" href="{{ url('contact', {subject: 'bug', ref: ref|default(app.request.pathInfo)}) }}">Signaler une anomalie</a>
+  </div>
+</aside>

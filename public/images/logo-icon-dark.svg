@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <title>FinClair</title>
+  <!-- Monogramme FC origami, version fond sombre : pétrole éclairci #5eead4, ambre éclairci #fbbf24 -->
+  <g fill="#5eead4">
+    <path d="M7 8.5 13 6v36l-6-2.5Z"/>
+    <path d="M13 6h11l-3 6h-8Z"/>
+    <path d="M13 21h8l-3 5.5h-5Z"/>
+  </g>
+  <g fill="#fbbf24">
+    <path d="M27 13.5 34 8l9 4-5 5h-7Z"/>
+    <path d="M27 13.5 31 17v14l-4 4Z"/>
+    <path d="M27 35l4-4h7l5 5-9 4Z"/>
+  </g>
+  <g fill="#000" fill-opacity="0.28">
+    <path d="M7 8.5 13 6v4.5L7 12Z"/>
+    <path d="M13 12h3.5L13 15Z"/>
+    <path d="M13 26.5h3L13 29Z"/>
+    <path d="M27 13.5 31 17v14l-4 4Z"/>
+  </g>
+  <g fill="#fff" fill-opacity="0.22">
+    <path d="M34 8l9 4-5 5Z"/>
+    <path d="M13 6h11l-3 6Z"/>
+  </g>
+</svg>

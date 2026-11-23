@@ -1,0 +1,35 @@
+{% extends 'layouts/app.html.twig' %}
+{% import 'components/_cards.html.twig' as cards %}
+
+{% block title %}Boîte à outils : démonstrateurs de budget, d'épargne et de crédit{% endblock %}
+{% block meta_description %}Des outils pédagogiques gratuits pour comprendre par l'exemple : économies mensuelles, livrets et PEL (brut vs net), intérêts composés, capacité d'emprunt, TAEG, frais de notaire.{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <p class="page-eyebrow"><i class="ri-tools-line" aria-hidden="true"></i> Boîte à outils</p>
+  <h1>Comprendre par l'exemple</h1>
+  <p class="lead">Chaque outil illustre une notion expliquée dans nos articles. Gratuits, sans inscription, alimentés par les taux officiels du jour : vos saisies restent dans votre navigateur.</p>
+</header>
+
+<section class="page-section" aria-labelledby="tools-featured">
+  <h2 id="tools-featured">Les essentiels</h2>
+  <div class="card-grid">
+    {% for simulator in featured %}
+      {{ cards.tool(simulator) }}
+    {% endfor %}
+  </div>
+</section>
+
+{% if others is not empty %}
+  <section class="page-section" aria-labelledby="tools-others">
+    <h2 id="tools-others">Pour aller plus loin</h2>
+    <div class="card-grid">
+      {% for simulator in others %}
+        {{ cards.tool(simulator) }}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<p class="control-hint">Ces outils sont des démonstrateurs pédagogiques : ils ne constituent ni une offre, ni un conseil personnalisé.</p>
+{% endblock %}

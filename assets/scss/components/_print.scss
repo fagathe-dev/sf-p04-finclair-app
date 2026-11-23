@@ -1,0 +1,74 @@
+// ==========================================================================
+// Impression / export PDF navigateur des simulations : fond blanc, sans
+// navigation, halos ni boutons ; tableaux dépliés
+// ==========================================================================
+
+@media print {
+  :root,
+  [data-ui-theme] {
+    --fc-bg-canvas: #fff;
+    --fc-text-primary: #000;
+    --fc-text-secondary: #1f2937;
+    --fc-text-muted: #374151;
+    --fc-text-accent: #1e1b4b;
+    --fc-surface-glass: #fff;
+    --fc-surface-reading: #fff;
+    --fc-surface-sub: #fff;
+    --fc-surface-solid: #fff;
+    --fc-border-specular: #d1d5db;
+    --fc-shadow-glass: none;
+    --fc-shadow-sub: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .fc-ambient-canvas,
+  .top-navbar,
+  .skip-link,
+  .fc-breadcrumb,
+  .simulator-footer-actions,
+  .tab-group,
+  .fc-slider,
+  .glossary-term-icon,
+  .site-footer .footer-columns,
+  .footer-links,
+  .glass-dialog {
+    display: none !important;
+  }
+
+  .glass-card-xl,
+  .guide,
+  .opendata-banner,
+  .app-shell .card {
+    border-color: #d1d5db;
+    background: #fff;
+    box-shadow: none;
+    backdrop-filter: none;
+    break-inside: avoid;
+  }
+
+  .sim-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tab-panel[hidden] {
+    display: none !important;
+  }
+
+  // Tableau détaillé toujours visible à l'impression
+  .result-table > :not(summary) {
+    display: block !important;
+  }
+
+  .table-wrap {
+    max-block-size: none;
+    overflow: visible;
+  }
+
+  a[href^='http']::after {
+    content: '';
+  }
+}

@@ -1,0 +1,13 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}Erreur {{ status_code }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <p class="page-eyebrow"><i class="ri-error-warning-line" aria-hidden="true"></i> Erreur {{ status_code }}</p>
+  <h1>Une erreur est survenue</h1>
+  <p class="lead">Le service est momentanément indisponible. Merci de réessayer dans quelques instants.</p>
+  <p><a href="{{ url('home') }}" class="pill-btn pill-btn-primary"><i class="ri-home-4-line" aria-hidden="true"></i> Retour à l'accueil</a></p>
+</section>
+{% endblock %}

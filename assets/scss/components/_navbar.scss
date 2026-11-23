@@ -1,0 +1,213 @@
+// ==========================================================================
+// Barre de navigation fixe en verre dépoli + badge de synchronisation Webstat
+// ==========================================================================
+
+@use '../abstracts' as *;
+@use '../themes/mixins' as fc;
+
+.top-navbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  border-block-end: 1px solid var(--fc-border-specular);
+  background: var(--fc-surface-glass);
+  backdrop-filter: var(--fc-glass-blur);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  max-inline-size: var(--fc-shell-width);
+  margin-inline: auto;
+  padding: var(--ds-space-3) var(--ds-space-5);
+}
+
+.brand-logo {
+  order: 1;
+  display: inline-flex;
+  margin-inline-end: auto;
+
+  @include media-up(lg) {
+    margin-inline-end: 0;
+  }
+
+  align-items: center;
+  color: var(--fc-text-primary);
+  text-decoration: none;
+
+  &:focus-visible {
+    @include fc.focus-visible-ring;
+
+    border-radius: var(--fc-radius-sm);
+  }
+}
+
+// Ordre mobile / tablette : logo, badge, bouton menu, puis menu déroulant pleine largeur.
+// Desktop : .nav-menu s'efface (display: contents) → logo, liens, badge, mode d'affichage.
+.nav-toggle {
+  order: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-space-1);
+  border: 0;
+  border-radius: var(--fc-radius-sm);
+  background: transparent;
+  color: var(--fc-text-primary);
+  font-size: 1.5625rem; // icône agrandie d'environ 25 % (1,25rem → 1,5625rem)
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:active {
+    background: transparent;
+    color: var(--fc-text-primary);
+  }
+
+  &:focus-visible {
+    @include fc.focus-visible-ring;
+  }
+
+  @include media-up(lg) {
+    display: none;
+  }
+}
+
+.nav-menu {
+  order: 4;
+  display: none;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  padding-block: var(--ds-space-2);
+
+  &.is-open {
+    display: flex;
+  }
+
+  @include media-up(lg) {
+    display: contents;
+  }
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+
+  @include media-up(lg) {
+    order: 2;
+    flex-flow: row wrap;
+    align-items: center;
+    margin-inline-end: auto;
+  }
+}
+
+.nav-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  padding-block-start: var(--ds-space-3);
+  border-block-start: 1px solid var(--fc-border-specular);
+
+  @include media-up(lg) {
+    order: 4;
+    padding: 0;
+    border: 0;
+  }
+}
+
+.nav-theme-label {
+  color: var(--fc-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+
+  @include media-up(lg) {
+    @include visually-hidden;
+  }
+}
+
+.nav-link {
+  padding: var(--ds-space-2) var(--ds-space-3_5);
+  border-radius: var(--fc-radius-pill);
+  color: var(--fc-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover,
+  &[aria-current='page'] {
+    background: var(--fc-surface-pill-hover);
+    color: var(--fc-text-primary);
+  }
+
+  &:focus-visible {
+    @include fc.focus-visible-ring;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Badge de statut Open Data (vert = à jour, ambre = périmé, rouge = indisponible)
+// --------------------------------------------------------------------------
+.status-badge {
+  --status-color: var(--fc-emerald);
+
+  order: 2;
+
+  @include media-up(lg) {
+    order: 3;
+  }
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-1_5) var(--ds-space-3);
+  border: 1px solid color-mix(in srgb, var(--status-color) 35%, transparent);
+  border-radius: var(--fc-radius-pill);
+  background: color-mix(in srgb, var(--status-color) 14%, transparent);
+  color: var(--status-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:focus-visible {
+    @include fc.focus-visible-ring;
+  }
+}
+
+.status-badge-stale {
+  --status-color: var(--fc-amber);
+}
+
+.status-badge-unavailable {
+  --status-color: var(--fc-rose);
+}
+
+.status-pulse {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 50%;
+  background-color: var(--status-color);
+  animation: fc-pulse-ring 2.2s infinite;
+}
+
+@keyframes fc-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--status-color) 60%, transparent);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}

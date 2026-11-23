@@ -1,0 +1,58 @@
+{# Cartes réutilisables : {% import 'components/_cards.html.twig' as cards %} #}
+
+{% macro article(document, show_pillar = false) %}
+  <article class="card card-elevated guide-card">
+    <div class="card-body">
+      <p class="guide-card-meta">
+        {% if show_pillar and document.pillar %}
+          <span class="badge badge-soft-primary">{{ document.pillar.shortLabel }}</span>
+        {% endif %}
+        {% if document.level %}
+          <span class="badge badge-soft-secondary level-badge level-{{ document.level.value }}"><i class="{{ document.level.icon }}" aria-hidden="true"></i> {{ document.level.value == 'debutant' ? 'Débutant' : 'Intermédiaire' }}</span>
+        {% endif %}
+        {% if document.readingTime > 0 %}
+          <span class="text-muted small"><i class="ri-time-line" aria-hidden="true"></i> {{ document.readingTime }} min</span>
+        {% endif %}
+      </p>
+      <h3 class="card-title">
+        <a class="stretched-link" href="{{ url('article_show', {pillar: document.pillar.value, slug: document.slug}) }}">{{ document.title }}</a>
+      </h3>
+      <p class="card-text text-muted">{{ document.metaDescription }}</p>
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro pillar(pillar, hub = null, count = null) %}
+  <article class="card card-elevated pillar-card">
+    <div class="card-body">
+      <span class="simulator-card-icon" aria-hidden="true"><i class="{{ pillar.icon }}"></i></span>
+      <h3 class="card-title">
+        <a class="stretched-link" href="{{ url('pillar_hub', {pillar: pillar.value}) }}">{{ pillar.label }}</a>
+      </h3>
+      {% if hub %}<p class="card-text text-muted">{{ hub.metaDescription }}</p>{% endif %}
+      {% if count %}<p class="small text-muted">{{ count }} article{{ count > 1 ? 's' }}</p>{% endif %}
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro tool(simulator) %}
+  <article class="card card-elevated simulator-card">
+    <div class="card-body">
+      <span class="simulator-card-icon" aria-hidden="true"><i class="{{ simulator.icon }}"></i></span>
+      <h3 class="card-title">
+        <a class="stretched-link" href="{{ url('tool_show', {slug: simulator.toolSlug}) }}">{{ simulator.shortTitle }}</a>
+      </h3>
+      <p class="card-text text-muted">{{ simulator.description }}</p>
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro rate_value(rate) %}
+  {%- if rate is null -%}
+    <span class="text-muted">—</span>
+  {%- elseif rate.unit == 'index' -%}
+    {{ rate.value|number_format(2, ',', '&#8239;')|raw }}
+  {%- else -%}
+    {{ rate.value|number_format(2, ',', '&#8239;')|raw }}&nbsp;%
+  {%- endif -%}
+{% endmacro %}

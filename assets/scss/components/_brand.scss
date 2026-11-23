@@ -1,0 +1,49 @@
+// ==========================================================================
+// Logo FinClair (templates/components/_logo.html.twig) : monogramme FC origami
+// F pétrole, C ambre ; teintes éclaircies en thème sombre pour le contraste
+// ==========================================================================
+
+.fc-logo {
+  --fc-logo-petrol: #134e4a;
+  --fc-logo-amber: #d97706;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+[data-ui-theme="dark"] .fc-logo {
+  --fc-logo-petrol: #5eead4;
+  --fc-logo-amber: #fbbf24;
+}
+
+.fc-logo-mark {
+  flex-shrink: 0;
+}
+
+.fc-logo-f {
+  fill: var(--fc-logo-petrol);
+}
+
+.fc-logo-c {
+  fill: var(--fc-logo-amber);
+}
+
+.fc-logo-fold-shade {
+  fill: rgb(0 0 0 / 28%);
+}
+
+.fc-logo-fold-light {
+  fill: rgb(255 255 255 / 22%);
+}
+
+.fc-logo-text {
+  color: var(--fc-logo-petrol);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.fc-logo-accent {
+  color: var(--fc-logo-amber);
+}

@@ -5,7 +5,8 @@
 // node scripts/compile-ts.js --mode build  production : minifié, échec = code 1
 // node scripts/compile-ts.js --watch       rebuild incrémental à chaque modification
 //
-// Points d'entrée : main.ts (chargé partout) et pages/*.ts (un script par page).
+// Points d'entrée : main.ts (chargé partout), theme_switcher.ts (script classique du <head>,
+// sans import ni export) et pages/*.ts (un script par page).
 // Les autres modules (components/, interactions/) sont importés par ceux-ci.
 // Le code partagé (core-ts…) est extrait dans public/js/chunks/ : il n'est
 // téléchargé et exécuté qu'une fois, même si une page charge plusieurs scripts.
@@ -76,7 +77,7 @@ const reporter = {
 };
 
 const buildOptions = {
-  entryPoints: [`${srcDir}/main.ts`, `${srcDir}/pages/*.ts`],
+  entryPoints: [`${srcDir}/main.ts`, `${srcDir}/theme_switcher.ts`, `${srcDir}/pages/*.ts`],
   outbase: srcDir,
   outdir: outDir,
   bundle: true,

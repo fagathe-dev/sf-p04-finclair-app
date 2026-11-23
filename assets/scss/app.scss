@@ -1,15 +1,25 @@
 // ==========================================================================
-// Finclair — point d'entrée des styles de l'application (→ public/css/app.css)
+// FinClair — point d'entrée des styles de l'application (→ public/css/app.css)
 // --------------------------------------------------------------------------
 // Chargé APRÈS le design system servi en CDN (ds-ui-kit.css, ds-icons.css) :
-// les System Tokens --ds-* et toutes les classes du DS sont déjà disponibles.
-// Ici : uniquement les styles propres à l'appli (simulateurs, graphiques,
-// bandeaux Open Data…), écrits avec les outils Sass du DS.
-//
-// abstracts/  copie de sf-p05-design-system/assets/scss/abstracts (aucune sortie
-//             CSS) : à resynchroniser quand le DS évolue, ne pas modifier ici.
-// Partiels à créer : _simulator.scss, _chart.scss, _info-banner.scss…
-// puis les charger ci-dessous avec @use.
+// couche d'extension qui ne modifie pas le noyau.
+// abstracts/   copie de sf-p05-design-system/assets/scss/abstracts (aucune sortie
+//              CSS) : à resynchroniser quand le DS évolue, ne pas modifier ici.
+// themes/      tokens FinClair (surcharge des --ds-*, tokens --fc-*) et mixins
+// components/  composants propres à l'application (zéro marge externe sur les
+//              racines, espacement par gap, imbrication ≤ 3 niveaux)
 // ==========================================================================
 
-@use 'abstracts' as *;
+@use 'themes/finclair-tokens';
+@use 'components/base';
+@use 'components/brand';
+@use 'components/navbar';
+@use 'components/buttons';
+@use 'components/simulator';
+@use 'components/chart';
+@use 'components/banners';
+@use 'components/editorial';
+@use 'components/quiz-trigger';
+@use 'components/quiz-dialog';
+@use 'components/preferences';
+@use 'components/print';

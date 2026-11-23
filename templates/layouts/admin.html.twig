@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block body %}
+{% set route = app.request.attributes.get('_route') %}
+<div class="layout-dashboard">
+  <div class="dashboard-overlay" data-ds-dismiss="sidebar"></div>
+
+  <aside class="dashboard-sidebar">
+    <header class="sidebar-header">
+      <a class="sidebar-brand" href="{{ url('admin_dashboard') }}"><i class="ri-funds-box-line text-primary" aria-hidden="true"></i> {{ APP_NAME }} Admin</a>
+    </header>
+    <nav class="sidebar-body" aria-label="Navigation de l'administration">
+      <div class="sidebar-section" role="group" aria-labelledby="admin-menu-main">
+        <span class="sidebar-section-title" id="admin-menu-main">Administration</span>
+        {% for item in [
+          {route: 'admin_dashboard', label: 'Tableau de bord', icon: 'ri-dashboard-line', active: route == 'admin_dashboard'},
+          {route: 'admin_emails', label: 'Templates d\'e-mails', icon: 'ri-mail-line', active: route starts with 'admin_email'},
+          {route: 'admin_logs', label: 'Journaux', icon: 'ri-file-list-3-line', active: route starts with 'admin_log'},
+        ] %}
+          <a href="{{ url(item.route) }}" class="sidebar-link{{ item.active ? ' active' }}"{% if item.active %} aria-current="page"{% endif %}><i class="{{ item.icon }}" aria-hidden="true"></i> {{ item.label }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="{{ url('home') }}" class="sidebar-link"><i class="ri-external-link-line" aria-hidden="true"></i> Voir le site</a>
+    </div>
+  </aside>
+
+  <div class="dashboard-main">
+    <header class="dashboard-header">
+      <button type="button" class="btn btn-icon btn-ghost-secondary d-lg-none" data-ds-toggle="sidebar" aria-label="Ouvrir le menu"><i class="ri-menu-line" aria-hidden="true"></i></button>
+      <p class="admin-header-title">{% block admin_title %}Administration{% endblock %}</p>
+      <div class="header-actions d-flex align-items-center gap-3">
+        <span class="small text-muted"><i class="ri-user-line" aria-hidden="true"></i> {{ app.user.userIdentifier }}</span>
+        <a href="{{ url('_logout_main') }}" class="btn btn-ghost-secondary btn-sm"><i class="ri-logout-box-r-line" aria-hidden="true"></i> Déconnexion</a>
+      </div>
+    </header>
+
+    <main class="dashboard-content" id="main-content" tabindex="-1">
+      {% include 'fragments/_flash_messages.html.twig' %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

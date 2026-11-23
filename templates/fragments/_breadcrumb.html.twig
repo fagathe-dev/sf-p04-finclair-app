@@ -1,0 +1,21 @@
+{# Fil d'Ariane : remonte vers la page pilier (spec §2.2) + données structurées BreadcrumbList.
+   items : liste de {label, url} ; le dernier élément (url null) est la page courante. #}
+{% set host = app.request.schemeAndHttpHost %}
+<nav class="fc-breadcrumb" aria-label="Fil d'Ariane">
+  <ol class="fc-breadcrumb-list">
+    <li><a href="{{ url('home') }}">Accueil</a></li>
+    {% for item in items %}
+      {% if item.url and not loop.last %}
+        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+      {% else %}
+        <li><span aria-current="page">{{ item.label }}</span></li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</nav>
+
+{% set ld_items = [{'@type': 'ListItem', position: 1, name: 'Accueil', item: url('home')}] %}
+{% for item in items %}
+  {% set ld_items = ld_items|merge([{'@type': 'ListItem', position: loop.index + 1, name: item.label, item: item.url ? host ~ item.url : host ~ app.request.pathInfo}]) %}
+{% endfor %}
+<script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: ld_items}|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}</script>

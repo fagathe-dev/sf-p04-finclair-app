@@ -1,0 +1,59 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}Mentions légales{% endblock %}
+{% block meta_description %}Mentions légales de {{ APP_NAME }} : éditeur, hébergeur, propriété intellectuelle, limites de responsabilité et absence d'activité d'intermédiation bancaire.{% endblock %}
+
+{% block content %}
+<article class="guide">
+  <header class="page-header">
+    <h1>Mentions légales</h1>
+  </header>
+
+  <div class="prose">
+    <h2>Éditeur du site</h2>
+    <p>
+      Le site {{ APP_NAME }} est édité par <strong>{{ publisher.name }}</strong>{% if publisher.status %}, {{ publisher.status }}{% endif %}.<br>
+      Adresse : {{ publisher.address }}<br>
+      {% if publisher.siret %}SIRET : {{ publisher.siret }}<br>{% endif %}
+      Contact : <a href="mailto:{{ publisher.email }}">{{ publisher.email }}</a> ou via le <a href="{{ url('contact') }}">formulaire de contact</a>.<br>
+      Directeur de la publication : {{ publisher.director }}
+    </p>
+
+    <h2>Hébergeur</h2>
+    <p>
+      <strong>o2switch</strong> (SAS), Chemin des Pardiaux, 63000 Clermont-Ferrand, France —
+      <a href="https://www.o2switch.fr" rel="noopener" target="_blank">www.o2switch.fr</a>
+    </p>
+
+    <h2>Absence d'activité d'intermédiation bancaire</h2>
+    <p>
+      {{ APP_NAME }} est un site d'information strictement pédagogique. L'éditeur n'exerce <strong>aucune activité
+      d'intermédiation en opérations de banque et en services de paiement</strong> (IOBSP) ni de conseil en investissements
+      financiers : il n'est pas immatriculé à l'ORIAS à ce titre, ne collecte aucun dossier de financement et ne met pas
+      ses visiteurs en relation avec des établissements de crédit.
+    </p>
+
+    <h2>Limites de responsabilité</h2>
+    <p>
+      Les simulations sont fournies à titre indicatif et non contractuel. Elles reposent sur des formules standard
+      (décrites dans la page <a href="{{ url('legal_methodology') }}">Méthodologie et sources</a>) et sur des données
+      publiques tierces (Banque de France — Webstat, INSEE) dont l'éditeur ne garantit ni l'exactitude ni la
+      disponibilité permanente. Elles ne constituent ni une offre de prêt, ni un conseil personnalisé : seule l'offre
+      d'un établissement de crédit engage ce dernier.
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+      Les textes, simulateurs et éléments graphiques du site sont protégés par le droit d'auteur. Toute reproduction
+      substantielle sans autorisation est interdite. Les données publiques réutilisées restent la propriété de leurs
+      producteurs (Banque de France, INSEE) et sont citées avec leur source.
+    </p>
+
+    <h2>Liens partenaires</h2>
+    <p>
+      Tout éventuel lien commercial ou article sponsorisé est explicitement signalé comme tel. Les règles
+      d'identification sont décrites dans la page <a href="{{ url('legal_methodology') }}#liens-partenaires">Méthodologie et sources</a>.
+    </p>
+  </div>
+</article>
+{% endblock %}

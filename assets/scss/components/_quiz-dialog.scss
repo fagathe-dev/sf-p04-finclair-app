@@ -1,0 +1,463 @@
+// ==========================================================================
+// _quiz-dialog.scss — Modale <dialog> en verre trempé haute lisibilité (WCAG AA)
+// --------------------------------------------------------------------------
+// Zéro marge externe sur .fc-quiz-dialog, propriétés logiques CSS,
+// imbrication <= 3 niveaux, transitions ciblées (--ds-ease-spatial / --ds-ease-effects).
+// ==========================================================================
+
+@use '../abstracts' as *;
+@use '../themes/mixins' as fc;
+
+[data-ui-theme='dark'] {
+  --fc-quiz-dialog-bg: rgb(15 23 43 / 90%);
+  --fc-quiz-option-bg: rgb(22 34 61 / 78%);
+}
+
+[data-ui-theme='light'] {
+  --fc-quiz-dialog-bg: rgb(255 255 255 / 96%);
+  --fc-quiz-option-bg: rgb(241 245 249 / 90%);
+}
+
+.fc-quiz-dialog {
+  inline-size: min(94vw, 42rem);
+  max-block-size: 90vh;
+  padding: 0;
+  border: 1px solid var(--fc-border-specular-hover);
+  border-radius: var(--ds-radius-xl, 1.5rem);
+  background: var(--fc-quiz-dialog-bg, rgb(15 23 43 / 90%));
+  color: var(--fc-text-primary);
+  box-shadow: 0 28px 72px rgb(4 9 24 / 65%), inset 0 1px 0 rgb(255 255 255 / 16%);
+  backdrop-filter: blur(22px) saturate(145%);
+  transition:
+    opacity var(--ds-duration-spatial, 250ms) var(--ds-ease-spatial, cubic-bezier(0.2, 0, 0, 1)),
+    transform var(--ds-duration-spatial, 250ms) var(--ds-ease-spatial, cubic-bezier(0.2, 0, 0, 1));
+
+  &::backdrop {
+    background: rgb(8 13 28 / 68%);
+    backdrop-filter: blur(6px);
+  }
+}
+
+.fc-quiz-dialog__surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+  max-block-size: 88vh;
+  padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding-inline: clamp(1.25rem, 3vw, 2rem);
+  overflow-y: auto;
+}
+
+.fc-quiz-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+}
+
+.fc-quiz-dialog__headings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  min-inline-size: 0;
+}
+
+.fc-quiz-dialog__eyebrow {
+  color: var(--fc-text-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fc-quiz-dialog__title {
+  margin: 0;
+  color: var(--fc-text-primary);
+  font-size: clamp(1.125rem, 2vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.fc-quiz-dialog__header-tools {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ds-space-2_5);
+}
+
+.fc-quiz-dialog__step {
+  padding-block: var(--ds-space-1);
+  padding-inline: var(--ds-space-3);
+  border: 1px solid var(--fc-border-specular);
+  border-radius: var(--fc-radius-pill);
+  background: var(--fc-surface-pill);
+  color: var(--fc-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fc-quiz-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--fc-border-specular);
+  border-radius: 50%;
+  background: var(--fc-surface-pill);
+  color: var(--fc-text-primary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration-effects, 150ms) var(--ds-ease-effects, cubic-bezier(0, 0, 0.2, 1)),
+    border-color var(--ds-duration-effects, 150ms) var(--ds-ease-effects, cubic-bezier(0, 0, 0.2, 1));
+
+  &:hover {
+    border-color: var(--fc-border-specular-hover);
+    background: var(--fc-surface-pill-hover);
+  }
+
+  &:focus-visible {
+    @include fc.focus-visible-ring;
+  }
+}
+
+.fc-quiz-dialog__progress {
+  inline-size: 100%;
+  block-size: 0.375rem;
+  overflow: hidden;
+  border-radius: var(--fc-radius-pill);
+  background: var(--fc-surface-pill-hover);
+}
+
+.fc-quiz-dialog__progress-fill {
+  inline-size: 0%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--fc-gradient-primary);
+  transition: inline-size var(--ds-duration-spatial, 250ms) var(--ds-ease-spatial, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.fc-quiz-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+.fc-quiz-dialog__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3_5);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fc-quiz-dialog__question {
+  inline-size: 100%;
+  padding: 0;
+  color: var(--fc-text-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.fc-quiz-dialog__instruction {
+  margin: 0;
+  color: var(--fc-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.fc-quiz-dialog__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2_5);
+}
+
+.fc-quiz-dialog__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  min-block-size: 3rem;
+  padding-block: var(--ds-space-3);
+  padding-inline: var(--ds-space-4);
+  border: 1px solid var(--fc-border-specular);
+  border-radius: var(--ds-radius-md, 0.75rem);
+  background: var(--fc-quiz-option-bg, var(--fc-surface-sub));
+  color: var(--fc-text-primary);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ds-duration-effects, 150ms) var(--ds-ease-effects, cubic-bezier(0, 0, 0.2, 1)),
+    border-color var(--ds-duration-effects, 150ms) var(--ds-ease-effects, cubic-bezier(0, 0, 0.2, 1)),
+    color var(--ds-duration-effects, 150ms) var(--ds-ease-effects, cubic-bezier(0, 0, 0.2, 1));
+
+  &:hover:not(.is-correct, .is-wrong, .is-muted) {
+    border-color: var(--fc-border-specular-hover);
+    background: color-mix(in srgb, var(--fc-quiz-option-bg, var(--fc-surface-sub)), var(--fc-text-primary) 8%);
+  }
+
+  &:has(.fc-quiz-dialog__input:focus-visible) {
+    @include fc.focus-visible-ring;
+  }
+
+  &.is-selected:not(.is-correct, .is-wrong) {
+    border-color: var(--fc-indigo);
+    background: color-mix(in srgb, var(--fc-indigo) 18%, var(--fc-quiz-option-bg, var(--fc-surface-sub)));
+  }
+
+  &.is-correct {
+    border-color: color-mix(in srgb, var(--fc-emerald) 60%, transparent);
+    background: var(--ds-color-success-container, color-mix(in srgb, var(--fc-emerald) 18%, var(--fc-quiz-option-bg, var(--fc-surface-sub))));
+    color: var(--ds-color-on-success-container, var(--fc-text-primary));
+    cursor: default;
+  }
+
+  &.is-wrong {
+    border-color: color-mix(in srgb, var(--fc-rose) 60%, transparent);
+    background: var(--ds-color-error-container, color-mix(in srgb, var(--fc-rose) 18%, var(--fc-quiz-option-bg, var(--fc-surface-sub))));
+    color: var(--ds-color-on-error-container, var(--fc-text-primary));
+    cursor: default;
+  }
+
+  &.is-muted {
+    opacity: 68%;
+    cursor: default;
+  }
+}
+
+.fc-quiz-dialog__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0%;
+  pointer-events: none;
+}
+
+.fc-quiz-dialog__control {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border: 2px solid var(--ds-color-outline, var(--fc-text-muted));
+  background: transparent;
+  transition:
+    background-color var(--ds-duration-effects, 150ms) var(--ds-ease-effects, cubic-bezier(0, 0, 0.2, 1)),
+    border-color var(--ds-duration-effects, 150ms) var(--ds-ease-effects, cubic-bezier(0, 0, 0.2, 1));
+}
+
+.fc-quiz-dialog__control--radio {
+  border-radius: 50%;
+}
+
+.fc-quiz-dialog__control--checkbox {
+  border-radius: 0.25rem;
+}
+
+.fc-quiz-dialog__option.is-selected .fc-quiz-dialog__control {
+  border-color: var(--fc-indigo);
+  background: var(--fc-indigo);
+  box-shadow: inset 0 0 0 3px var(--fc-surface-solid);
+}
+
+.fc-quiz-dialog__option.is-correct .fc-quiz-dialog__control {
+  border-color: var(--fc-emerald);
+  background: var(--fc-emerald);
+  box-shadow: inset 0 0 0 3px var(--fc-surface-solid);
+}
+
+.fc-quiz-dialog__option.is-wrong .fc-quiz-dialog__control {
+  border-color: var(--fc-rose);
+  background: var(--fc-rose);
+  box-shadow: inset 0 0 0 3px var(--fc-surface-solid);
+}
+
+.fc-quiz-dialog__option-text {
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.fc-quiz-dialog__option-tag {
+  flex-shrink: 0;
+  padding-block: 0.125rem;
+  padding-inline: var(--ds-space-2_5);
+  border-radius: var(--fc-radius-pill);
+  background: rgb(0 0 0 / 18%);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.fc-quiz-dialog__feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1_5);
+  padding-block: var(--ds-space-3_5);
+  padding-inline: var(--ds-space-4);
+  border: 1px solid var(--fc-border-specular);
+  border-inline-start-width: 4px;
+  border-radius: var(--ds-radius-md, 0.75rem);
+  background: var(--fc-surface-sub);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &.is-correct {
+    border-color: color-mix(in srgb, var(--fc-emerald) 45%, transparent);
+    border-inline-start-color: var(--fc-emerald);
+    background: var(--ds-color-success-container, color-mix(in srgb, var(--fc-emerald) 14%, var(--fc-surface-sub)));
+    color: var(--ds-color-on-success-container, var(--fc-text-primary));
+  }
+
+  &.is-wrong {
+    border-color: color-mix(in srgb, var(--fc-rose) 45%, transparent);
+    border-inline-start-color: var(--fc-rose);
+    background: var(--ds-color-error-container, color-mix(in srgb, var(--fc-rose) 14%, var(--fc-surface-sub)));
+    color: var(--ds-color-on-error-container, var(--fc-text-primary));
+  }
+}
+
+.fc-quiz-dialog__feedback-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.fc-quiz-dialog__feedback-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.fc-quiz-dialog__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  padding-block: var(--ds-space-5);
+  padding-inline: var(--ds-space-5);
+  border: 1px solid var(--fc-border-specular);
+  border-radius: var(--ds-radius-md, 0.75rem);
+  background: var(--fc-surface-sub);
+
+  &.is-passed {
+    border-color: color-mix(in srgb, var(--fc-emerald) 50%, transparent);
+  }
+
+  &.is-failed {
+    border-color: color-mix(in srgb, var(--fc-amber) 50%, transparent);
+  }
+}
+
+.fc-quiz-dialog__score-pill {
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--ds-space-1_5);
+  padding-inline: var(--ds-space-4);
+  border-radius: var(--fc-radius-pill);
+  background: var(--fc-gradient-primary);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-quiz-dialog__summary-title {
+  margin: 0;
+  color: var(--fc-text-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.fc-quiz-dialog__summary-text {
+  margin: 0;
+  color: var(--fc-text-secondary);
+  font-size: 0.925rem;
+  line-height: 1.55;
+}
+
+.fc-quiz-dialog__summary-best {
+  margin: 0;
+  color: var(--fc-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-quiz-dialog__summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+  padding-block-start: var(--ds-space-2);
+}
+
+.fc-quiz-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  padding-block-start: var(--ds-space-4);
+  border-block-start: 1px solid var(--fc-border-specular);
+}
+
+.fc-quiz-dialog__footer-start,
+.fc-quiz-dialog__footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2_5);
+}
+
+.fc-quiz-dialog__footer button[hidden] {
+  display: none;
+}
+
+.fc-quiz-dialog__footer button:disabled {
+  opacity: 45%;
+  cursor: not-allowed;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .fc-quiz-dialog {
+    background: var(--fc-surface-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .fc-quiz-dialog {
+    background: var(--fc-surface-solid);
+    backdrop-filter: none;
+  }
+
+  .fc-quiz-dialog::backdrop {
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-quiz-dialog,
+  .fc-quiz-dialog__progress-fill,
+  .fc-quiz-dialog__option,
+  .fc-quiz-dialog__control,
+  .fc-quiz-dialog__close {
+    transition: none;
+  }
+}

@@ -1,0 +1,187 @@
+// ==========================================================================
+// Base : canevas, halos d'arrière-plan, coquille de page, chiffres tabulaires
+// ==========================================================================
+
+@use '../abstracts' as *;
+@use '../themes/mixins' as fc;
+
+// Aucun défilement horizontal : la page reste bloquée dans la largeur de l'écran
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  min-block-size: 100vh;
+  background-color: var(--fc-bg-canvas);
+  color: var(--fc-text-primary);
+  transition:
+    background-color var(--fc-duration-slow) var(--fc-ease-smooth),
+    color var(--fc-duration-slow) var(--fc-ease-smooth);
+}
+
+// Chiffres tabulaires : montants, taux, champs numériques, tableaux
+.tabular,
+input[type='number'],
+.kpi-value,
+.fc-table,
+.rate-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--ds-space-2);
+  inset-inline-start: var(--ds-space-2);
+  z-index: 100;
+  padding: var(--ds-space-2) var(--ds-space-4);
+  border-radius: var(--fc-radius-pill);
+  background: var(--fc-gradient-primary);
+  color: #fff;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Halos radiaux (réfraction du verre) : décoratifs, sous le contenu
+// --------------------------------------------------------------------------
+.fc-ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: var(--fc-glow-opacity);
+  transition: opacity 0.4s ease;
+}
+
+.ambient-orb-tech {
+  inset-block-start: -7.5rem;
+  inset-inline-start: -5rem;
+  inline-size: 32.5rem;
+  block-size: 32.5rem;
+  background: radial-gradient(circle, var(--fc-brand-tech) 0%, transparent 70%);
+}
+
+.ambient-orb-indigo {
+  inset-block-start: 10rem;
+  inset-inline-end: -8.75rem;
+  inline-size: 36rem;
+  block-size: 36rem;
+  background: radial-gradient(circle, var(--fc-indigo) 0%, transparent 70%);
+}
+
+.ambient-orb-teal {
+  inset-block-end: -8.75rem;
+  inset-inline-start: 28%;
+  inline-size: 30rem;
+  block-size: 30rem;
+  background: radial-gradient(circle, var(--fc-teal) 0%, transparent 72%);
+}
+
+// --------------------------------------------------------------------------
+// Coquille : l'espacement vertical est porté par les parents (gap)
+// --------------------------------------------------------------------------
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+}
+
+.main-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-space-8);
+  inline-size: 100%;
+  max-inline-size: var(--fc-shell-width);
+  margin-inline: auto;
+  padding: var(--ds-space-6) var(--ds-space-5) var(--ds-space-12);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.page-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--fc-text-secondary);
+}
+
+// En-tête éditorial (eyebrow + titre + chapô)
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  max-inline-size: 51rem;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--fc-text-secondary);
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+}
+
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--ds-space-1_5);
+  margin: 0;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border: 1px solid color-mix(in srgb, var(--fc-indigo) 32%, transparent);
+  border-radius: var(--fc-radius-pill);
+  background: color-mix(in srgb, var(--fc-indigo) 15%, transparent);
+  color: var(--fc-text-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+a {
+  color: var(--fc-text-accent);
+
+  &:focus-visible {
+    @include fc.focus-visible-ring;
+  }
+}

@@ -8,8 +8,4 @@ framework:
             limit: 3
             interval: '1 hour'
 
-when@test:
-    framework:
-        rate_limiter:
-            contact_form:
-                policy: 'no_limit'
+# En test, le limiteur reste actif (testé) : son stockage est vidé avant chaque test.

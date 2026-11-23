@@ -63,7 +63,7 @@ conditions `app.environment == 'dev'`).
 | Formulaires | `FormManager`, `SelectableField`, `fill*`, `get*`, `clear*` (dont `clearValidation`, `clearFeedback`) | Champs conditionnels du contact (motif), validation client |
 | Requêtes | `fetchGET`, `fetchPOST`, `createApiClient`, `ApiError`, `HTTP_STATUS`, `handleApiResponse` | Appels au proxy `/api/...` uniquement (jamais d'API externe) |
 | DOM | `$`, `createElement`, `insertElementToDOM` | Rendu des résultats, tableaux d'amortissement, SVG |
-| Markdown | `convertMarkdownToHtml` | Usage ponctuel côté client ; les guides sont rendus côté serveur (SEO) |
+| Markdown | `convertMarkdownToHtml` | Usage ponctuel côté client ; les articles sont rendus côté serveur (SEO) |
 | Dates | `DateFormatter`, `DateCalculator`, `ensureDate` | Horodatage `updated_at`, quinzaines du Livret A |
 | Chaînes / fichiers | `string`, `FileSizeFormatter`… | Selon besoin |
 
@@ -78,9 +78,9 @@ Hors périmètre : `locator` (géolocalisation), `drag-n-drop`, `FileUploader`.
 | Mailer | `Mailer\AbstractMailerHandler` (DTO + handler + template), `EmailDeliverabilityChecker`, exceptions `InvalidEmailDataException`, `RecipientUnreachableException`, `EmailSendingException` | `ContactNotifier` (RG-14) : un handler par e-mail, `getReplyTo()` sur l'expéditeur, préfixe d'objet `[PARTENARIAT]`… ; `createEmail($dto)` pour la prévisualisation admin |
 | Templates d'e-mails | `@CorePhp/layout.html.twig`, `@CorePhp/components/_text`, `_button`, `_alert`, `_details`, `_box`, `_card`, `_section`, `_link`, `_list`, `_divider`, `_code` ; globale `email_theme` | `templates/emails/*.html.twig` (tokens du thème clair du DS) |
 | Logger | `Logger\Logger`, `JsonLogService` (`readLogs()`), `Log`, `LoggerTemplate`, `Trait\LoggerTrait::generateLog()` | Journalisation métier (erreurs Webstat, clé invalide, envois d'e-mails) dans `logs/` ; lecture dans l'admin |
-| Twig | `generate_log()`, `generate_breadcrumb()`, `ds_code()`, `typeof`, `word_wrap` | Admin des logs, fil d'Ariane des silos |
+| Twig | `generate_log()`, `generate_breadcrumb()`, `ds_code()`, `typeof`, `word_wrap` | Admin des logs, fil d'Ariane des piliers |
 | Breadcrumb | `Breadcrumb`, `BreadcrumbItem`, `BreadcrumbGenerator` | Fil d'Ariane pilier → page fille (spec §2.2) |
-| Fichiers | `File\JsonFileHandler`, `FileHandler` | Lecture / écriture JSON (`rates.json`) — l'écriture atomique RG-01 reste à implémenter dans `RatesFileWriter` |
+| Fichiers | `File\JsonFileHandler`, `FileHandler` | Lecture / écriture JSON génériques. L'écriture atomique RG-01 du fichier des taux est faite par `App\Service\Webstat\RatesFileWriter` |
 | Utils | `IPChecker`, `DetectDevice`, `Generator\RefGenerator`, `TokenGenerator` | Contexte des logs, référence de signalement (`?ref=`) |
 | Commandes | `core-php:log-file-rotation` | Cron de purge des logs |
 
@@ -101,7 +101,7 @@ Hors périmètre : `Uploader`, `Http\NativeSession` / `Cookie`, `EntityManagerTr
 | Alerte TAEG > usure (RG-04, RG-08) | `.alert.alert-soft-danger` / `-warning` |
 | Glossaire contextuel `<dialog>` (RF-03.1) | `dialog.modal` + `data-ds-toggle="modal"`, `data-ds-dismiss="modal"` |
 | Encarts de protection emprunteur (RF-03.2) | `.alert.alert-soft-info` ou `.box` |
-| Bandeau Open Data (RF-04.1) et mention L.312-5 (RF-04.2) | `.alert` / `.box`, `.footer` |
+| Bandeau Open Data (RF-04.1) et mention L.312-5 (RF-04.2, sous les simulateurs de crédit et sur l'observatoire uniquement : `Simulator::isCredit()`, `components/_credit_notice.html.twig`) | `.alert` / `.box` |
 | Fil d'Ariane, maillage | `.breadcrumb` (+ `generate_breadcrumb`), `.card`, `.list-group` |
 | Observatoire des taux | `.table`, `.badge`, `.card` |
 | Formulaire de contact adaptatif (RF-05) | Symfony Form (thème Bootstrap 5), `.form-*`, validation DS ; core-ts `FormManager` + `StorageService` (brouillon) ; core-php Mailer ; RateLimiter `contact_form` |

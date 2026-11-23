@@ -14,16 +14,27 @@
     "dev:scss": "node scripts/compile-scss.js --watch",
     "dev": "concurrently -n ts,scss -c blue,magenta \"npm:dev:ts\" \"npm:dev:scss\"",
     "typecheck": "tsc --noEmit",
+    "lint:ts": "eslint assets/ts",
+    "lint:scss": "stylelint \"assets/scss/**/*.scss\"",
+    "lint:php": "php bin/console lint:container && php bin/console lint:twig templates && php bin/console lint:yaml config && php vendor/bin/phpstan analyse --memory-limit=1G --no-progress",
+    "lint": "npm run typecheck && npm run lint:ts && npm run lint:scss && npm run lint:php",
+    "lint:fix": "eslint assets/ts --fix && stylelint \"assets/scss/**/*.scss\" --fix",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "license": "UNLICENSED",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "concurrently": "^9.2.1",
     "esbuild": "^0.28.0",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
     "jsdom": "^29.0.2",
     "sass": "^1.99.0",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard-scss": "^18.0.0",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.73.0",
     "vitest": "^4.1.4"
   },
   "dependencies": {

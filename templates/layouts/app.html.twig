@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="app-shell">
+  {% include 'fragments/_navbar_app.html.twig' %}
+
+  <main class="main-container" id="main-content" tabindex="-1">
+    {% if breadcrumb is defined and breadcrumb is not empty %}
+      {% include 'fragments/_breadcrumb.html.twig' with {items: breadcrumb} only %}
+    {% endif %}
+    {% include 'fragments/_flash_messages.html.twig' %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'fragments/_footer_app.html.twig' %}
+</div>
+
+{% include 'components/_glossary_dialog.html.twig' %}
+{% endblock %}

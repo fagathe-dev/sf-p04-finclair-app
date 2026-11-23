@@ -1,0 +1,47 @@
+{% extends 'layouts/app.html.twig' %}
+
+{% block title %}Contact et demandes de partenariat{% endblock %}
+{% block meta_description %}Contactez l'équipe {{ APP_NAME }} : signaler une erreur sur un simulateur, proposer un guide, une demande RGPD ou presse, ou un partenariat.{% endblock %}
+
+{% block content %}
+<div class="contact-layout">
+  <header class="page-header">
+    <p class="page-eyebrow"><i class="ri-mail-line" aria-hidden="true"></i> Contact</p>
+    <h1>Nous contacter</h1>
+    <p class="lead">Une erreur dans un calcul, une suggestion de guide, une demande RGPD ou de partenariat ? Choisissez le motif, le formulaire s'adapte.</p>
+  </header>
+
+  <div class="card contact-card">
+    <div class="card-body">
+      {{ form_start(form, {attr: {'data-contact-sent': app.request.query.has('sent') ? '1' : '0', 'data-contact-fields': subject_fields|json_encode}}) }}
+        {{ form_errors(form) }}
+
+        <div class="contact-grid">
+          <div class="contact-full">{{ form_row(form.subject) }}</div>
+          {{ form_row(form.fullName) }}
+          {{ form_row(form.email) }}
+          {{ form_row(form.company) }}
+          {{ form_row(form.website) }}
+          <div class="contact-full">{{ form_row(form.partnershipType) }}</div>
+          <div class="contact-full">{{ form_row(form.pageUrl) }}</div>
+          <div class="contact-full">{{ form_row(form.organization) }}</div>
+          <div class="contact-full">
+            {{ form_row(form.message) }}
+            <p class="small text-muted contact-counter" data-contact-counter aria-live="polite"></p>
+          </div>
+          <div class="contact-full">{{ form_row(form.consent, {label_html: false}) }}</div>
+        </div>
+
+        {{ form_row(form.fax_number) }}
+
+        <div class="contact-actions">
+          <button type="submit" class="btn btn-primary btn-lg"><i class="ri-send-plane-line" aria-hidden="true"></i> Envoyer</button>
+          <p class="small text-muted">
+            Vos données servent uniquement à vous répondre. <a href="{{ url('legal_privacy') }}">Politique de confidentialité</a>
+          </p>
+        </div>
+      {{ form_end(form) }}
+    </div>
+  </div>
+</div>
+{% endblock %}

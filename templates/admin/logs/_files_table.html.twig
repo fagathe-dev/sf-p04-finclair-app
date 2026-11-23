@@ -1,0 +1,21 @@
+{% if files is empty %}
+  <div class="card-body"><p class="text-muted">Aucun journal pour le moment.</p></div>
+{% else %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr><th scope="col">Fichier</th><th scope="col">Canal</th><th scope="col" class="text-end">Taille</th><th scope="col">Modifié le</th></tr>
+      </thead>
+      <tbody>
+        {% for file in files %}
+          <tr>
+            <th scope="row"><a href="{{ url('admin_log_show', {path: file.path}) }}"><code class="code-inline">{{ file.path }}</code></a></th>
+            <td><span class="badge badge-soft-secondary">{{ file.channel }}</span></td>
+            <td class="text-end">{{ (file.size / 1024)|number_format(1, ',', ' ') }} Ko</td>
+            <td>{{ file.modified_at|date('d/m/Y H:i', 'Europe/Paris') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}

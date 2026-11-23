@@ -1,0 +1,83 @@
+{# Conteneur hydraté côté client (spec §4.3) : assets/ts/ui/SimulatorMount.ts lit data-simulator,
+   data-mode et data-rates-url, calcule à chaque saisie et rend les résultats dans [data-simulator-results].
+   Variables : view (App\Simulator\SimulatorView), show_banner (défaut : true) #}
+{% set simulator = view.simulator %}
+{% set basic = view.fields|filter(item => not item.field.advanced) %}
+{% set advanced = view.fields|filter(item => item.field.advanced) %}
+
+<section class="glass-card-xl simulator simulator-{{ view.mode }}" id="{{ view.domId }}"
+         data-simulator="{{ simulator.value }}"
+         data-mode="{{ view.mode }}"
+         data-rates-url="{{ view.ratesUrl }}"
+         data-full-url="{{ view.fullPageUrl }}"
+         aria-labelledby="{{ view.domId }}-title">
+  <header class="simulator-topbar">
+    <h2 class="simulator-title" id="{{ view.domId }}-title">
+      <i class="{{ simulator.icon }}" aria-hidden="true"></i>
+      {{ view.isCompact ? simulator.shortTitle : 'Vos paramètres' }}
+    </h2>
+    <span class="rate-source-pill tabular" data-rate-indicator hidden></span>
+  </header>
+
+  <div class="sim-grid">
+    <form class="controls-stack" method="get" action="{{ view.isCompact ? url('tool_show', {slug: simulator.toolSlug}) : app.request.pathInfo }}" data-simulator-form novalidate>
+      <div class="sub-block controls-stack">
+        {% for item in basic %}
+          {% include 'components/_simulator_field.html.twig' with {field: item.field, value: item.value, prefix: view.domId, hidden: false} only %}
+        {% endfor %}
+      </div>
+
+      {% if advanced is not empty %}
+        {% if view.isCompact %}
+          {% for item in advanced %}
+            {% include 'components/_simulator_field.html.twig' with {field: item.field, value: item.value, prefix: view.domId, hidden: true} only %}
+          {% endfor %}
+        {% else %}
+          <div class="sub-block controls-stack">
+            <p class="sub-block-title">Paramètres avancés</p>
+            {% for item in advanced %}
+              {% include 'components/_simulator_field.html.twig' with {field: item.field, value: item.value, prefix: view.domId, hidden: false} only %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endif %}
+
+      <noscript>
+        <p class="control-hint">Activez JavaScript pour obtenir le résultat en temps réel.</p>
+        <button type="submit" class="pill-btn">Mettre à jour</button>
+      </noscript>
+    </form>
+
+    <div class="results-stack" data-simulator-results aria-live="polite" aria-atomic="false">
+      <p class="control-hint"><i class="ri-loader-4-line" aria-hidden="true"></i> Calcul en cours…</p>
+    </div>
+  </div>
+
+  <footer class="simulator-footer-actions">
+    <div class="simulator-footer-buttons">
+      {% if view.isCompact %}
+        {% if view.fullPageUrl %}
+          <a href="{{ view.fullPageUrl }}" class="pill-btn pill-btn-primary" data-simulator-open>
+            <i class="ri-fullscreen-line" aria-hidden="true"></i> Ouvrir dans la boîte à outils complète
+          </a>
+        {% endif %}
+      {% else %}
+        <button type="button" class="pill-btn pill-btn-primary" data-simulator-share>
+          <i class="ri-file-copy-line" aria-hidden="true"></i> Copier le lien de cette simulation
+        </button>
+        <a href="{{ view.articleUrl }}" class="pill-btn"><i class="ri-book-open-line" aria-hidden="true"></i> Comprendre la notion</a>
+      {% endif %}
+      <button type="button" class="pill-btn" data-simulator-reset>Réinitialiser</button>
+      <span class="share-feedback" data-simulator-feedback role="status" aria-live="polite"></span>
+    </div>
+    <span class="control-hint">Calcul 100 % local • Aucune donnée transmise ni enregistrée</span>
+  </footer>
+</section>
+
+{% if simulator.credit %}
+  {% include 'components/_credit_notice.html.twig' %}
+{% endif %}
+
+{% if show_banner ?? true %}
+  {% include 'components/_info_banner.html.twig' with {ref: app.request.pathInfo} only %}
+{% endif %}

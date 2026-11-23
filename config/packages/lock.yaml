@@ -1,2 +1,4 @@
+# Verrous (symfony/lock). LOCK_DSN peut contenir des paramètres Symfony
+# (ex. flock://%kernel.project_dir%/var/lock) : le processeur resolve: les remplace.
 framework:
-    lock: '%env(LOCK_DSN)%'
+    lock: '%env(resolve:LOCK_DSN)%'

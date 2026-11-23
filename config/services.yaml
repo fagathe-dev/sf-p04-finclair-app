@@ -36,7 +36,13 @@ services:
         resource: '../vendor/fagathe-dev/core-php/src/Twig/'
         tags: ['twig.extension']
 
-# Pas de contrôle DNS des destinataires en test (hors ligne, domaines fictifs)
 when@test:
     parameters:
+        # Pas de contrôle DNS des destinataires en test (hors ligne, domaines fictifs)
         core_php.email.check_deliverability: false
+        # Journaux métier des tests isolés de logs/
+        core_php.logger.logs_dir: '%kernel.project_dir%/var/test/logs/'
+
+    services:
+        # Transport HTTP hors ligne (framework.http_client.mock_response_factory)
+        App\Tests\Http\OfflineResponseFactory: ~
