@@ -13,6 +13,26 @@ demo_widget:
 checklist:
   - 'Intégrez les frais de notaire dans votre budget dès la recherche.'
   - "Gardez votre épargne de précaution en dehors de l'apport."
+quiz:
+  title: "Validez vos acquis : Frais de notaire et apport personnel"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Quel ordre de grandeur faut-il prévoir pour les frais de notaire lors d’un achat immobilier ?"
+      options:
+        - "Environ 7,5 à 8 % dans l’ancien et 2,5 à 3 % dans le neuf"
+        - "Environ 2 % dans l’ancien et 10 % dans le neuf"
+        - "Un forfait fixe de 1 500 € quel que soit le prix du bien"
+      correct: [0]
+      explanation: "Les frais d’acquisition représentent environ 7,5 % à 8 % du prix dans l’ancien (en raison des droits de mutation départementaux) contre 2,5 % à 3 % dans le neuf."
+    - type: "multiple"
+      question: "Quelles affirmations sont exactes concernant les frais de notaire et l’apport ? (Plusieurs réponses)"
+      options:
+        - "La majeure partie des « frais de notaire » est constituée de taxes reversées à l’État et aux collectivités"
+        - "Les banques demandent généralement un apport couvrant au moins les frais de notaire et de garantie"
+        - "Il faut conserver son épargne de précaution en dehors de l’apport mobilisé pour l’achat"
+      correct: [0, 1, 2]
+      explanation: "Les droits de mutation composent l’essentiel des frais de notaire ; l’apport sert prioritairement à les financer sans jamais devoir vider votre épargne de précaution."
 related_articles:
   - projets-credit/capacite-emprunt
   - projets-credit/objectif-apport-epargne

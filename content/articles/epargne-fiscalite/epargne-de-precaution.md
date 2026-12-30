@@ -19,10 +19,32 @@ checklist:
   - "Fixez votre cible : 3 mois si vos revenus sont stables, 6 mois ou plus sinon."
   - "Ouvrez un Livret A, et un LEP si vous y avez droit."
   - "Programmez un versement mensuel automatique jusqu'à atteindre la cible."
+quiz:
+  title: "Validez vos acquis : L’épargne de précaution"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Quel montant cible est généralement recommandé pour constituer une épargne de précaution solide ?"
+      options:
+        - "L’équivalent de 3 à 6 mois de dépenses courantes"
+        - "Exactement 10 % de son patrimoine immobilier"
+        - "Deux années complètes de salaire brut"
+      correct: [0]
+      explanation: "On recommande de conserver 3 à 6 mois de dépenses courantes (3 mois avec des revenus très stables, 6 mois ou plus pour un indépendant ou un propriétaire)."
+    - type: "multiple"
+      question: "Quels supports réunissent les trois critères de l’épargne de précaution (sécurité, disponibilité immédiate, exonération fiscale) ? (Plusieurs réponses)"
+      options:
+        - "Le Livret A"
+        - "Le LEP (si vous êtes éligible)"
+        - "Le LDDS"
+        - "Un PEA investi en actions"
+      correct: [0, 1, 2]
+      explanation: "Le Livret A, le LEP et le LDDS sont garantis, disponibles à tout moment sans clôture et 100 % exonérés d’impôt et de prélèvements sociaux."
 related_articles:
+  - epargne-fiscalite/epargne-de-projet
+  - epargne-fiscalite/epargne-de-long-terme
   - epargne-fiscalite/livret-a-ldds
   - epargne-fiscalite/lep-eligibilite-rendement
-  - budget-economies/methode-50-30-20
 ---
 
 L'épargne de précaution est **l'argent qui vous permet d'affronter un imprévu** sans recourir au crédit : panne de voiture, réparation, perte d'emploi, frais médicaux. C'est la fondation de toute stratégie financière.
@@ -54,4 +76,4 @@ Les intérêts sont calculés par [quinzaine](glossaire:quinzaine) : voir [La r�
 - **La bloquer sur un PEL** : un retrait entraîne la clôture du plan.
 - **L'utiliser pour un achat plaisir** : si vous y puisez, reconstituez-la en priorité.
 
-Une fois cette réserve constituée, vous pouvez envisager des placements de plus long terme : voir le pilier [Investir à long terme](/investir-long-terme/).
+Une fois cette réserve constituée, passez aux deux étages suivants : préparer vos achats à moyen terme avec [l'épargne de projet (2 à 8 ans)](/epargne-fiscalite/epargne-de-projet/), puis construire votre [épargne de long terme (8 ans et plus)](/epargne-fiscalite/epargne-de-long-terme/) en explorant le pilier [Investir à long terme](/investir-long-terme/).

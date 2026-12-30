@@ -13,6 +13,26 @@ demo_widget:
 checklist:
   - "Remplissez d'abord Livret A, LDDS et LEP si vous y avez droit."
   - 'Comparez les taux en net, après fiscalité.'
+quiz:
+  title: "Validez vos acquis : La cascade des livrets sans risque"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Dans quel ordre est-il optimal de remplir ses livrets pour une épargne disponible et sans risque ?"
+      options:
+        - "Livret bancaire fiscalisé, puis PEL, puis Livret A"
+        - "LEP (si éligible), puis Livret A et LDDS, puis livrets bancaires selon leur taux net de PFU"
+        - "Compte courant, puis CEL, puis LEP"
+      correct: [1]
+      explanation: "On privilégie d’abord le LEP (taux net le plus élevé), puis le Livret A et le LDDS (exonérés), avant d’envisager un livret bancaire imposé au PFU de 30 %."
+    - type: "multiple"
+      question: "À quoi faut-il prêter attention face à un « superlivret » bancaire à taux promotionnel ? (Plusieurs réponses)"
+      options:
+        - "Le taux affiché est brut et subit le PFU de 30 %"
+        - "Le taux boosté ne s’applique souvent que pendant quelques mois"
+        - "Il faut comparer son rendement annuel net d’impôt à celui du Livret A et à l’inflation"
+      correct: [0, 1, 2]
+      explanation: "Les livrets bancaires non réglementés sont soumis au PFU de 30 % et leurs promotions sont temporaires : seul le rendement net annuel moyen permet une comparaison fiable."
 related_articles:
   - epargne-fiscalite/lep-eligibilite-rendement
   - epargne-fiscalite/livret-a-ldds

@@ -27,7 +27,7 @@ final class HomeController extends AbstractController
     ];
 
     /** Notions clés du glossaire mises en avant */
-    private const KEY_TERMS = ['taux-brut-net', 'pfu', 'quinzaine', 'taeg', 'taux-usure', 'taux-endettement', 'interets-composes', 'euros-constants'];
+    private const KEY_TERMS = ['taux-brut-net', 'pfu', 'tmi', 'quinzaine', 'taeg', 'taux-usure', 'taux-endettement', 'interets-composes', 'euros-constants'];
 
     /** Nombre maximum d'articles par parcours de niveau */
     private const PATH_LENGTH = 4;

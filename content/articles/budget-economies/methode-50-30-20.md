@@ -19,6 +19,27 @@ checklist:
   - "Classez vos dépenses du dernier mois en besoins, envies et épargne."
   - "Programmez un virement automatique d'épargne le lendemain de la paie."
   - "Faites le point une fois par trimestre et ajustez."
+quiz:
+  title: "Validez vos acquis : La méthode 50/30/20"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Avec un revenu net mensuel de 2 000 €, quelle répartition correspond au repère 50/30/20 ?"
+      options:
+        - "1 000 € de besoins, 600 € d’envies et 400 € d’épargne"
+        - "1 000 € d’épargne, 600 € de besoins et 400 € d’envies"
+        - "1 200 € de besoins, 600 € d’épargne et 200 € d’envies"
+      correct: [0]
+      explanation: "La règle 50/30/20 alloue 50 % des revenus nets aux besoins incompressibles (1 000 €), 30 % aux envies (600 €) et 20 % à l’épargne ou au désendettement (400 €)."
+    - type: "multiple"
+      question: "Quels principes garantissent l’efficacité d’un budget 50/30/20 dans la durée ? (Plusieurs réponses)"
+      options:
+        - "Attendre la fin du mois pour épargner uniquement ce qui reste"
+        - "Se payer en premier par virement automatique dès réception du salaire"
+        - "Affecter en priorité l’enveloppe d’épargne au remboursement des dettes coûteuses et à l’épargne de précaution"
+        - "Adapter les proportions si le logement pèse plus de 35 % tout en conservant un virement d’épargne régulier"
+      correct: [1, 2, 3]
+      explanation: "Se payer en premier en début de mois, solder les dettes coûteuses avant de constituer son épargne de précaution et adapter les pourcentages à sa réalité sont les clés d’un budget durable."
 related_articles:
   - budget-economies/auditer-charges-fixes
   - epargne-fiscalite/epargne-de-precaution

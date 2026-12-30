@@ -16,6 +16,27 @@ checklist:
   - "Activez les alertes de solde par SMS ou dans l'application."
   - "Décalez vos prélèvements après la date de versement du salaire."
   - "Constituez un petit coussin de sécurité pour ne plus utiliser le découvert."
+quiz:
+  title: "Validez vos acquis : Découvert et frais bancaires"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Quel est le plafond légal des commissions d’intervention pour un client hors situation de fragilité financière ?"
+      options:
+        - "2 € par opération et 20 € par mois"
+        - "8 € par opération et 80 € par mois"
+        - "15 € par opération sans plafond mensuel"
+      correct: [1]
+      explanation: "La réglementation plafonne les commissions d’intervention à 8 € par opération et 80 € par mois (et à 4 € par opération / 20 € par mois pour les clients en situation de fragilité financière)."
+    - type: "multiple"
+      question: "Quelles actions permettent d’éviter durablement les frais de dépassement de découvert ? (Plusieurs réponses)"
+      options:
+        - "Décaler les prélèvements récurrents juste après la date de versement du salaire"
+        - "Souscrire un crédit renouvelable pour combler le compte chaque mois"
+        - "Activer les alertes de solde dans son application bancaire"
+        - "Constituer un premier coussin de sécurité sur un livret disponible"
+      correct: [0, 2, 3]
+      explanation: "Aligner les prélèvements sur la paie, surveiller son solde par alerte et disposer d’un coussin de précaution évitent les passages en dépassement. Un crédit renouvelable aggraverait le coût."
 related_articles:
   - budget-economies/auditer-charges-fixes
   - budget-economies/credit-renouvelable-pieges

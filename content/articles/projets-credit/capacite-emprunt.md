@@ -15,6 +15,26 @@ checklist:
   - 'Additionnez vos revenus nets réguliers et 70 % de vos loyers perçus.'
   - 'Listez toutes vos mensualités de crédit en cours.'
   - 'Gardez un reste à vivre confortable, même sous les 35 %.'
+quiz:
+  title: "Validez vos acquis : Capacité d’emprunt immobilier"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Quel est le plafond réglementaire du taux d’endettement fixé par le HCSF pour un crédit immobilier ?"
+      options:
+        - "33 % des revenus bruts, hors assurance emprunteur"
+        - "35 % des revenus nets avant impôt, assurance emprunteur comprise"
+        - "50 % des revenus nets après impôt"
+      correct: [1]
+      explanation: "La norme du HCSF plafonne le taux d’effort à 35 % des revenus nets avant impôt, en incluant l’assurance emprunteur dans la mensualité."
+    - type: "multiple"
+      question: "Quelles règles encadrent le calcul de votre capacité d’emprunt par une banque ? (Plusieurs réponses)"
+      options:
+        - "La durée maximale est plafonnée à 25 ans (27 ans dans le neuf ou avec gros travaux)"
+        - "Les revenus locatifs existants sont généralement retenus à hauteur de 70 %"
+        - "La banque vérifie également le reste à vivre mensuel du foyer après paiement des échéances"
+      correct: [0, 1, 2]
+      explanation: "Outre le plafond des 35 % et des 25 ans, les banques pondèrent les loyers perçus à 70 % pour tenir compte des charges et s’assurent que le reste à vivre demeure suffisant."
 related_articles:
   - projets-credit/frais-notaire-apport
   - projets-credit/taeg-taux-usure

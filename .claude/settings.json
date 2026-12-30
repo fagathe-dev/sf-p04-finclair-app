@@ -11,7 +11,37 @@
       "Bash(php bin/console debug:autowiring RateLimiterFactory)",
       "Bash(php bin/console debug:container --parameters)",
       "Bash(php bin/console config:dump-reference framework http_client)",
-      "Bash(grep -n \"^export\\\\|^  [a-zA-Z]*,$\" features/clipboard.ts storage/index.ts)"
+      "Bash(grep -n \"^export\\\\|^  [a-zA-Z]*,$\" features/clipboard.ts storage/index.ts)",
+      "Bash(curl -s -m 20 \"https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets?limit=20&select=dataset_id\")",
+      "Bash(curl -s -m 20 -G \"https://webstat.banque-france.fr/api/explore/v2.1/catalog/datasets/observations/records\" --data-urlencode 'select=series_key,time_period,obs_value' --data-urlencode 'where=series_key=\"MIR1.M.FR.B.L23FRLA.D.R.A.2230U6.EUR.O\"' --data-urlencode 'order_by=time_period_start DESC' --data-urlencode 'limit=1')",
+      "Bash(composer show *)",
+      "Bash(php -l src/Service/Webstat/RatesProvider.php)",
+      "Bash(php bin/console cache:clear --env=test -q)",
+      "Bash(php bin/console debug:config framework http_client --env=test)",
+      "Bash(timeout 240 php bin/console app:sync-rates)",
+      "Bash(php bin/console debug:config framework lock)",
+      "Bash(php -r '$f=\"docs/configuration.md\";$c=file_get_contents\\($f\\);$c=str_replace\\(\"| `LOCK_DSN` | `flock` | Store du composant Lock \\(fichiers, pas de base\\) |\\\\n\",\"\",$c\\);$c=str_replace\\(\"| `lock.yaml` | `framework.lock: \\\\x27%env\\(LOCK_DSN\\)%\\\\x27` |\",\"| `lock.yaml` | `framework.lock: \\\\x27flock://%kernel.project_dir%/var/lock\\\\x27` \\(chemin en config : une variable d\\\\x27env ne résout pas `%kernel.project_dir%`\\) |\",$c\\);file_put_contents\\($f,$c\\);')",
+      "Bash(php -r 'require \"vendor/autoload.php\"; echo class_exists\\(League\\\\CommonMark\\\\Extension\\\\FrontMatter\\\\FrontMatterExtension::class\\) ? \"fm ok\\\\n\" : \"no\\\\n\";')",
+      "Bash(php -r '$f=\"assets/ts/calculators/mortgage.test.ts\";$c=file_get_contents\\($f\\);$c=str_replace\\(\"    expect\\(result.comfort\\).toBe\\(\\\\x27balanced\\\\x27\\);\",\"    expect\\(result.livingBalance\\).toBeCloseTo\\(1400, 6\\);\",$c\\);$c=str_replace\\(\"expect\\(result.totalInterest\\).toBeCloseTo\\(1109.19773 * 240 - 200000, 0\\);\",\"expect\\(result.totalInterest\\).toBeCloseTo\\(result.monthlyPayment * 240 - 200000, 6\\);\",$c\\);file_put_contents\\($f,$c\\);')",
+      "Bash(sed -i \"s#// Fichier ajouté à côté de la copie des abstracts du design system : il ne\\\\n##\" assets/scss/themes/_mixins.scss)",
+      "Bash(php -r '$f=\"assets/scss/themes/_mixins.scss\";$c=file_get_contents\\($f\\);$c=str_replace\\(\"// Fichier ajouté à côté de la copie des abstracts du design system : il ne\\\\n// modifie aucun fichier copié. Charger avec @use \\\\x27../abstracts/finclair\\\\x27 as fc;\",\"// Séparé de abstracts/ \\(copie intacte du design system\\).\\\\n// Charger avec : @use \\\\x27../themes/mixins\\\\x27 as fc;\",$c\\);file_put_contents\\($f,$c\\);')",
+      "Bash(php \"C:/Users/fagathe/AppData/Local/Temp/claude/e4a1a44be38943ab/63c5022c-7e9e-49b7-93fd-26a9d343dc0c/scratchpad/glossary.php\" content/glossaire)",
+      "Bash(node -e 'const p=\\(c,r,n\\)=>{let b=c;const t=r/1200,m=c*t/\\(1-\\(1+t\\)**-n\\);for\\(let i=0;i<120;i++\\){b-=m-b*t}return b};console.log\\(\"CRD 10y\",p\\(200000,3,240\\).toFixed\\(0\\)\\)')",
+      "Bash(timeout 200 php bin/phpunit --filter AdminControllerTest)",
+      "Bash(grep -E \"\\\\.ts$|error\")",
+      "Bash(npx stylelint *)",
+      "Bash(php bin/console cache:warmup -q)",
+      "Bash(timeout 280 php vendor/bin/phpstan analyse --memory-limit=1G --no-progress)",
+      "Bash(timeout 280 php vendor/bin/phpstan analyse --memory-limit=1G --no-progress --error-format=raw)",
+      "Bash(echo \"--- lint exit: $?\")",
+      "Bash(php --ini)",
+      "Bash(curl -s -o /dev/null -w \"melodi direct \\(curl CLI\\): %{http_code}\\\\n\" -m 30 \"https://api.insee.fr/melodi/data/DS_IPC_PRINC?GEO=FRANCE-F&maxResult=1\")",
+      "Bash(grep -n \"À développer\\\\|^| \\\\`GET/POST /admin\\\\|^| \\\\`/admin\\\\|Journal : \\\\`logs/rates\\\\|^## \" docs/configuration.md)",
+      "Bash(php -l src/Service/Webstat/RatesFileWriter.php)",
+      "Bash(curl -sk -o /dev/null -w \"api/rates %{http_code}\\\\n\" https://finclair-app.dev.frederickagathe.fr/api/rates)"
+    ],
+    "additionalDirectories": [
+      "d:\\workspace\\sf-p04-finclair-app\\%kernel.project_dir%"
     ]
   }
 }

@@ -13,6 +13,26 @@ demo_widget:
 checklist:
   - 'Récupérez votre capital restant dû et votre taux actuel.'
   - 'Chiffrez IRA, frais de dossier et de garantie avant de négocier.'
+quiz:
+  title: "Validez vos acquis : Renégociation et rachat de prêt immobilier"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Comment sont plafonnées par la loi les indemnités de remboursement anticipé (IRA) d’un prêt immobilier ?"
+      options:
+        - "Au plus petit des deux montants : 6 mois d’intérêts sur le capital remboursé ou 3 % du capital restant dû"
+        - "À un forfait fixe de 10 % du montant initial du prêt"
+        - "À 12 mois de mensualités assurance comprise"
+      correct: [0]
+      explanation: "Le Code de la consommation plafonne les IRA au montant le plus faible entre 6 mois d’intérêts au taux moyen du prêt et 3 % du capital restant dû avant le remboursement."
+    - type: "multiple"
+      question: "Quels éléments devez-vous intégrer pour savoir si un rachat de prêt immobilier par une autre banque est rentable ? (Plusieurs réponses)"
+      options:
+        - "Les indemnités de remboursement anticipé (IRA) de l’ancien prêt"
+        - "Les frais de dossier et de nouvelle garantie (caution ou hypothèque)"
+        - "Le point mort (nombre de mois nécessaires pour amortir les frais grâce à l’économie mensuelle)"
+      correct: [0, 1, 2]
+      explanation: "Un rachat externe n’est gagnant que si l’économie d’intérêts dépasse le total des frais (IRA + garantie + dossier) et que vous conservez le bien au-delà du point mort."
 related_articles:
   - projets-credit/mensualite-amortissement
   - projets-credit/assurance-emprunteur

@@ -16,6 +16,27 @@ demo_widget:
 checklist:
   - 'Versez avant le 1er ou le 16 du mois pour gagner une quinzaine.'
   - 'Retirez juste après le 15 ou en fin de mois.'
+quiz:
+  title: "Validez vos acquis : Livret A et LDDS"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Quels sont les plafonds respectifs de versement du Livret A et du LDDS pour un particulier ?"
+      options:
+        - "10 000 € pour le Livret A et 15 300 € pour le LDDS"
+        - "22 950 € pour le Livret A et 12 000 € pour le LDDS"
+        - "61 200 € pour le Livret A et 22 950 € pour le LDDS"
+      correct: [1]
+      explanation: "Un particulier peut verser jusqu’à 22 950 € sur un Livret A et 12 000 € sur un LDDS (hors capitalisation des intérêts au 31 décembre)."
+    - type: "multiple"
+      question: "Quelles affirmations sont vraies concernant le Livret A et le LDDS ? (Plusieurs réponses)"
+      options:
+        - "Ils servent exactement le même taux de rémunération, net d’impôt et de prélèvements sociaux"
+        - "Leurs intérêts sont calculés par quinzaine et ajoutés au capital le 31 décembre"
+        - "Les intérêts capitalisés peuvent faire dépasser le plafond de versement sans pénalité"
+        - "Un retrait partiel entraîne la clôture automatique du livret"
+      correct: [0, 1, 2]
+      explanation: "Livret A et LDDS partagent le même taux net exonéré, fonctionnent par quinzaine avec capitalisation au 31 décembre, et restent 100 % liquides."
 related_articles:
   - epargne-fiscalite/lep-eligibilite-rendement
   - epargne-fiscalite/ou-placer-sa-tresorerie

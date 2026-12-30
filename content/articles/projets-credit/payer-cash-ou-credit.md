@@ -13,6 +13,26 @@ demo_widget:
 checklist:
   - "Vérifiez le TAEG réel de l'offre (frais et assurance inclus)."
   - "Conservez 3 à 6 mois de dépenses disponibles quoi qu'il arrive."
+quiz:
+  title: "Validez vos acquis : Payer comptant ou à crédit"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Sur quel critère financier repose l’arbitrage entre payer comptant et emprunter ?"
+      options:
+        - "Uniquement sur le montant de la première mensualité"
+        - "Sur la comparaison entre le coût total du crédit (TAEG) et les intérêts composés que rapporterait l’épargne conservée"
+        - "Il est toujours plus rentable d’emprunter, quel que soit le taux"
+      correct: [1]
+      explanation: "Payer comptant évite les intérêts du prêt mais prive des intérêts de l’épargne : lorsque le TAEG du crédit dépasse le rendement net du placement, le paiement comptant est financièrement plus économique."
+    - type: "multiple"
+      question: "Quelles précautions faut-il respecter avant de décider de payer un achat comptant ? (Plusieurs réponses)"
+      options:
+        - "Ne jamais vider son épargne de précaution (3 à 6 mois de dépenses) pour payer cash"
+        - "Vérifier qu’une offre de crédit à « 0 % » n’impose pas de frais ou d’assurance payante faisant grimper le TAEG"
+        - "Comparer le TAEG du prêt au taux net d’impôt de son livret"
+      correct: [0, 1, 2]
+      explanation: "Même si le paiement comptant est moins coûteux qu’un prêt à taux élevé, conserver son matelas de sécurité reste prioritaire."
 related_articles:
   - epargne-fiscalite/ou-placer-sa-tresorerie
   - projets-credit/objectif-apport-epargne

@@ -13,6 +13,26 @@ demo_widget:
 checklist:
   - 'Programmez un virement permanent vers un livret dédié au projet.'
   - 'Réévaluez votre objectif une fois par an.'
+quiz:
+  title: "Validez vos acquis : Constituer son apport immobilier"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Sans rendement (0 %), quel effort mensuel faut-il fournir pour réunir 30 000 € dans 2 ans (24 mois) si vous disposez déjà de 6 000 € ?"
+      options:
+        - "1 000 € par mois"
+        - "1 250 € par mois"
+        - "750 € par mois"
+      correct: [0]
+      explanation: "Il reste 30 000 € − 6 000 € = 24 000 € à constituer sur 24 mois, soit 1 000 € par mois (et un peu moins lorsque l’épargne est placée sur un livret rémunéré)."
+    - type: "multiple"
+      question: "Quels supports privilégier pour loger l’épargne destinée à un apport immobilier à horizon 2 ou 3 ans ? (Plusieurs réponses)"
+      options:
+        - "Les livrets réglementés sans risque et disponibles (Livret A, LDDS, LEP)"
+        - "Un CEL ou un PEL selon l’horizon et les conditions du projet"
+        - "Un portefeuille 100 % actions très volatil"
+      correct: [0, 1]
+      explanation: "À court ou moyen terme (2 à 3 ans), le capital de votre futur apport doit rester protégé contre toute baisse de marché : privilégiez les livrets réglementés ou l’épargne logement."
 related_articles:
   - projets-credit/frais-notaire-apport
   - projets-credit/capacite-emprunt

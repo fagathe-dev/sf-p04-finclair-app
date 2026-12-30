@@ -13,6 +13,27 @@ demo_widget:
 checklist:
   - 'Listez vos crédits renouvelables et leurs taux.'
   - "Résiliez ceux que vous n'utilisez plus."
+quiz:
+  title: "Validez vos acquis : Crédit renouvelable"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Pourquoi un crédit renouvelable coûte-t-il souvent beaucoup plus cher qu’un prêt personnel amortissable ?"
+      options:
+        - "Parce qu’il est interdit de le rembourser par anticipation"
+        - "Parce que son taux est proche du taux d’usure et que la réserve se reconstitue à mesure des remboursements"
+        - "Parce qu’il impose des frais de résiliation annuels"
+      correct: [1]
+      explanation: "Le crédit renouvelable affiche des taux parmi les plus élevés du marché et de faibles mensualités qui allongent la durée de remboursement, tandis que la réserve se reconstitue."
+    - type: "multiple"
+      question: "Quels sont vos droits légaux face à un crédit renouvelable ? (Plusieurs réponses)"
+      options:
+        - "Le rembourser par anticipation à tout moment sans frais"
+        - "Demander sa résiliation à tout moment par simple lettre"
+        - "Bénéficier d’une clôture automatique après 2 ans d’inactivité"
+        - "Conserver son taux fixe garanti à vie"
+      correct: [0, 1, 2]
+      explanation: "La loi vous permet de rembourser par anticipation sans pénalité, de résilier la réserve à tout moment, et impose sa fermeture après deux années consécutives sans utilisation."
 related_articles:
   - projets-credit/pret-personnel-auto-travaux
   - budget-economies/rachat-regroupement-credits

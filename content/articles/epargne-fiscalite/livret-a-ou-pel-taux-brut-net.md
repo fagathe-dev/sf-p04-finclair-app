@@ -46,9 +46,10 @@ quiz:
       correct: [0, 2, 3]
       explanation: "Le Livret A, le LDDS et le LEP sont 100 % exonérés d’impôt et de prélèvements sociaux."
 related_articles:
+  - epargne-fiscalite/comprendre-sa-fiscalite
+  - epargne-fiscalite/eviter-erreurs-fiscales-epargne
   - epargne-fiscalite/pel-cel
-  - epargne-fiscalite/livret-a-ldds
-  - epargne-fiscalite/regle-des-quinzaines
+  - epargne-fiscalite/epargne-de-projet
 ---
 
 Le taux d'un PEL est souvent présenté comme plus attractif que celui du Livret A. Pourtant, les deux taux ne se comparent pas directement : **l'un est brut, l'autre est net**.
@@ -60,7 +61,7 @@ Le taux d'un PEL est souvent présenté comme plus attractif que celui du Livret
 
 Le **Livret A** est exonéré d'impôt et de prélèvements sociaux : son taux brut est égal à son taux net, soit {{ rate.livret_a }}.
 
-Les intérêts d'un **PEL** ouvert depuis 2018 sont soumis au [prélèvement forfaitaire unique](glossaire:pfu) (PFU) de 30 % : 12,8 % d'impôt sur le revenu et 17,2 % de prélèvements sociaux. Sur 100 € d'intérêts bruts, vous en percevez 70.
+Les intérêts d'un **PEL** ouvert depuis 2018 sont soumis au [prélèvement forfaitaire unique](glossaire:pfu) (PFU) de 30 % : 12,8 % d'impôt sur le revenu et 17,2 % de prélèvements sociaux. Sur 100 € d'intérêts bruts, vous en percevez 70 *(sauf si votre [TMI](glossaire:tmi) est à 0 % ou 11 % et que vous optez pour le barème : voir [Utiliser sa fiscalité pour ne pas perdre d'argent](/epargne-fiscalite/eviter-erreurs-fiscales-epargne/))*.
 
 > **Taux net = taux brut × (1 − 30 %)**
 > Pour le PEL : {{ rate.pel }} brut × 0,7 = **{{ rate.pel|net }} net**.

@@ -22,12 +22,9 @@
 /public/js/
 ###< assets ###
 
-###> app/rates ###
-/config/data/rates.tmp.json
-/config/data/rates.backup.json
-###< app/rates ###
-
 ###> banque-de-france/webstat ###
-# Données statiques Webstat (WEBSTAT_API_STATIC_DATA) : jamais versionnées
+# Données des taux (WEBSTAT_API_STATIC_DATA) et fichiers d'écriture atomique : jamais versionnés
 /config/data/webstat.json
+/config/data/webstat.tmp.json
+/config/data/webstat.backup.json
 ###< banque-de-france/webstat ###

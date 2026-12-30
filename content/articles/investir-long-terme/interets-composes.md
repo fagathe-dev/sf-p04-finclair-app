@@ -14,6 +14,26 @@ demo_widget:
 checklist:
   - 'Mettez en place un versement mensuel automatique, même modeste.'
   - 'Ne retirez pas les gains : laissez-les se capitaliser.'
+quiz:
+  title: "Validez vos acquis : Les intérêts composés"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Qu’est-ce qui caractérise le mécanisme des intérêts composés (« effet boule de neige ») ?"
+      options:
+        - "Les intérêts sont reversés chaque mois sur votre compte courant sans être réinvestis"
+        - "Les intérêts acquis s’ajoutent au capital et produisent eux-mêmes des intérêts les années suivantes"
+        - "Le taux d’intérêt double automatiquement tous les 5 ans"
+      correct: [1]
+      explanation: "La capitalisation réintègre les intérêts au capital : chaque année, la base qui produit des intérêts s’élargit, accélérant la croissance avec le temps."
+    - type: "multiple"
+      question: "Quels leviers favorisent la croissance d’un capital à long terme ? (Plusieurs réponses)"
+      options:
+        - "Commencer à épargner le plus tôt possible pour allonger la durée de capitalisation"
+        - "Programmer des versements mensuels réguliers et laisser les gains réinvestis"
+        - "Raisonner en euros constants pour tenir compte de l’inflation"
+      correct: [0, 1, 2]
+      explanation: "La durée d’investissement, la régularité des versements sans retrait des gains et la prise en compte de l’inflation sont les trois piliers de la capitalisation à long terme."
 related_articles:
   - projets-credit/objectif-apport-epargne
   - epargne-fiscalite/ou-placer-sa-tresorerie

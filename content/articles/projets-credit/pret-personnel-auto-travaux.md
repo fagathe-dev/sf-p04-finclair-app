@@ -13,6 +13,26 @@ demo_widget:
 checklist:
   - 'Comparez le TAEG et le coût total de plusieurs offres.'
   - 'Vérifiez que la mensualité laisse un reste à vivre suffisant.'
+quiz:
+  title: "Validez vos acquis : Prêt personnel, auto ou travaux"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Quelle est la principale garantie d’un crédit affecté (auto ou travaux) par rapport à un prêt personnel libre ?"
+      options:
+        - "Son taux est obligatoirement fixé à 0 %"
+        - "Si le bien n’est pas livré ou si la vente est annulée, le contrat de crédit est automatiquement annulé"
+        - "Il ne nécessite aucune vérification de solvabilité"
+      correct: [1]
+      explanation: "Le crédit affecté est juridiquement lié au contrat de vente : vos remboursements ne commencent qu’à la livraison et l’annulation de l’achat entraîne celle du prêt."
+    - type: "multiple"
+      question: "Quelles règles protègent l’emprunteur en crédit à la consommation ? (Plusieurs réponses)"
+      options:
+        - "Un délai légal de rétractation de 14 jours calendaires après la signature"
+        - "Trois seuils de taux d’usure distincts selon le montant emprunté (jusqu’à 3 000 €, de 3 000 à 6 000 €, plus de 6 000 €)"
+        - "La remise obligatoire d’une fiche d’information précontractuelle standardisée"
+      correct: [0, 1, 2]
+      explanation: "En crédit à la consommation, le TAEG est plafonné par tranche de montant emprunté et vous bénéficiez d’une information précontractuelle normalisée ainsi que de 14 jours pour vous rétracter."
 related_articles:
   - projets-credit/payer-cash-ou-credit
   - budget-economies/credit-renouvelable-pieges

@@ -19,6 +19,26 @@ demo_widget:
 checklist:
   - "Programmez vos versements automatiques le 28, 29 ou 30 du mois."
   - "Pour un retrait prévu, attendez le 16 ou le 1er si vous le pouvez."
+quiz:
+  title: "Validez vos acquis : La règle des quinzaines"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Si vous effectuez un versement sur votre Livret A le 10 mars, à partir de quelle date produit-il des intérêts ?"
+      options:
+        - "Dès le 10 mars au soir"
+        - "À partir du 16 mars (début de la quinzaine suivante)"
+        - "Seulement à partir du 1er avril"
+      correct: [1]
+      explanation: "Un versement effectué entre le 1er et le 15 du mois commence à produire des intérêts le 16 du même mois."
+    - type: "multiple"
+      question: "Quelles sont les bonnes pratiques pour ne perdre aucune quinzaine d’intérêts sur un livret réglementé ? (Plusieurs réponses)"
+      options:
+        - "Verser son épargne juste avant le 1er ou le 16 du mois"
+        - "Effectuer ses retraits le 15 ou le dernier jour du mois (ou dès le 1er / 16)"
+        - "Verser systématiquement le 2 du mois et retirer le 14"
+      correct: [0, 1]
+      explanation: "Un versement commence à rapporter à la quinzaine suivante et un retrait annule les intérêts de la quinzaine en cours : on verse donc en fin de quinzaine et on retire en tout début de quinzaine."
 related_articles:
   - epargne-fiscalite/livret-a-ldds
   - epargne-fiscalite/epargne-de-precaution

@@ -19,6 +19,26 @@ checklist:
   - "Comparez le taux net de vos placements à l'inflation du moment."
   - "Ne laissez sur le compte courant que le nécessaire du mois."
   - "Pour l'argent placé à long terme, raisonnez en euros constants."
+quiz:
+  title: "Validez vos acquis : Inflation et érosion monétaire"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Que mesure un montant exprimé en « euros constants » ?"
+      options:
+        - "Le solde nominal tel qu’il est affiché sur votre relevé bancaire"
+        - "Le pouvoir d’achat réel d’une somme une fois corrigée de l’inflation"
+        - "Un capital investi exclusivement à taux fixe garanti par l’État"
+      correct: [1]
+      explanation: "Les euros constants corrigent les montants nominaux (euros courants) de la hausse des prix afin de mesurer leur véritable pouvoir d’achat d’aujourd’hui."
+    - type: "multiple"
+      question: "Quelles affirmations sont exactes concernant l’inflation et votre épargne ? (Plusieurs réponses)"
+      options:
+        - "L’argent laissé sur un compte courant à 0 % subit un rendement réel négatif dès que l’inflation est positive"
+        - "Le rendement réel d’un placement correspond environ à son rendement net diminué de l’inflation"
+        - "Avec 2 % d’inflation annuelle, 1 000 € ne conservent qu’environ 820 € de pouvoir d’achat au bout de 10 ans"
+      correct: [0, 1, 2]
+      explanation: "Sans rémunération supérieure ou égale à la hausse des prix, le pouvoir d’achat s’érode d’année en année : il faut toujours comparer le rendement net à l’inflation."
 related_articles:
   - investir-long-terme/interets-composes
   - investir-long-terme/pea-assurance-vie-per

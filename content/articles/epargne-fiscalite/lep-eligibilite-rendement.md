@@ -15,6 +15,27 @@ demo_widget:
 checklist:
   - "Vérifiez votre revenu fiscal de référence sur votre avis d'impôt."
   - "Demandez l'ouverture à votre banque avec cet avis."
+quiz:
+  title: "Validez vos acquis : Le Livret d’Épargne Populaire (LEP)"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Sur quel critère repose l’éligibilité à l’ouverture d’un LEP ?"
+      options:
+        - "Être âgé de moins de 25 ans"
+        - "Avoir un revenu fiscal de référence (RFR) inférieur au plafond réglementaire selon le nombre de parts"
+        - "S’engager à bloquer son épargne pendant 4 ans"
+      correct: [1]
+      explanation: "L’ouverture et le maintien d’un LEP dépendent uniquement du revenu fiscal de référence (RFR) du foyer, comparé aux plafonds officiels revalorisés chaque année."
+    - type: "multiple"
+      question: "Quelles sont les caractéristiques officielles du LEP ? (Plusieurs réponses)"
+      options:
+        - "Un plafond de versements fixé à 10 000 € (hors intérêts capitalisés)"
+        - "Une exonération totale d’impôt sur le revenu et de prélèvements sociaux"
+        - "Un taux net supérieur à celui du Livret A"
+        - "Une imposition au PFU de 30 % dès la première année"
+      correct: [0, 1, 2]
+      explanation: "Le LEP est plafonné à 10 000 € de versements, totalement exonéré d’impôt et de prélèvements sociaux, et offre le meilleur taux parmi les livrets réglementés."
 related_articles:
   - epargne-fiscalite/livret-a-ldds
   - epargne-fiscalite/ou-placer-sa-tresorerie

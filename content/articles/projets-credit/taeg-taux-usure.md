@@ -14,6 +14,26 @@ demo_widget:
 checklist:
   - 'Comparez les offres sur leur TAEG, jamais sur le seul taux nominal.'
   - "Vérifiez que le TAEG reste sous le seuil d'usure en vigueur."
+quiz:
+  title: "Validez vos acquis : TAEG et taux d’usure"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Pourquoi le TAEG est-il l’indicateur légal de référence pour comparer deux offres de prêt ?"
+      options:
+        - "Parce qu’il est toujours inférieur au taux nominal"
+        - "Parce qu’il intègre tous les coûts obligatoires du crédit : intérêts, assurance exigée, frais de dossier et de garantie"
+        - "Parce qu’il inclut la taxe foncière du logement"
+      correct: [1]
+      explanation: "Contrairement au taux nominal qui ne reflète que les intérêts, le TAEG agrège l’ensemble des frais obligatoires liés à l’octroi du prêt."
+    - type: "multiple"
+      question: "Que dit la réglementation française au sujet du taux d’usure ? (Plusieurs réponses)"
+      options:
+        - "Il s’agit du TAEG maximal légal au-dessus duquel une banque n’a pas le droit d’accorder un prêt"
+        - "Il est calculé par la Banque de France à partir des taux moyens pratiqués majorés d’un tiers"
+        - "Opter pour une délégation d’assurance emprunteur moins coûteuse aide à faire baisser le TAEG sous le seuil d’usure"
+      correct: [0, 1, 2]
+      explanation: "Le taux d’usure protège les emprunteurs contre les taux excessifs. Réduire le coût de l’assurance ou les frais annexes permet de diminuer le TAEG global."
 related_articles:
   - projets-credit/assurance-emprunteur
   - projets-credit/pret-personnel-auto-travaux

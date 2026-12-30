@@ -16,6 +16,27 @@ checklist:
   - "Calculez le rendement après frais de souscription, sur votre durée de détention."
   - "Vérifiez le taux d'occupation et la diversification du patrimoine."
   - "N'y placez qu'une partie de votre épargne de long terme."
+quiz:
+  title: "Validez vos acquis : SCPI et immobilier papier"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Pourquoi recommande-t-on un horizon de détention d’au moins 8 à 10 ans avant d’investir en SCPI ?"
+      options:
+        - "Parce que la loi interdit toute revente de parts avant 10 ans"
+        - "Pour amortir les frais de souscription (souvent de 8 à 12 %) et lisser les cycles du marché immobilier"
+        - "Parce que les loyers ne commencent à être versés qu’à partir de la huitième année"
+      correct: [1]
+      explanation: "Les frais d’entrée (8 à 12 % en moyenne) nécessitent plusieurs années de distribution de loyers avant d’être amortis."
+    - type: "multiple"
+      question: "Quels risques devez-vous intégrer avant d’acheter des parts de SCPI ? (Plusieurs réponses)"
+      options:
+        - "Le prix des parts peut baisser si la valeur du parc immobilier diminue"
+        - "La revente des parts n’est pas instantanée (risque de liquidité)"
+        - "Les loyers distribués peuvent varier selon le taux d’occupation des immeubles"
+        - "Le capital initial est garanti à 100 % par la Banque de France"
+      correct: [0, 1, 2]
+      explanation: "En SCPI, ni le capital, ni le niveau des loyers, ni la liquidité à la revente ne sont garantis."
 related_articles:
   - investir-long-terme/pea-assurance-vie-per
   - investir-long-terme/inflation-erosion-monetaire

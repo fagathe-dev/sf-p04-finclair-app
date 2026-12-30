@@ -13,6 +13,26 @@ demo_widget:
 checklist:
   - 'Comparez le coût total avant et après regroupement.'
   - "Vérifiez l'immatriculation ORIAS de l'intermédiaire."
+quiz:
+  title: "Validez vos acquis : Rachat et regroupement de crédits"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Quel est l’effet habituel d’un regroupement de crédits sur le coût total de vos emprunts ?"
+      options:
+        - "Il réduit toujours le coût total grâce à la fusion des contrats"
+        - "Il diminue la mensualité en allongeant la durée, ce qui augmente presque toujours le coût total"
+        - "Il supprime automatiquement toutes les assurances et frais de dossier"
+      correct: [1]
+      explanation: "La baisse de la mensualité provient principalement de l’étalement de la dette sur une durée plus longue, ce qui accroît le cumul des intérêts et des frais."
+    - type: "multiple"
+      question: "Que devez-vous impérativement vérifier avant de signer un contrat de regroupement de crédits ? (Plusieurs réponses)"
+      options:
+        - "L’écart entre le total des mensualités restantes actuelles et le coût total du nouveau prêt frais inclus"
+        - "L’immatriculation de l’intermédiaire au registre officiel de l’ORIAS"
+        - "Le TAEG global de la nouvelle offre de prêt"
+      correct: [0, 1, 2]
+      explanation: "Vous devez comparer le coût total restant dû avant/après opération, contrôler le TAEG complet et vérifier que le courtier ou l’IOBSP est bien immatriculé à l’ORIAS."
 related_articles:
   - budget-economies/credit-renouvelable-pieges
   - projets-credit/renegociation-rachat

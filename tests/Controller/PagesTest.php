@@ -104,13 +104,30 @@ final class PagesTest extends WebTestCase
                 self::assertSelectorExists('.level-badge');
                 self::assertSelectorExists('.takeaways li');
                 self::assertSelectorExists('.protection-notice');
+                self::assertSelectorExists(\sprintf('[data-quiz-trigger="%s"]', $article->path()), $article->path());
+                self::assertSelectorExists(\sprintf('dialog.fc-quiz-dialog#quiz-modal-%s[data-quiz-modal]', $article->slug), $article->path());
                 // Aucun marqueur de taux non interpolé
                 self::assertStringNotContainsString('{{ rate', (string) $this->client->getResponse()->getContent(), $article->path());
                 ++$articles;
             }
         }
 
-        self::assertSame(26, $articles);
+        self::assertSame(31, $articles);
+    }
+
+    public function testEpargneFiscaliteHubLinksSavingsStagesAndTaxSection(): void
+    {
+        $crawler = $this->client->request('GET', '/epargne-fiscalite/');
+
+        self::assertResponseIsSuccessful();
+        // Maillage direct des 3 étages d'épargne dans l'introduction du hub
+        self::assertGreaterThan(0, $crawler->filter('.guide-pillar .prose a[href$="/epargne-fiscalite/epargne-de-precaution/"]')->count());
+        self::assertGreaterThan(0, $crawler->filter('.guide-pillar .prose a[href$="/epargne-fiscalite/epargne-de-projet/"]')->count());
+        self::assertGreaterThan(0, $crawler->filter('.guide-pillar .prose a[href$="/epargne-fiscalite/epargne-de-long-terme/"]')->count());
+
+        // Partie distincte dédiée à la fiscalité avec ses 3 cours
+        self::assertSelectorExists('section[aria-labelledby="hub-fiscalite"]');
+        self::assertSame(3, $crawler->filter('section[aria-labelledby="hub-fiscalite"] .guide-card')->count());
     }
 
     public function testEverySimulatorPointsToAnExistingArticle(): void
@@ -182,7 +199,7 @@ final class PagesTest extends WebTestCase
     public function testEveryGlossaryTermRendersAndIsExposedToTheDialog(): void
     {
         $terms = static::getContainer()->get(MarkdownContentLoader::class)->getGlossaryTerms();
-        self::assertCount(22, $terms);
+        self::assertCount(23, $terms);
 
         foreach ($terms as $term) {
             $this->client->request('GET', '/glossaire/'.$term->slug.'/');

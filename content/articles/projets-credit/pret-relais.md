@@ -13,6 +13,26 @@ demo_widget:
 checklist:
   - 'Faites estimer votre bien par plusieurs professionnels.'
   - 'Prévoyez un plan B si la vente tarde au-delà de 12 mois.'
+quiz:
+  title: "Validez vos acquis : Le prêt relais"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Comment la banque calcule-t-elle généralement l’avance accordée dans le cadre d’un prêt relais ?"
+      options:
+        - "100 % du prix affiché sur l’annonce immobilière, sans déduire le crédit en cours"
+        - "60 % à 80 % de la valeur estimée du bien à vendre, diminués du capital restant dû sur ce bien"
+        - "10 fois le revenu mensuel net du foyer"
+      correct: [1]
+      explanation: "La banque applique une quotité prudente (60 à 80 % de l’estimation) et retranche le capital restant dû du prêt initial afin de se prémunir contre une baisse du prix de vente."
+    - type: "multiple"
+      question: "Quelles sont les particularités et précautions propres au prêt relais ? (Plusieurs réponses)"
+      options:
+        - "Sa durée est courte (12 à 24 mois) et l’emprunteur ne paie souvent que les intérêts intercalaires avant la vente"
+        - "Le principal risque est une vente plus longue ou à un prix inférieur à l’estimation initiale"
+        - "Il faut faire estimer son bien de manière réaliste par plusieurs professionnels avant de s’engager"
+      correct: [0, 1, 2]
+      explanation: "Le prêt relais offre une souplesse de trésorerie pendant 1 à 2 ans, mais exige une estimation prudente du bien à vendre pour éviter toute tension à l’échéance."
 related_articles:
   - projets-credit/capacite-emprunt
   - projets-credit/frais-notaire-apport

@@ -15,7 +15,30 @@ demo_widget:
 checklist:
   - 'Comparez toujours le taux net du PEL au taux du Livret A.'
   - 'Programmez au moins 45 € de versement mensuel.'
+quiz:
+  title: "Validez vos acquis : Fonctionnement du PEL et du CEL"
+  passing_score: 75
+  questions:
+    - type: "single"
+      question: "Quelle est la règle de versement obligatoire pour maintenir un PEL ouvert ?"
+      options:
+        - "Aucun versement régulier n’est demandé après l’ouverture"
+        - "Au moins 540 € par an (soit 45 € par mois), dans la limite du plafond de 61 200 €"
+        - "Au moins 2 000 € par mois pendant 10 ans"
+      correct: [1]
+      explanation: "Après le versement initial d’au moins 225 €, le PEL impose un versement minimal de 540 € par an (45 € par mois), faute de quoi le plan est clôturé."
+    - type: "multiple"
+      question: "Quelles caractéristiques distinguent un PEL ouvert aujourd’hui d’un Livret A ? (Plusieurs réponses)"
+      options:
+        - "Le taux du PEL est fixé à l’ouverture et garanti pendant toute la durée du plan"
+        - "Les intérêts du PEL sont soumis dès la première année au PFU de 30 %"
+        - "Tout retrait sur un PEL entraîne la clôture du plan"
+        - "Le PEL est totalement exonéré de prélèvements sociaux"
+      correct: [0, 1, 2]
+      explanation: "Le PEL garantit son taux contractuel mais bloque l’épargne (tout retrait clôture le plan) et ses intérêts subissent le PFU de 30 % (12,8 % d’IR + 17,2 % de prélèvements sociaux)."
 related_articles:
+  - epargne-fiscalite/epargne-de-projet
+  - epargne-fiscalite/eviter-erreurs-fiscales-epargne
   - projets-credit/objectif-apport-epargne
   - projets-credit/capacite-emprunt
 faq:
@@ -27,7 +50,7 @@ faq:
     answer: "Pour les PEL ouverts depuis 2018, oui, dès la première année, au prélèvement forfaitaire unique de 30 % (12,8 % d'impôt et 17,2 % de prélèvements sociaux)."
 ---
 
-Le PEL (plan épargne logement) et le CEL (compte épargne logement) sont des produits d'épargne pensés pour préparer un projet immobilier.
+Le PEL (plan épargne logement) et le CEL (compte épargne logement) sont des produits d'[épargne de projet](/epargne-fiscalite/epargne-de-projet/) pensés pour préparer un achat immobilier à moyen terme.
 
 ## Le PEL
 
