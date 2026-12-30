@@ -16,7 +16,7 @@
 (() => {
   const STORAGE_KEY = 'ds-theme';
   const DEFAULT_MODE: Mode = 'dark';
-  const THEME_COLORS: Record<Theme, string> = { light: '#f1f5f9', dark: '#0f172b' };
+  const THEME_COLORS: Record<Theme, string> = { light: '#f5f5f4', dark: '#0c0a09' };
 
   type Mode = 'auto' | 'light' | 'dark';
   type Theme = 'light' | 'dark';

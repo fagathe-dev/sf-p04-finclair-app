@@ -1,23 +1,25 @@
 // ==========================================================================
 // Impression / export PDF navigateur des simulations : fond blanc, sans
-// navigation, halos ni boutons ; tableaux dépliés
+// navigation ni boutons ; tableaux dépliés
 // ==========================================================================
 
 @media print {
   :root,
   [data-ui-theme] {
-    --fc-bg-canvas: #fff;
-    --fc-text-primary: #000;
-    --fc-text-secondary: #1f2937;
-    --fc-text-muted: #374151;
-    --fc-text-accent: #1e1b4b;
-    --fc-surface-glass: #fff;
-    --fc-surface-reading: #fff;
-    --fc-surface-sub: #fff;
-    --fc-surface-solid: #fff;
-    --fc-border-specular: #d1d5db;
-    --fc-shadow-glass: none;
-    --fc-shadow-sub: none;
+    --ds-surface: #fff;
+    --ds-surface-container-low: #fff;
+    --ds-surface-container: #fff;
+    --ds-surface-container-high: #e7e5e4;
+    --ds-color-on-surface: #000;
+    --ds-color-on-surface-variant: #44403c;
+    --ds-color-outline-variant: #d6d3d1;
+    --ds-color-primary: #30402b;
+    --ds-color-on-primary: #fafaf9;
+    --ds-color-primary-container: #ebf1e9;
+    --ds-color-on-primary-container: #182315;
+    --fc-shadow-sm: none;
+    --fc-shadow-md: none;
+    --fc-shadow-lg: none;
   }
 
   body {
@@ -25,7 +27,6 @@
     color: #000;
   }
 
-  .fc-ambient-canvas,
   .top-navbar,
   .skip-link,
   .fc-breadcrumb,
@@ -43,10 +44,9 @@
   .guide,
   .opendata-banner,
   .app-shell .card {
-    border-color: #d1d5db;
+    border-color: #d6d3d1;
     background: #fff;
     box-shadow: none;
-    backdrop-filter: none;
     break-inside: avoid;
   }
 

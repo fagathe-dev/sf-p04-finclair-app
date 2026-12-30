@@ -1,38 +1,6 @@
 // ==========================================================================
-// Préférences utilisateur et repli : navigateurs sans backdrop-filter,
-// transparence réduite, mouvement réduit
+// Préférences utilisateur : mouvement réduit
 // ==========================================================================
-
-// Sans flou d'arrière-plan, le verre translucide nuirait à la lisibilité :
-// surfaces opaques équivalentes
-@supports not (backdrop-filter: blur(1px)) {
-  .top-navbar,
-  .glass-card-xl,
-  .opendata-banner,
-  .glass-dialog,
-  .site-footer,
-  .app-shell .card {
-    background: var(--fc-surface-solid);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .top-navbar,
-  .glass-card-xl,
-  .opendata-banner,
-  .glass-dialog,
-  .site-footer,
-  .guide,
-  .rule-glass-card,
-  .app-shell .card {
-    background: var(--fc-surface-solid);
-    backdrop-filter: none;
-  }
-
-  .fc-ambient-canvas {
-    display: none;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -44,12 +12,13 @@
     animation-iteration-count: 1 !important;
   }
 
-  .pill-btn:active,
-  .seg-pill:active,
-  .tab-pill:active,
-  .duration-card:hover,
-  .guide-card:hover,
-  .simulator-card:hover {
-    transform: none;
+  .pill-btn,
+  .btn-primary,
+  .btn-solid-primary,
+  .seg-pill,
+  .tab-pill,
+  .duration-card,
+  .app-shell .card {
+    transform: none !important;
   }
 }

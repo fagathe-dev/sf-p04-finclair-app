@@ -7,7 +7,7 @@
   <meta name="description" content="{% block meta_description %}Guides pédagogiques et simulateurs financiers gratuits, alimentés par les taux officiels de la Banque de France et de l'INSEE : crédit immobilier, crédit à la consommation, épargne.{% endblock %}">
   <link rel="canonical" href="{% block canonical %}{{ app.request.schemeAndHttpHost ~ app.request.pathInfo }}{% endblock %}">
   {% block robots %}{% endblock %}
-  <meta name="theme-color" content="#0f172b">
+  <meta name="theme-color" content="#0c0a09">
 
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:site_name" content="{{ APP_NAME }}">
@@ -33,13 +33,6 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link">Aller au contenu</a>
-
-  {# Lueurs radiales d'arrière-plan (réfraction du verre) : décoratives, masquées à l'impression #}
-  <div class="fc-ambient-canvas" aria-hidden="true">
-    <div class="ambient-orb ambient-orb-tech"></div>
-    <div class="ambient-orb ambient-orb-indigo"></div>
-    <div class="ambient-orb ambient-orb-teal"></div>
-  </div>
 
   {% block body %}{% endblock %}
 

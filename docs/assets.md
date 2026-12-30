@@ -14,7 +14,6 @@ Ni AssetMapper, ni Symfony UX / Stimulus / Turbo, ni Webpack Encore : deux scrip
   css/app.css                                   ← couche d'identité FinClair
 </head>
 <body>
-  .fc-ambient-canvas (halos décoratifs)
   {{ DESIGN_SYSTEM_URL }}/js/main.js            ← interactions du DS (CDN)
   js/main.js                                    ← scripts de l'appli (module)
 </body>
@@ -39,35 +38,42 @@ assets/scss/
 ├── abstracts/                 copie intacte de sf-p05-design-system (aucune sortie CSS, ne pas modifier)
 ├── themes/
 │   ├── _finclair-tokens.scss  surcharge des --ds-* et tokens de marque --fc-* (clair / sombre)
-│   └── _mixins.scss           glass(), reading-surface(), pill-states(), focus-visible-ring()
+│   └── _mixins.scss           sheet(), frame(), lift(), mono-label(), focus-visible-ring()
 ├── components/                _base, _brand, _navbar, _buttons, _simulator, _chart, _banners,
 │                              _editorial, _preferences, _print
 └── app.scss                   point d'entrée → public/css/app.css
 ```
 
-### Identité visuelle
+### Identité visuelle : « Olive & Papier » (version douce)
+
+Toutes les teintes viennent des palettes de `abstracts/_primitives.scss`, lues par
+`themes/_finclair-tokens.scss` ; les composants n'utilisent que des `var(--ds-*)` et `var(--fc-*)`.
 
 | Rôle | Clair | Sombre |
 |---|---|---|
-| Primaire (texte, liens) | `#4b3fd8` (7,0:1 sur blanc) | `#a5b4fc` (8,9:1 sur `#0f172b`) |
-| Indigo non textuel (curseurs, focus, graphiques) | `#6366f1` | `#6366f1` |
-| Boutons pleins | dégradé `#5b52e6 → #7c3aed`, texte blanc ≥ 5,5:1 | idem |
-| Secondaire éditoriale (épargne, validation) | `#0f766e` (5,5:1) | `#14b8a6` / `#10b981` |
-| Fond | `#f1f5f9` | `#0f172b` |
-
-> `#6366f1` sous du texte blanc ne donne que 4,47:1 : il est réservé aux éléments non textuels (seuil 3:1).
+| Fond | taupe 100 `#f5f5f4` | taupe 950 `#0c0a09` |
+| Cartes | blanc | taupe 900 `#1c1917` |
+| Texte | taupe 900 (16,0:1 sur le fond) | taupe 50 (18,9:1) |
+| Texte secondaire | taupe 600 (7,0:1 sur le fond) | taupe 400 (6,9:1 sur carte) |
+| Primaire (liens, boutons, curseurs) | olive 900 `#30402b` (texte du bouton 10,6:1) | olive 400 `#93b387` (texte du bouton 7,0:1) |
+| Accent (sur-titres) | amber 700 / 100 / 900 | amber 400 / 950 / 200 |
+| Filet au survol `--fc-border-hover` | taupe 400 | taupe 500 |
 
 ### Règles
 
-- **Verre maîtrisé** : `backdrop-filter: blur(18px) saturate(140%)`, bordures spéculaires 1px, rayons
-  24px (cartes majeures), 12px (sous-blocs), 9999px (pilules, micro-morphing au clic).
-- **Lisibilité** : zones de lecture (articles, glossaire, mentions légales, tableaux) à haute opacité
-  (`--fc-surface-reading` : 86 % en sombre, 94 % en clair), texte limité à 68ch, interligne 1,65,
-  `font-variant-numeric: tabular-nums` sur montants, taux et champs numériques.
-- **Replis** : `@supports not (backdrop-filter…)`, `prefers-reduced-transparency`, `prefers-reduced-motion`,
-  feuille `@media print` (fond blanc, navigation et halos masqués, tableaux dépliés) pour l'export PDF.
-- Zéro marge externe sur les racines de composants (espacement par `gap`), imbrication ≤ 3 niveaux,
-  calques d'état via `color-mix()`.
+- **Papier mat** : surfaces opaques, ni dégradé, ni verre, ni halo. `sheet()` pour les cartes,
+  `frame()` pour les blocs majeurs (simulateur, formulaire, modales), filets de 1px.
+- **Ombres diffuses** `--fc-shadow-{sm,md,lg}`, discrètes ; `lift()` soulève légèrement un élément
+  cliquable au survol.
+- **Rayons** du design system : 16px (cartes), 12px (sous-blocs), 8px (champs), pilule (boutons, badges).
+- **Typographie** : Inter pour la lecture, Fira Code pour sur-titres, libellés et valeurs de KPI ;
+  texte limité à 68ch, interligne 1,65, `tabular-nums` sur montants, taux et champs numériques.
+- **Liens** soulignés dans le texte courant : l'olive est trop proche de l'encre pour s'en distinguer seul.
+- **États** (badges, alertes) : toujours un couple `--ds-color-{rôle}-container` /
+  `--ds-color-on-{rôle}-container`, jamais un voile translucide.
+- **Replis** : `prefers-reduced-motion`, feuille `@media print` (fond blanc, navigation masquée,
+  tableaux dépliés) pour l'export PDF.
+- Zéro marge externe sur les racines de composants (espacement par `gap`), imbrication ≤ 3 niveaux.
 - Points d'entrée : tout `assets/scss/*.scss` sans `_` initial (le préfixe `ds-` est réservé au DS).
 
 ## TypeScript

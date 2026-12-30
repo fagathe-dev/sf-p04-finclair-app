@@ -1,5 +1,5 @@
 // ==========================================================================
-// Barre de navigation fixe en verre dépoli + badge de synchronisation Webstat
+// Barre de navigation fixe, filet fin + badge de synchronisation Webstat
 // ==========================================================================
 
 @use '../abstracts' as *;
@@ -9,9 +9,8 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  border-block-end: 1px solid var(--fc-border-specular);
-  background: var(--fc-surface-glass);
-  backdrop-filter: var(--fc-glass-blur);
+  border-block-end: 1px solid var(--ds-color-outline-variant);
+  background: var(--ds-surface-container-low);
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
@@ -36,13 +35,13 @@
   }
 
   align-items: center;
-  color: var(--fc-text-primary);
+  color: var(--ds-color-on-surface);
   text-decoration: none;
 
   &:focus-visible {
     @include fc.focus-visible-ring;
 
-    border-radius: var(--fc-radius-sm);
+    border-radius: var(--ds-radius-sm);
   }
 }
 
@@ -55,9 +54,9 @@
   justify-content: center;
   padding: var(--ds-space-1);
   border: 0;
-  border-radius: var(--fc-radius-sm);
+  border-radius: var(--ds-radius-sm);
   background: transparent;
-  color: var(--fc-text-primary);
+  color: var(--ds-color-on-surface);
   font-size: 1.5625rem; // icône agrandie d'environ 25 % (1,25rem → 1,5625rem)
   line-height: 1;
   cursor: pointer;
@@ -65,7 +64,7 @@
   &:hover,
   &:active {
     background: transparent;
-    color: var(--fc-text-primary);
+    color: var(--ds-color-on-surface);
   }
 
   &:focus-visible {
@@ -113,7 +112,7 @@
   justify-content: space-between;
   gap: var(--ds-space-3);
   padding-block-start: var(--ds-space-3);
-  border-block-start: 1px solid var(--fc-border-specular);
+  border-block-start: 1px solid var(--ds-color-outline-variant);
 
   @include media-up(lg) {
     order: 4;
@@ -123,7 +122,7 @@
 }
 
 .nav-theme-label {
-  color: var(--fc-text-secondary);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.875rem;
   font-weight: 500;
 
@@ -134,17 +133,21 @@
 
 .nav-link {
   padding: var(--ds-space-2) var(--ds-space-3_5);
-  border-radius: var(--fc-radius-pill);
-  color: var(--fc-text-secondary);
+  border-radius: var(--ds-radius-full);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--fc-duration-fast) ease, color var(--fc-duration-fast) ease;
 
-  &:hover,
+  &:hover {
+    background: var(--ds-surface-container-high);
+    color: var(--ds-color-on-surface);
+  }
+
   &[aria-current='page'] {
-    background: var(--fc-surface-pill-hover);
-    color: var(--fc-text-primary);
+    background: var(--ds-color-primary-container);
+    color: var(--ds-color-on-primary-container);
   }
 
   &:focus-visible {
@@ -156,7 +159,9 @@
 // Badge de statut Open Data (vert = à jour, ambre = périmé, rouge = indisponible)
 // --------------------------------------------------------------------------
 .status-badge {
-  --status-color: var(--fc-emerald);
+  --status-color: var(--ds-color-success);
+  --status-bg: var(--ds-color-success-container);
+  --status-text: var(--ds-color-on-success-container);
 
   order: 2;
 
@@ -168,11 +173,12 @@
   align-items: center;
   gap: var(--ds-space-2);
   padding: var(--ds-space-1_5) var(--ds-space-3);
-  border: 1px solid color-mix(in srgb, var(--status-color) 35%, transparent);
-  border-radius: var(--fc-radius-pill);
-  background: color-mix(in srgb, var(--status-color) 14%, transparent);
-  color: var(--status-color);
-  font-size: 0.78rem;
+  border: 1px solid var(--status-color);
+  border-radius: var(--ds-radius-full);
+  background: var(--status-bg);
+  color: var(--status-text);
+  font-family: var(--ds-font-mono);
+  font-size: 0.6875rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -183,11 +189,15 @@
 }
 
 .status-badge-stale {
-  --status-color: var(--fc-amber);
+  --status-color: var(--ds-color-warning);
+  --status-bg: var(--ds-color-warning-container);
+  --status-text: var(--ds-color-on-warning-container);
 }
 
 .status-badge-unavailable {
-  --status-color: var(--fc-rose);
+  --status-color: var(--ds-color-error);
+  --status-bg: var(--ds-color-error-container);
+  --status-text: var(--ds-color-on-error-container);
 }
 
 .status-pulse {

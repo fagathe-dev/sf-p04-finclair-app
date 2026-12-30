@@ -1,6 +1,5 @@
 // ==========================================================================
-// Pages éditoriales : zones de lecture à haute opacité (contraste AA garanti
-// quels que soient les halos), mesure 68ch, interligne 1.65
+// Pages éditoriales : zones de lecture sur papier mat, mesure 68ch, interligne 1.65
 // ==========================================================================
 
 @use "../abstracts" as *;
@@ -16,7 +15,7 @@
   gap: var(--ds-space-2);
   margin: 0;
   padding: 0;
-  color: var(--fc-text-muted);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.8125rem;
   list-style: none;
 
@@ -26,11 +25,11 @@
   }
 
   a {
-    color: var(--fc-text-secondary);
+    color: var(--ds-color-on-surface-variant);
     text-decoration: none;
 
     &:hover {
-      color: var(--fc-text-accent);
+      color: var(--ds-color-primary);
       text-decoration: underline;
     }
   }
@@ -43,7 +42,7 @@
 .glossary-letter,
 .contact-card,
 .error-page {
-  @include fc.reading-surface;
+  @include fc.sheet;
 
   display: flex;
   flex-direction: column;
@@ -67,7 +66,7 @@
   min-inline-size: 0;
   max-inline-size: var(--fc-measure);
   overflow-wrap: break-word;
-  color: var(--fc-text-primary);
+  color: var(--ds-color-on-surface);
   line-height: var(--fc-leading);
 
   > * {
@@ -95,10 +94,10 @@
 
   blockquote {
     padding: var(--ds-space-3) var(--ds-space-5);
-    border-inline-start: 4px solid var(--fc-indigo);
-    border-radius: var(--fc-radius-sm);
-    background: var(--fc-surface-sub);
-    color: var(--fc-text-secondary);
+    border-inline-start: 4px solid var(--ds-color-primary);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-surface-container-low);
+    color: var(--ds-color-on-surface-variant);
   }
 
   .table-responsive {
@@ -129,9 +128,13 @@
 // Cartes (guides, simulateurs, règles clés)
 // --------------------------------------------------------------------------
 .app-shell .card {
-  @include fc.glass(var(--fc-surface-reading), var(--fc-radius-xl));
+  @include fc.sheet;
 
-  color: var(--fc-text-primary);
+  color: var(--ds-color-on-surface);
+}
+
+.app-shell .contact-card {
+  @include fc.frame;
 }
 
 .card-grid,
@@ -151,20 +154,14 @@
   }
 }
 
-.guide-card,
-.simulator-card {
+// « .app-shell » : même spécificité que la règle .card ci-dessus
+.app-shell :is(.guide-card, .simulator-card, .pillar-card) {
   position: relative;
-  transition:
-    transform var(--fc-duration-base) var(--fc-ease-spring),
-    border-color 0.2s ease;
 
-  &:hover {
-    border-color: var(--fc-border-specular-hover);
-    transform: translateY(-2px);
-  }
+  @include fc.lift(var(--fc-shadow-md));
 
   .card-title a {
-    color: var(--fc-text-primary);
+    color: var(--ds-color-on-surface);
     text-decoration: none;
   }
 }
@@ -175,14 +172,14 @@
   justify-content: center;
   inline-size: 2.5rem;
   block-size: 2.5rem;
-  border-radius: var(--fc-radius-md);
-  background: color-mix(in srgb, var(--fc-indigo) 18%, transparent);
-  color: var(--fc-text-accent);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-primary-container);
+  color: var(--ds-color-on-primary-container);
   font-size: 1.25rem;
 }
 
 .rule-glass-card {
-  @include fc.reading-surface;
+  @include fc.sheet;
 
   display: flex;
   flex-direction: column;
@@ -200,13 +197,13 @@
   font-weight: 700;
 
   a {
-    color: var(--fc-text-primary);
+    color: var(--ds-color-on-surface);
   }
 }
 
 .rule-card-body {
   margin: 0;
-  color: var(--fc-text-secondary);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.88rem;
   line-height: 1.6;
 }
@@ -241,7 +238,7 @@
 
   dd {
     margin: 0;
-    color: var(--fc-text-secondary);
+    color: var(--ds-color-on-surface-variant);
   }
 }
 
@@ -262,7 +259,7 @@
 }
 
 .observatory-table {
-  color: var(--fc-text-primary);
+  color: var(--ds-color-on-surface);
 }
 
 .contact-layout {
@@ -318,9 +315,8 @@
 // Pied de page global
 // --------------------------------------------------------------------------
 .site-footer {
-  border-block-start: 1px solid var(--fc-border-specular);
-  background: var(--fc-surface-reading);
-  backdrop-filter: var(--fc-glass-blur);
+  border-block-start: 1px solid var(--ds-color-outline-variant);
+  background: var(--ds-surface-container-low);
 }
 
 .footer-inner {
@@ -359,7 +355,7 @@
   list-style: none;
 
   a {
-    color: var(--fc-text-secondary);
+    color: var(--ds-color-on-surface-variant);
   }
 }
 
@@ -369,7 +365,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ds-space-4);
-  color: var(--fc-text-muted);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.8125rem;
 }
 
@@ -380,7 +376,7 @@
   gap: var(--ds-space-4);
 
   a {
-    color: var(--fc-text-secondary);
+    color: var(--ds-color-on-surface-variant);
   }
 }
 
@@ -518,9 +514,9 @@
 
 // Sélecteur de mode auto | clair | sombre (segmented control du design system)
 .theme-switcher {
-  --segmented-bg: var(--fc-surface-pill);
+  --segmented-bg: var(--ds-surface-container-low);
 
-  border-radius: var(--fc-radius-pill);
+  border-radius: var(--ds-radius-full);
 
   .segmented-control-option {
     border-radius: inherit;
@@ -549,9 +545,16 @@
   gap: var(--ds-space-1);
 }
 
+.level-debutant {
+  border: 1px solid var(--ds-color-success);
+  background: var(--ds-color-success-container);
+  color: var(--ds-color-on-success-container);
+}
+
 .level-intermediaire {
-  border-color: color-mix(in srgb, var(--fc-amber) 45%, transparent);
-  background: color-mix(in srgb, var(--fc-amber) 14%, transparent);
+  border: 1px solid var(--ds-color-warning);
+  background: var(--ds-color-warning-container);
+  color: var(--ds-color-on-warning-container);
 }
 
 .takeaways {
@@ -583,24 +586,24 @@
 
 .misconception-myth,
 .misconception-reality {
-  @include fc.glass(var(--fc-surface-reading), var(--fc-radius-md));
+  @include fc.sheet(var(--ds-radius-md));
 
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-2);
   padding: var(--ds-space-4);
-  border-inline-start: 4px solid var(--fc-rose);
+  border-inline-start: 4px solid var(--ds-color-error);
 }
 
 .misconception-reality {
-  border-inline-start-color: var(--fc-emerald);
+  border-inline-start-color: var(--ds-color-success);
 }
 
 .misconception-label {
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-1);
-  color: var(--fc-text-secondary);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -626,15 +629,6 @@
   }
 
   i {
-    color: var(--fc-emerald);
-  }
-}
-
-.pillar-card {
-  position: relative;
-
-  .card-title a {
-    color: var(--fc-text-primary);
-    text-decoration: none;
+    color: var(--ds-color-success);
   }
 }

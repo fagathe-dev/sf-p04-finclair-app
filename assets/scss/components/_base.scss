@@ -1,5 +1,5 @@
 // ==========================================================================
-// Base : canevas, halos d'arrière-plan, coquille de page, chiffres tabulaires
+// Base : canevas, coquille de page, chiffres tabulaires
 // ==========================================================================
 
 @use '../abstracts' as *;
@@ -13,11 +13,11 @@ body {
 
 body {
   min-block-size: 100vh;
-  background-color: var(--fc-bg-canvas);
-  color: var(--fc-text-primary);
+  background-color: var(--ds-surface);
+  color: var(--ds-color-on-surface);
   transition:
-    background-color var(--fc-duration-slow) var(--fc-ease-smooth),
-    color var(--fc-duration-slow) var(--fc-ease-smooth);
+    background-color var(--fc-duration-slow) ease,
+    color var(--fc-duration-slow) ease;
 }
 
 // Chiffres tabulaires : montants, taux, champs numériques, tableaux
@@ -35,57 +35,14 @@ input[type='number'],
   inset-inline-start: var(--ds-space-2);
   z-index: 100;
   padding: var(--ds-space-2) var(--ds-space-4);
-  border-radius: var(--fc-radius-pill);
-  background: var(--fc-gradient-primary);
-  color: #fff;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-primary);
+  color: var(--ds-color-on-primary);
   transform: translateY(-200%);
 
   &:focus {
     transform: none;
   }
-}
-
-// --------------------------------------------------------------------------
-// Halos radiaux (réfraction du verre) : décoratifs, sous le contenu
-// --------------------------------------------------------------------------
-.fc-ambient-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.ambient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(110px);
-  opacity: var(--fc-glow-opacity);
-  transition: opacity 0.4s ease;
-}
-
-.ambient-orb-tech {
-  inset-block-start: -7.5rem;
-  inset-inline-start: -5rem;
-  inline-size: 32.5rem;
-  block-size: 32.5rem;
-  background: radial-gradient(circle, var(--fc-brand-tech) 0%, transparent 70%);
-}
-
-.ambient-orb-indigo {
-  inset-block-start: 10rem;
-  inset-inline-end: -8.75rem;
-  inline-size: 36rem;
-  block-size: 36rem;
-  background: radial-gradient(circle, var(--fc-indigo) 0%, transparent 70%);
-}
-
-.ambient-orb-teal {
-  inset-block-end: -8.75rem;
-  inset-inline-start: 28%;
-  inline-size: 30rem;
-  block-size: 30rem;
-  background: radial-gradient(circle, var(--fc-teal) 0%, transparent 72%);
 }
 
 // --------------------------------------------------------------------------
@@ -137,7 +94,7 @@ input[type='number'],
 
 .section-subtitle {
   margin: 0;
-  color: var(--fc-text-secondary);
+  color: var(--ds-color-on-surface-variant);
 }
 
 // En-tête éditorial (eyebrow + titre + chapô)
@@ -157,29 +114,54 @@ input[type='number'],
 
   .lead {
     margin: 0;
-    color: var(--fc-text-secondary);
+    color: var(--ds-color-on-surface-variant);
     font-size: 1.02rem;
     line-height: 1.6;
   }
 }
 
 .page-eyebrow {
+  @include fc.mono-label;
+
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   gap: var(--ds-space-1_5);
   margin: 0;
   padding: var(--ds-space-1) var(--ds-space-3);
-  border: 1px solid color-mix(in srgb, var(--fc-indigo) 32%, transparent);
-  border-radius: var(--fc-radius-pill);
-  background: color-mix(in srgb, var(--fc-indigo) 15%, transparent);
-  color: var(--fc-text-accent);
-  font-size: 0.78rem;
-  font-weight: 600;
+  border: 1px solid var(--ds-color-tertiary);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-tertiary-container);
+  color: var(--ds-color-on-tertiary-container);
+  font-size: 0.6875rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+// L'olive des liens est proche de l'encre en thème clair : dans un texte courant,
+// le soulignement les distingue (WCAG 1.4.1)
+.prose,
+.opendata-text,
+.rule-card-links,
+.contact-actions,
+.checklist-items,
+.takeaways {
+  a:not([class]) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--ds-color-tertiary);
+    }
+  }
 }
 
 a {
-  color: var(--fc-text-accent);
+  color: var(--ds-color-primary);
 
   &:focus-visible {
     @include fc.focus-visible-ring;

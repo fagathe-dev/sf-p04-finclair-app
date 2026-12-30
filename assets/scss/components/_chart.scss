@@ -8,9 +8,9 @@
   gap: var(--ds-space-3);
   margin: 0;
   padding: var(--ds-space-4);
-  border: 1px solid var(--fc-border-specular);
-  border-radius: var(--fc-radius-md);
-  background: var(--fc-surface-sub);
+  border: 1px solid var(--ds-color-outline-variant);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-container-low);
 }
 
 .chart-header {
@@ -22,7 +22,7 @@
 }
 
 .chart-title {
-  color: var(--fc-text-secondary);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.82rem;
   font-weight: 600;
 }
@@ -32,7 +32,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ds-space-3_5);
-  color: var(--fc-text-muted);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.75rem;
 }
 
@@ -40,6 +40,7 @@
   display: inline-block;
   inline-size: 0.56rem;
   block-size: 0.56rem;
+  margin-inline-end: var(--ds-space-1);
   border-radius: 50%;
   background: var(--chart-color);
   vertical-align: middle;
@@ -53,7 +54,7 @@
 .svg-chart-wrap {
   inline-size: 100%;
   overflow: hidden;
-  color: var(--fc-text-primary);
+  color: var(--ds-color-on-surface);
 }
 
 .fc-chart {
@@ -64,35 +65,35 @@
 
 // Teintes des séries (identiques en légende et dans le SVG)
 .chart-tone-primary {
-  --chart-color: var(--fc-indigo);
+  --chart-color: var(--ds-color-primary);
 }
 
 .chart-tone-info {
-  --chart-color: var(--fc-cyan);
+  --chart-color: var(--ds-color-info);
 }
 
 .chart-tone-warning {
-  --chart-color: var(--fc-amber);
+  --chart-color: var(--ds-color-warning);
 }
 
 .chart-tone-success {
-  --chart-color: var(--fc-emerald);
+  --chart-color: var(--ds-color-success);
 }
 
 .chart-tone-secondary {
-  --chart-color: var(--fc-teal);
+  --chart-color: var(--ds-color-secondary);
 }
 
 .chart-tone-tertiary {
-  --chart-color: var(--fc-violet);
+  --chart-color: var(--fc-chart-tertiary);
 }
 
 .chart-tone-muted {
-  --chart-color: var(--fc-text-muted);
+  --chart-color: var(--ds-color-on-surface-variant);
 }
 
 .chart-track {
-  fill: color-mix(in srgb, var(--fc-text-muted) 16%, transparent);
+  fill: color-mix(in srgb, var(--ds-color-on-surface-variant) 16%, transparent);
 }
 
 .chart-fill,
@@ -101,7 +102,7 @@
 }
 
 .chart-dot {
-  stroke: var(--fc-surface-solid);
+  stroke: var(--ds-surface-container);
   stroke-width: 1.5;
 }
 
@@ -122,21 +123,22 @@
 }
 
 .chart-grid {
-  stroke: color-mix(in srgb, var(--fc-text-muted) 16%, transparent);
+  stroke: color-mix(in srgb, var(--ds-color-on-surface-variant) 16%, transparent);
   stroke-dasharray: 4 4;
 }
 
 .chart-axis {
-  stroke: color-mix(in srgb, var(--fc-text-muted) 28%, transparent);
+  stroke: color-mix(in srgb, var(--ds-color-on-surface-variant) 28%, transparent);
 }
 
 .chart-value {
   fill: currentcolor;
+  font-family: var(--ds-font-mono);
   font-size: 12px;
   font-weight: 700;
 }
 
 .chart-label {
-  fill: var(--fc-text-muted);
+  fill: var(--ds-color-on-surface-variant);
   font-size: 11px;
 }

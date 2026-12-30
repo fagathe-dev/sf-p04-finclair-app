@@ -8,36 +8,48 @@
 
 @forward '../abstracts/functions' show role-color;
 
-// Verre trempé : flou + bordure spéculaire + ombre
-@mixin glass($surface: var(--fc-surface-glass), $radius: var(--fc-radius-xl)) {
-  border: 1px solid var(--fc-border-specular);
+// Feuille de papier mate : cartes et zones de lecture
+@mixin sheet($radius: var(--ds-radius-lg)) {
+  border: 1px solid var(--ds-color-outline-variant);
   border-radius: $radius;
-  background: $surface;
-  box-shadow: var(--fc-shadow-glass);
-  backdrop-filter: var(--fc-glass-blur);
+  background: var(--ds-surface-container);
+  box-shadow: var(--fc-shadow-sm);
 }
 
-// Zone de lecture : haute opacité, contraste AA garanti sur les halos
-@mixin reading-surface {
-  border: 1px solid var(--fc-border-specular);
-  border-radius: var(--fc-radius-xl);
-  background: var(--fc-surface-reading);
-  box-shadow: var(--fc-shadow-sub);
-  backdrop-filter: var(--fc-glass-blur);
+// Bloc majeur en léger relief : simulateur, formulaire, fenêtres
+@mixin frame($shadow: var(--fc-shadow-lg)) {
+  border: 1px solid var(--ds-color-outline-variant);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-container);
+  box-shadow: $shadow;
 }
 
-// Calque d'état d'une pilule (survol / pression) via color-mix
-@mixin pill-states($base: var(--fc-surface-pill), $content: var(--fc-text-primary)) {
+// Élément cliquable : se soulève légèrement au survol
+@mixin lift($shadow: var(--fc-shadow-md), $offset: -2px) {
+  transition:
+    transform var(--fc-duration-fast) ease,
+    box-shadow var(--fc-duration-fast) ease,
+    background-color var(--fc-duration-fast) ease,
+    border-color var(--fc-duration-fast) ease;
+
   &:hover {
-    border-color: var(--fc-border-specular-hover);
-    background: color-mix(in srgb, $base, $content 8%);
+    border-color: var(--fc-border-hover);
+    box-shadow: $shadow;
+    transform: translateY($offset);
   }
 
   &:active {
-    border-radius: var(--fc-radius-md);
-    background: color-mix(in srgb, $base, $content 12%);
-    transform: scale(0.96);
+    box-shadow: none;
+    transform: none;
   }
+}
+
+// Étiquette technique en chasse fixe (sur-titres, libellés de KPI, compteurs)
+@mixin mono-label {
+  font-family: var(--ds-font-mono);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 @mixin focus-visible-ring {

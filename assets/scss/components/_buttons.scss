@@ -1,5 +1,5 @@
 // ==========================================================================
-// Boutons pilules expressifs (micro-morphing au clic) et liens-boutons
+// Boutons pilules (ombre douce au survol) et liens-boutons
 // ==========================================================================
 
 @use "../themes/mixins" as fc;
@@ -10,23 +10,18 @@
   justify-content: center;
   gap: var(--ds-space-2);
   padding: var(--ds-space-2_5) var(--ds-space-4);
-  border: 1px solid var(--fc-border-specular);
-  border-radius: var(--fc-radius-pill);
-  background: var(--fc-surface-pill);
-  color: var(--fc-text-primary);
+  border: 1px solid var(--ds-color-outline-variant);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface-container);
+  color: var(--ds-color-on-surface);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   user-select: none;
-  transition:
-    transform var(--fc-duration-fast) var(--fc-ease-spring),
-    border-radius var(--fc-duration-fast) var(--fc-ease-spring),
-    background-color 0.2s ease,
-    border-color 0.2s ease;
 
-  @include fc.pill-states;
+  @include fc.lift(var(--fc-shadow-sm), -1px);
 
   &:focus-visible {
     @include fc.focus-visible-ring;
@@ -36,19 +31,23 @@
 .pill-btn-primary,
 .btn-primary,
 .btn-solid-primary {
-  border-color: rgb(255 255 255 / 25%);
-  background: var(--fc-gradient-primary);
-  color: #fff;
-  box-shadow: 0 8px 22px color-mix(in srgb, var(--fc-indigo) 35%, transparent);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-primary);
+  color: var(--ds-color-on-primary);
+  box-shadow: var(--fc-shadow-sm);
+
+  @include fc.lift(var(--fc-shadow-md), -1px);
 
   &:hover {
-    border-color: rgb(255 255 255 / 40%);
-    background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--fc-indigo-deep), #000 8%) 0%,
-      color-mix(in srgb, var(--fc-violet), #000 8%) 100%
-    );
-    color: #fff;
+    border-color: transparent;
+    background: var(--fc-primary-hover);
+    color: var(--ds-color-on-primary);
+  }
+
+  &:disabled {
+    box-shadow: none;
+    transform: none;
   }
 }
 
@@ -88,6 +87,7 @@
     display: inline-flex;
     align-items: center;
     padding: 0;
+    border-radius: 50%;
   }
 }
 
@@ -97,10 +97,10 @@
   align-items: center;
   gap: var(--ds-space-1);
   padding: 0.08rem var(--ds-space-2);
-  border: 1px dashed var(--fc-border-accent);
-  border-radius: var(--fc-radius-pill);
-  background: color-mix(in srgb, var(--fc-indigo) 14%, transparent);
-  color: var(--fc-text-accent);
+  border: 1px dashed var(--ds-color-primary);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-primary-container);
+  color: var(--ds-color-primary);
   font: inherit;
   font-size: 0.84em;
   line-height: inherit;
@@ -113,7 +113,7 @@
     transform 0.15s ease;
 
   &:hover {
-    background: color-mix(in srgb, var(--fc-indigo) 26%, transparent);
+    background: var(--ds-surface-container-high);
     transform: translateY(-1px);
   }
 
@@ -130,19 +130,19 @@
 }
 
 .inline-link-btn {
-  color: var(--fc-text-accent);
+  color: var(--ds-color-primary);
   font-size: 0.8125rem;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 
   &:hover {
-    color: var(--fc-text-primary);
+    color: var(--ds-color-on-surface);
   }
 }
 
 .share-feedback {
-  color: var(--fc-emerald);
+  color: var(--ds-color-success);
   font-size: 0.8125rem;
   font-weight: 600;
   opacity: 0%;

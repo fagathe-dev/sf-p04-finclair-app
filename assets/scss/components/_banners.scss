@@ -5,7 +5,7 @@
 @use '../themes/mixins' as fc;
 
 .opendata-banner {
-  @include fc.glass($radius: var(--fc-radius-md));
+  @include fc.sheet(var(--ds-radius-md));
 
   display: flex;
   flex-wrap: wrap;
@@ -13,8 +13,9 @@
   justify-content: space-between;
   gap: var(--ds-space-4);
   padding: var(--ds-space-4) var(--ds-space-5);
-  border-inline-start: 4px solid var(--fc-brand-tech);
-  background: var(--fc-surface-reading);
+  border-color: var(--ds-color-info);
+  border-inline-start-width: 4px;
+  background: var(--ds-color-info-container);
 }
 
 .opendata-content {
@@ -26,18 +27,18 @@
 
 .opendata-icon {
   flex-shrink: 0;
-  color: var(--fc-cyan);
+  color: var(--ds-color-info);
   font-size: 1.35rem;
 }
 
 .opendata-text {
   margin: 0;
-  color: var(--fc-text-secondary);
+  color: var(--ds-color-on-info-container);
   font-size: 0.83rem;
   line-height: 1.55;
 
   strong {
-    color: var(--fc-text-primary);
+    color: inherit;
   }
 }
 
@@ -51,31 +52,28 @@
 .legal-credit-notice {
   margin: 0;
   padding: var(--ds-space-3_5) var(--ds-space-5);
-  border: 1px solid var(--fc-border-specular);
-  border-radius: var(--fc-radius-md);
-  background: var(--fc-surface-reading);
-  color: var(--fc-text-primary);
+  border: 1px solid var(--ds-color-outline-variant);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-container);
+  color: var(--ds-color-on-surface);
   font-size: 0.875rem;
   font-weight: 600;
   text-align: center;
 }
 
 // --------------------------------------------------------------------------
-// Fenêtre native <dialog> en verre dépoli
+// Fenêtre native <dialog>
 // --------------------------------------------------------------------------
 .glass-dialog {
+  @include fc.frame;
+
   inline-size: min(92vw, 32.5rem);
   padding: 0;
-  border: 1px solid var(--fc-border-specular-hover);
-  border-radius: var(--fc-radius-xl);
-  background: var(--fc-surface-glass-strong);
-  color: var(--fc-text-primary);
-  box-shadow: 0 28px 70px rgb(4 9 24 / 65%);
-  backdrop-filter: var(--fc-dialog-blur);
+  color: var(--ds-color-on-surface);
 
   &::backdrop {
-    background: rgb(8 13 28 / 65%);
-    backdrop-filter: blur(6px);
+    background: rgb(12 10 9 / 72%);
+    backdrop-filter: none;
   }
 }
 
@@ -95,7 +93,7 @@
 
 .dialog-badge {
   display: block;
-  color: var(--fc-text-accent);
+  color: var(--ds-color-primary);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -115,14 +113,14 @@
   justify-content: center;
   inline-size: 2.125rem;
   block-size: 2.125rem;
-  border: 1px solid var(--fc-border-specular);
+  border: 1px solid var(--ds-color-outline-variant);
   border-radius: 50%;
-  background: var(--fc-surface-pill);
-  color: var(--fc-text-primary);
+  background: var(--ds-surface-container-low);
+  color: var(--ds-color-on-surface);
   cursor: pointer;
 
   &:hover {
-    background: var(--fc-surface-pill-hover);
+    background: var(--ds-surface-container-high);
   }
 
   &:focus-visible {
@@ -132,7 +130,7 @@
 
 .dialog-definition {
   margin: 0;
-  color: var(--fc-text-secondary);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.93rem;
   line-height: 1.6;
 }
@@ -142,9 +140,9 @@
   flex-direction: column;
   gap: var(--ds-space-1);
   padding: var(--ds-space-3_5) var(--ds-space-4);
-  border: 1px solid var(--fc-border-specular);
-  border-radius: var(--fc-radius-md);
-  background: var(--fc-surface-sub);
+  border: 1px solid var(--ds-color-outline-variant);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-container-low);
   font-size: 0.85rem;
 
   &[hidden] {
@@ -153,7 +151,7 @@
 }
 
 .dialog-example-label {
-  color: var(--fc-emerald);
+  color: var(--ds-color-success);
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -168,6 +166,6 @@
 }
 
 .dialog-ref {
-  color: var(--fc-text-accent);
+  color: var(--ds-color-primary);
   font-size: 0.8rem;
 }

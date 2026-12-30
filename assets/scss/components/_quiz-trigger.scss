@@ -9,7 +9,7 @@
 @use '../themes/mixins' as fc;
 
 .fc-quiz-trigger {
-  @include fc.glass(var(--fc-surface-reading), var(--ds-radius-xl, var(--fc-radius-xl)));
+  @include fc.frame(var(--fc-shadow-sm));
 
   display: flex;
   flex-wrap: wrap;
@@ -18,13 +18,6 @@
   gap: var(--ds-space-5);
   padding-block: var(--ds-space-5);
   padding-inline: var(--ds-space-6);
-  border-inline-start: 4px solid var(--fc-indigo);
-  transition: effects(border-color, background-color, box-shadow);
-
-  &:hover {
-    border-color: var(--fc-border-specular-hover);
-    border-inline-start-color: var(--fc-indigo);
-  }
 }
 
 .fc-quiz-trigger__body {
@@ -46,7 +39,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-1_5);
-  color: var(--fc-text-accent);
+  color: var(--ds-color-primary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -58,10 +51,10 @@
   align-items: center;
   padding-block: 0.125rem;
   padding-inline: var(--ds-space-2_5);
-  border: 1px solid var(--fc-border-specular);
-  border-radius: var(--fc-radius-pill);
-  background: var(--fc-surface-pill);
-  color: var(--fc-text-secondary);
+  border: 1px solid var(--ds-color-outline-variant);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface-container-low);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -73,10 +66,10 @@
   gap: var(--ds-space-1);
   padding-block: 0.125rem;
   padding-inline: var(--ds-space-3);
-  border: 1px solid color-mix(in srgb, var(--fc-emerald) 40%, transparent);
-  border-radius: var(--fc-radius-pill);
-  background: var(--ds-color-success-container, color-mix(in srgb, var(--fc-emerald) 18%, transparent));
-  color: var(--ds-color-on-success-container, var(--fc-emerald));
+  border: 1px solid var(--ds-color-success);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-success-container);
+  color: var(--ds-color-on-success-container);
   font-size: 0.75rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -86,15 +79,15 @@
   }
 
   &.is-attempted {
-    border-color: color-mix(in srgb, var(--fc-amber) 45%, transparent);
-    background: var(--ds-color-warning-container, color-mix(in srgb, var(--fc-amber) 16%, transparent));
-    color: var(--ds-color-on-warning-container, var(--fc-amber));
+    border-color: var(--ds-color-warning);
+    background: var(--ds-color-warning-container);
+    color: var(--ds-color-on-warning-container);
   }
 }
 
 .fc-quiz-trigger__title {
   margin: 0;
-  color: var(--fc-text-primary);
+  color: var(--ds-color-on-surface);
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.35;
@@ -102,7 +95,7 @@
 
 .fc-quiz-trigger__hint {
   margin: 0;
-  color: var(--fc-text-secondary);
+  color: var(--ds-color-on-surface-variant);
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -117,17 +110,4 @@
   min-block-size: 2.75rem;
   padding-inline: var(--ds-space-5);
   white-space: nowrap;
-}
-
-@supports not (backdrop-filter: blur(1px)) {
-  .fc-quiz-trigger {
-    background: var(--fc-surface-solid);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .fc-quiz-trigger {
-    background: var(--fc-surface-solid);
-    backdrop-filter: none;
-  }
 }
