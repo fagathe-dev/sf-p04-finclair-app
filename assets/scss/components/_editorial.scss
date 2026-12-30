@@ -252,10 +252,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-space-5);
-
-  @include media-up(xl) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .observatory-table {
